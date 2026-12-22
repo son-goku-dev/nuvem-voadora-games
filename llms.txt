@@ -47,6 +47,7 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Como publicar jogo Godot no GitHub Pages](https://nuvemvoadoragames.com.br/diario/godot-no-github-pages/): Publicar jogo Godot na web pelo GitHub Pages esbarra no limite de upload: o wasm tem cerca de 31 MB. A solução foi gzipar para uns 9 MB e descomprimir no navegador, com a marca do estúdio como tela de carregamento.
 - [Lore kits: por que nem todo jogo é uma nuvenzinha](https://nuvemvoadoragames.com.br/diario/lore-kits/): Muitos jogos do estúdio nasciam com personagem de nuvem. Cria identidade, mas corre o risco de ficar genérico. A resposta foram cinco lore kits sorteáveis: feira, porto submerso, oficina de sucata, floresta de papel e cerrado.
 - [Playtest no celular manda](https://nuvemvoadoragames.com.br/diario/playtest-no-celular-manda/): Dois exemplos do método do estúdio: o Sobrevivente de Ondas engasgava com muitos inimigos e o Pênalti de Timing demorava entre chutes. Feedback jogando no celular virou correção publicada.
+- [Skills de gamedev: repertório, não chefe](https://nuvemvoadoragames.com.br/diario/adocao-das-skills-de-gamedev/): O estúdio adotou skills abertas de gamedev no template dos jogos: router mais 35 skills selecionadas, só texto, com as regras anti-slop da casa tendo precedência. O primeiro teste foi uma revisão do Xeque na Nuvem.
 
 ## Informações
 

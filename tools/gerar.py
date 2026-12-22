@@ -783,6 +783,12 @@ def gerar_post(post):
     for bloco in post["corpo"]:
         if bloco[0] == "h2":
             corpo += f"    <h2>{esc(bloco[1])}</h2>\n"
+        elif bloco[0] == "links":
+            # ("links", "texto antes", [(rótulo, href relativo), ...])
+            ancoras = " · ".join(
+                f'<a href="{esc(href)}">{esc(rotulo)}</a>' for rotulo, href in bloco[2]
+            )
+            corpo += f"    <p>{esc(bloco[1])} {ancoras}</p>\n"
         else:
             corpo += f"    <p>{esc(bloco[1])}</p>\n"
     outros = [p for p in POSTS if p["slug"] != post["slug"]]
