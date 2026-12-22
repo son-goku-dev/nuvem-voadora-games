@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nuvemvoadoragames.com.br/sitemap.xml

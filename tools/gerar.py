@@ -1,0 +1,556 @@
+#!/usr/bin/env python3
+"""Gera o portal Nuvem Voadora Games (home + páginas internas + SEO/GEO).
+
+Uso: python3 tools/gerar.py
+Ao entrar jogo novo: adicione uma entrada em JOGOS e rode de novo.
+Os arquivos gerados são HTML/XML/TXT puros, sem build step no deploy.
+"""
+import html
+import json
+import os
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOMINIO = "https://nuvemvoadoragames.com.br"
+JOGOS_BASE = "https://son-goku-dev.github.io"
+THUMB_BASE = "https://son-goku-dev.github.io/nuvem-voadora-studios/assets"
+PORTFOLIO = "https://son-goku-dev.github.io/nuvem-voadora-studios/"
+GITHUB = "https://github.com/son-goku-dev"
+LASTMOD = "2026-12-22"
+
+# slug, nome, gênero (rótulo), categoria (filtro), descrição curta (card),
+# descrição expandida (página interna), como joga, alt da thumb, destaque?
+JOGOS = [
+    ("torre-infinita", "Torre Infinita", "Empilhar · Um toque", "Habilidade",
+     "Empilhe blocos com um toque e suba até a noite estrelada.",
+     "Um bloco desliza de um lado para o outro e você decide a hora de soltar. O pedaço que sobra cai, a torre vai afinando e o céu muda do dia para o pôr do sol e para a noite estrelada conforme você sobe. Acertos perfeitos em sequência devolvem largura ao bloco, então a partida é uma negociação constante entre pressa e precisão.",
+     "Toque, clique ou aperte Espaço para soltar o bloco. Quanto mais alinhado com o de baixo, melhor: acerto perfeito rende combo e recupera largura.",
+     "Torre Infinita: blocos coloridos empilhados contra o céu", True),
+    ("merge-de-frutas", "Merge de Frutas", "Fusão · Física", "Puzzle",
+     "Funda frutas iguais até formar a melancia gigante.",
+     "Você solta frutas dentro de uma caixa e duas iguais se fundem na próxima da evolução: cereja vira morango, morango vira uva, e assim por diante até a melancia. A física faz a pilha rolar e se acomodar de jeitos imprevisíveis, e se a caixa transbordar por tempo demais, a partida acaba.",
+     "Arraste para mirar e solte para deixar a fruta cair. Junte duas frutas iguais para fundir e tente não passar da linha de perigo.",
+     "Merge de Frutas: frutas fofas empilhadas dentro de uma caixa", True),
+    ("blocos-de-encaixe", "Blocos de Encaixe", "Puzzle · Grade 8x8", "Puzzle",
+     "Complete linhas e colunas na grade 8x8.",
+     "Três peças por vez, uma grade de 8 por 8 e nenhuma peça gira: o desafio é achar lugar para tudo antes de travar. Completar linhas e colunas limpa espaço e rende pontos, com bônus para quem limpa várias de uma vez ou volta a pontuar depois de uma sequência seca.",
+     "Arraste cada peça da bandeja para a grade. Complete linhas ou colunas inteiras para limpá-las e abrir espaço.",
+     "Blocos de Encaixe: grade 8 por 8 com peças coloridas", False),
+    ("sobrevivente-de-ondas", "Sobrevivente de Ondas", "Sobrevivência · Ondas", "Ação",
+     "Sobreviva às ondas e monte sua build.",
+     "Inimigos vêm de todos os lados em ondas de 30 segundos e a varinha atira sozinha no alvo mais próximo: seu trabalho é se posicionar, coletar as gemas de experiência e escolher os upgrades a cada nível. A cada cinco ondas aparece um chefão, e a build que você monta decide até onde a partida vai.",
+     "Arraste o dedo para mover com o joystick virtual. A varinha atira sozinha; ao subir de nível, escolha um de três upgrades.",
+     "Sobrevivente de Ondas: herói cercado de inimigos em um campo verde", True),
+    ("defesa-merge", "Defesa Merge", "Defesa · Fusão de torres", "Estratégia",
+     "Funda torres iguais e proteja o castelo.",
+     "Inimigos seguem o caminho até o castelo e você compra torres de flecha, canhão e gelo para barrar o avanço. Duas torres iguais se fundem numa mais forte, e você escolhe onde cada torre nova entra, inclusive fundindo direto na compra. As ondas apertam, os chefões chegam a cada cinco, e o castelo tem dez pontos de vida.",
+     "Toque em comprar, escolha a base livre no tabuleiro e confirme. Arraste torres iguais uma sobre a outra para fundir e subir de nível.",
+     "Defesa Merge: torres defendendo um castelo de ondas de inimigos", False),
+    ("corredor-de-faixas", "Corredor de Faixas", "Corrida · Desvio", "Corrida",
+     "Desvie, colete moedas e raspe nos obstáculos.",
+     "Uma corrida infinita em três faixas sobre uma pista flutuante nas nuvens. Cones, barreiras e caixas sempre deixam uma faixa livre, as moedas marcam o caminho seguro e passar raspando num obstáculo rende bônus de combo. Ímã, escudo e turbo aparecem pelo caminho para salvar ou acelerar a corrida.",
+     "Deslize o dedo para os lados ou toque nas laterais da tela para trocar de faixa. Um deslize muda uma faixa só.",
+     "Corredor de Faixas: pista em perspectiva com três faixas e obstáculos", False),
+    ("cliqueiro-idle", "Cliqueiro Idle", "Idle · Negócio", "Idle",
+     "Da barraquinha ao império gastronômico, um toque por vez.",
+     "Você começa com uma barraquinha de lanches e cada toque vende um pedido. Com as moedas, compra carrinhos, food trucks, restaurantes e franquias que vendem sozinhos, desbloqueia melhorias e metas, e pode reiniciar com estrelas de prestígio que aceleram tudo para sempre. O negócio continua rendendo mesmo com o jogo fechado.",
+     "Toque na loja para vender e gaste as moedas em geradores e melhorias. Volte depois para coletar o que rendeu offline.",
+     "Cliqueiro Idle: lojinha de comida com geradores e moedas", False),
+    ("ritmo-de-toque", "Ritmo de Toque", "Ritmo", "Ritmo",
+     "A melodia que você ouve é o chart: toque na faixa quando a nota pousar.",
+     "Três músicas sintetizadas pelo próprio jogo, da brisa da manhã à tempestade de verão, com notas caindo em quatro faixas no tempo da melodia. Cada nota que você ouve é uma nota para tocar: acertos perfeitos mantêm o combo e a energia, e no fim vem a nota da performance, de D a S.",
+     "Toque na faixa quando a nota chegar na zona de acerto. No teclado, use as teclas D, F, J e K.",
+     "Ritmo de Toque: notas caindo em quatro faixas no tempo da música", True),
+    ("cobra-arena", "Cobra Arena", "Arena", "Ação",
+     "Coma orbes, cresça e corte as rivais. Se bater a cabeça, vira comida.",
+     "Você é uma cobra-nuvem numa ilha flutuante disputando orbes com catorze rivais controladas pelo jogo. Crescer é comer, mas também é virar alvo: cortar o caminho de uma rival faz ela bater em você e virar orbes, e bater a cabeça em qualquer corpo ou na borda encerra sua partida. O turbo acelera gastando o próprio tamanho.",
+     "Arraste para guiar a cobra com o joystick virtual e segure o botão de turbo para acelerar gastando tamanho.",
+     "Cobra Arena: cobras disputando orbes numa ilha flutuante", True),
+    ("pesca-de-colecao", "Pesca de Coleção", "Coleção", "Coleção",
+     "16 espécies num lago no céu. Alguns só aparecem à noite ou na chuva.",
+     "Um lago no céu com dezesseis espécies para colecionar, do peixe comum ao lendário que só aparece na chuva. O céu muda de manhã para noite, algumas espécies só mordem em condições específicas, e cada captura entra no álbum com peso e recorde. As moedas da venda melhoram a vara e a isca.",
+     "Toque para lançar a isca, espere a fisgada e pare o marcador na zona verde da barra para fisgar. Acerto no centro rende bônus.",
+     "Pesca de Coleção: lago no céu com a mascote pescando", False),
+    ("deriva-de-um-botao", "Deriva de Um Botão", "Deriva", "Corrida",
+     "Segurar vira pra direita, soltar vira pra esquerda. Não existe ir reto.",
+     "Uma pista sinuosa flutuando no céu e um carro que nunca anda em linha reta: segurar vira para a direita, soltar vira para a esquerda, e a derrapagem faz o resto. A pista estreita e acelera com a distância, estrelas rendem pontos e sair da pista por tempo demais é queda livre.",
+     "Segure o dedo na tela para virar à direita e solte para virar à esquerda. Também funciona com mouse e Espaço.",
+     "Deriva de Um Botão: pista sinuosa flutuando no céu", False),
+    ("xeque-na-nuvem", "Xeque na Nuvem", "Xadrez roguelike", "Estratégia",
+     "Xadrez em tabuleiro pequeno, com loja, reservas e truques que quebram as regras.",
+     "Partidas de xadrez em tabuleiros que crescem de 4 por 4 até 8 por 8, contra uma inteligência que fica mais esperta a cada rodada. Entre as rodadas, uma loja vende peças de reserva, casas especiais e truques que mudam as regras, como peão que anda para trás ou cavalo que captura em área. A cada cinco rodadas, um rei tempestade com escudo espera por você.",
+     "Toque numa peça para ver os movimentos e toque na casa de destino. Capture todas as peças inimigas para vencer a rodada e gaste as moedas na loja.",
+     "Xeque na Nuvem: tabuleiro de xadrez sobre uma ilha de nuvem", True),
+    ("corte-relampago", "Corte Relâmpago", "Corte", "Reflexo",
+     "Deslize e corte as frutas. Combo vale mais, bomba tira vida.",
+     "Frutas são lançadas de baixo para cima em arcos e você corta com o deslize do dedo, vendo as metades voarem com polpa e suco. Cortar várias em sequência fecha combo com bônus, a fruta dourada vale muito mais, e a bomba de pavio aceso custa uma das três vidas se for cortada. Fruta que cai sem corte também custa vida.",
+     "Deslize o dedo ou o mouse sobre as frutas para cortar. Evite as bombas e não deixe fruta cair.",
+     "Corte Relâmpago: frutas voando no céu", False),
+    ("escavacao-idle", "Escavação Idle", "Idle", "Idle",
+     "Cave cada vez mais fundo atrás de minérios raros, mesmo offline.",
+     "Um poço de mina que desce metro a metro: cada fileira de blocos quebrada leva mais fundo, atravessando camadas de terra, pedra, cristal e magma. Minérios raros aparecem conforme a profundidade, a equipe de nuvenzinhas cava sozinha e rende offline, e a partir de certa profundidade dá para abrir uma mina nova com cristais permanentes.",
+     "Toque nos blocos da fileira da frente para quebrar. Gaste as moedas em picareta, equipe, sorte e dinamite na loja da mina.",
+     "Escavação Idle: poço de mina com minérios", False),
+    ("bichinho-evolutivo", "Bichinho Evolutivo", "Bichinho", "Coleção",
+     "Cuide da nuvenzinha e veja ela evoluir pelo seu jeito de cuidar.",
+     "Uma nuvenzinha mora numa ilha no céu e pede comida, brincadeira, banho e sono. Cada cuidado rende experiência e empurra a evolução por cinco estágios, e a forma final depende do cuidado dominante: quem alimenta mais ganha uma gulosa, quem brinca mais, uma esportista. Tem álbum de evoluções, acessórios desbloqueáveis e um minijogo de estourar bolhas.",
+     "Use os botões de alimentar, brincar, limpar e dormir conforme as barrinhas pedirem. Toque nela para fazer carinho.",
+     "Bichinho Evolutivo: nuvenzinha na ilha no céu", False),
+    ("memoria-em-sequencia", "Memória em Sequência", "Memória", "Puzzle",
+     "Observe, ouça e repita. A sequência cresce a cada rodada.",
+     "Quatro nuvens coloridas, cada uma com seu ícone e sua nota musical, acendem numa sequência que cresce a cada rodada e acelera com o tempo. A cada cinco rodadas vem a rodada relâmpago, mais rápida e valendo bônus, e você tem uma segunda chance por partida antes de a sequência te vencer.",
+     "Assista à sequência e repita tocando nas nuvens na mesma ordem. No teclado, use Q, W, A e S.",
+     "Memória em Sequência: nuvens coloridas acendendo", False),
+    ("penalti-de-timing", "Pênalti de Timing", "Timing", "Reflexo",
+     "Dois toques no tempo certo. O goleiro aprende a ler você.",
+     "A mira varre o gol na horizontal e depois na vertical: dois toques travam canto e altura do chute. Canto vale mais, ângulo vale muito mais, e perto demais da trave é madeira ou bola para fora. O goleiro lê o chute com probabilidade crescente a cada rodada, então repetir o mesmo canto vira convite para a defesa.",
+     "Toque uma vez para travar o canto e outra para travar a altura e chutar. Toque de novo para pular a espera do próximo chute.",
+     "Pênalti de Timing: goleiro nuvem no gol", False),
+    ("estacionamento-puzzle", "Estacionamento Puzzle", "Puzzle", "Puzzle",
+     "60 fases deslizando carros pra liberar a saída da nuvem.",
+     "Um pátio de 6 por 6 lotado de carros e caminhões que só deslizam no próprio eixo. São sessenta fases geradas e validadas por um resolvedor, com estrelas pela economia de movimentos, desfazer ilimitado e uma dica que mostra o próximo movimento da solução ótima quando você travar.",
+     "Arraste cada veículo no sentido dele para abrir caminho. Tire o carro laranja pela saída indicada pela seta verde.",
+     "Estacionamento Puzzle: carros coloridos no pátio", False),
+    ("cozinha-em-correria", "Cozinha em Correria", "Cozinha", "Reflexo",
+     "Monte os pedidos na ordem certa antes de a paciência acabar.",
+     "Clientes chegam com pedidos de sanduíche e uma barra de paciência que não espera. Você monta cada pedido tocando nos ingredientes na ordem certa, com o prato crescendo em camadas na tela, e entrega rápido para ganhar gorjeta e combo. Ingrediente errado quebra o combo e cliente sem paciência custa um coração.",
+     "Toque num cliente para selecionar o pedido e toque nos ingredientes na ordem mostrada. O próximo ingrediente fica destacado.",
+     "Cozinha em Correria: clientes e pedidos", False),
+    ("salto-de-gravidade", "Salto de Gravidade", "Corrida", "Corrida",
+     "Toque inverte a gravidade. Espinhos no chão e no teto.",
+     "Um corredor infinito entre o chão e o teto de nuvens, com espinhos e blocos de olhos vermelhos dos dois lados. Cada toque inverte a gravidade e a mascote passa a correr de cabeça para baixo, inclusive virando no meio do voo quando os obstáculos vêm desencontrados. Estrelas em arco premiam quem arrisca o lado oposto.",
+     "Toque em qualquer lugar para inverter a gravidade. Dá para virar de novo no meio do voo.",
+     "Salto de Gravidade: nuvem correndo no teto", False),
+    ("mira-e-reflexo", "Mira e Reflexo", "Reflexo", "Reflexo",
+     "Alvos surgem e somem. Acerte o centro, fuja da tempestade.",
+     "Alvos surgem com um anel de tempo fechando e somem rápido: deixar um escapar custa um coração. O alvo dourado é menor, mais rápido e vale mais, e a nuvem de tempestade é a armadilha que você deve deixar expirar. Acerto no centro e acerto rápido rendem bônus, e o combo sobe o tom de cada toque.",
+     "Toque nos alvos antes de o anel fechar, mirando no centro. Não toque na nuvem de tempestade.",
+     "Mira e Reflexo: alvos e nuvem de tempestade", False),
+]
+
+CATEGORIAS = []
+for _j in JOGOS:
+    if _j[3] not in CATEGORIAS:
+        CATEGORIAS.append(_j[3])
+
+NUVEM_SVG = """<svg viewBox="0 0 220 150" role="img" aria-label="Nuvem fofa, marca da Nuvem Voadora">
+      <ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/>
+      <circle cx="72" cy="84" r="38" fill="#ffffff"/>
+      <circle cx="126" cy="66" r="46" fill="#ffffff"/>
+      <circle cx="162" cy="92" r="30" fill="#ffffff"/>
+      <circle cx="96" cy="98" r="6" fill="#12314a"/>
+      <circle cx="132" cy="98" r="6" fill="#12314a"/>
+      <path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="76" cy="112" rx="10" ry="6" fill="#ffb3c2"/>
+      <ellipse cx="152" cy="112" rx="10" ry="6" fill="#ffb3c2"/>
+    </svg>"""
+
+NUVEM_MINI = """<svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>"""
+
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E"
+           "%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E"
+           "%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E"
+           "%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E")
+
+
+def esc(texto):
+    return html.escape(texto, quote=True)
+
+
+def thumb(slug):
+    return f"{THUMB_BASE}/{slug}.jpg"
+
+
+def url_jogo(slug):
+    return f"{DOMINIO}/jogos/{slug}/"
+
+
+def cabecalho(titulo, descricao, canonica, imagem, prefixo, jsonld, tipo_og="website"):
+    blocos = "\n".join(
+        '<script type="application/ld+json">\n'
+        + json.dumps(d, ensure_ascii=False, indent=2)
+        + "\n</script>"
+        for d in jsonld
+    )
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titulo)}</title>
+<meta name="description" content="{esc(descricao)}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="{canonica}">
+<link rel="icon" href="{FAVICON}">
+<meta property="og:type" content="{tipo_og}">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{esc(titulo)}">
+<meta property="og:description" content="{esc(descricao)}">
+<meta property="og:url" content="{canonica}">
+<meta property="og:image" content="{imagem}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(titulo)}">
+<meta name="twitter:description" content="{esc(descricao)}">
+<meta name="twitter:image" content="{imagem}">
+<link rel="stylesheet" href="{prefixo}assets/portal.css">
+{blocos}
+</head>
+<body>
+"""
+
+
+def topo(prefixo):
+    return f"""<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="{prefixo}index.html">{NUVEM_MINI}<span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="{prefixo}index.html#destaques">Destaques</a>
+      <a href="{prefixo}index.html#jogos">Todos os jogos</a>
+      <a href="{prefixo}index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+"""
+
+
+def rodape(prefixo):
+    return f"""<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="{prefixo}index.html#jogos">Todos os jogos</a>
+      <a href="{PORTFOLIO}">Portfólio e manifesto do estúdio</a>
+      <a href="{GITHUB}">github.com/son-goku-dev</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+  </div>
+</footer>
+<script src="{prefixo}assets/portal.js" defer></script>
+</body>
+</html>
+"""
+
+
+def card(jogo, prefixo):
+    slug, nome, genero, categoria, curta, _longa, _como, alt, _dest = jogo
+    return f"""      <article class="card" data-nome="{esc(nome)}" data-categoria="{esc(categoria)}">
+        <img class="foto" src="{thumb(slug)}" alt="{esc(alt)}" loading="lazy" width="540" height="337">
+        <span class="genero">{esc(genero)}</span>
+        <div class="corpo">
+          <h3><a href="{prefixo}jogos/{slug}/">{esc(nome)}</a></h3>
+          <p>{esc(curta)}</p>
+          <a class="botao" href="{prefixo}jogos/{slug}/" aria-label="Jogar {esc(nome)}">Jogar</a>
+        </div>
+      </article>"""
+
+
+def organizacao():
+    return {
+        "@type": "Organization",
+        "name": "Nuvem Voadora Studios",
+        "url": PORTFOLIO,
+        "sameAs": [PORTFOLIO, GITHUB],
+    }
+
+
+def gerar_home():
+    titulo = "Nuvem Voadora Games — jogos mobile grátis no navegador"
+    descricao = ("Portal da Nuvem Voadora Studios com 21 jogos mobile grátis: "
+                 "puzzle, corrida, idle, ritmo e mais, jogáveis direto no "
+                 "navegador do celular, sem instalar nada.")
+    jsonld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Nuvem Voadora Games",
+            "url": DOMINIO + "/",
+            "inLanguage": "pt-BR",
+            "description": descricao,
+            "publisher": organizacao(),
+        },
+        {
+            "@context": "https://schema.org",
+            **organizacao(),
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "Jogos da Nuvem Voadora Games",
+            "numberOfItems": len(JOGOS),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i + 1,
+                    "name": j[1],
+                    "url": url_jogo(j[0]),
+                }
+                for i, j in enumerate(JOGOS)
+            ],
+        },
+    ]
+    destaques = [j for j in JOGOS if j[8]]
+    filtros = "\n".join(
+        [f'        <button class="filtro" type="button" data-categoria="todos" aria-pressed="true">Todos</button>']
+        + [
+            f'        <button class="filtro" type="button" data-categoria="{esc(c)}" aria-pressed="false">{esc(c)}</button>'
+            for c in CATEGORIAS
+        ]
+    )
+    pagina = cabecalho(titulo, descricao, DOMINIO + "/", thumb("torre-infinita"), "", jsonld)
+    pagina += topo("")
+    pagina += f"""<main>
+<header class="hero">
+  <svg class="nuvem-bg" style="top:12%;left:0;width:150px" viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#fff"/><circle cx="38" cy="36" r="16" fill="#fff"/><circle cx="60" cy="30" r="19" fill="#fff"/></svg>
+  <svg class="nuvem-bg" style="top:55%;left:0;width:100px;animation-duration:85s;animation-delay:-30s" viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#fff"/><circle cx="38" cy="36" r="16" fill="#fff"/><circle cx="60" cy="30" r="19" fill="#fff"/></svg>
+  <svg class="nuvem-bg" style="top:30%;left:0;width:80px;animation-duration:70s;animation-delay:-50s" viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="38" ry="17" fill="#fff"/><circle cx="38" cy="36" r="16" fill="#fff"/><circle cx="60" cy="30" r="19" fill="#fff"/></svg>
+  <div class="wrap">
+    <div class="nuvem-logo">{NUVEM_SVG}</div>
+    <h1>Nuvem Voadora <span class="amarelo">Games</span></h1>
+    <p class="frase">Jogos mobile grátis, direto no navegador do celular. Sem instalar, sem cadastro: abriu, jogou.</p>
+    <div class="acoes">
+      <a class="botao" href="#jogos">Ver todos os jogos</a>
+      <a class="botao claro" href="#sobre">Conhecer o estúdio</a>
+    </div>
+  </div>
+  <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 Q 180 5 360 35 T 720 35 T 1080 35 T 1440 35 L1440 70 L0 70 Z" fill="#eaf6fe"/></svg>
+</header>
+
+<section id="destaques" aria-labelledby="titulo-destaques">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-destaques">Destaques</h2>
+    <p class="secao-sub">Para começar agora: empilhar, fundir frutas, sobreviver a ondas, jogar xadrez com truques, seguir o ritmo e disputar a arena.</p>
+    <div class="grade destaques">
+"""
+    pagina += "\n".join(card(j, "") for j in destaques)
+    pagina += f"""
+    </div>
+  </div>
+</section>
+
+<section id="jogos" aria-labelledby="titulo-jogos">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-jogos">Todos os jogos</h2>
+    <p class="secao-sub">São {len(JOGOS)} joguinhos feitos um por vez, testados no celular antes de publicar. Busque pelo nome ou filtre pela categoria.</p>
+    <div class="ferramentas">
+      <div class="busca">
+        <label for="busca-jogo">Buscar jogo pelo nome</label>
+        <input id="busca-jogo" type="search" placeholder="Buscar jogo pelo nome" autocomplete="off">
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+{filtros}
+      </div>
+    </div>
+    <div class="grade" id="grade-jogos">
+"""
+    pagina += "\n".join(card(j, "") for j in JOGOS)
+    pagina += f"""
+    </div>
+    <p class="sem-resultado" id="sem-resultado" hidden>Nenhum jogo com esse nome nessa categoria. Tente outra busca.</p>
+  </div>
+</section>
+
+<section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-sobre">O estúdio por trás</h2>
+    <p class="secao-sub">Quem faz esses jogos e por quê.</p>
+    <div class="texto">
+      <p class="destaque">Isso aqui é um experimento: dá pra fazer jogo com IA sem o resultado ficar com cara de slop?</p>
+      <p>A Nuvem Voadora Studios é um desenvolvedor, uma IA e uma nuvem. O humano dá a direção, a IA constrói, o humano joga no celular e manda corrigir o que irrita: texto cortado, dificuldade impossível, botão apagado. É esse vai e volta que separa o experimento do descuido em escala.</p>
+      <p>Sem pretensão de fazer jogo melhor que gente que faz jogo. A proposta é menor e honesta: joguinho pequeno, bem acabado no que se propõe, que você entende em cinco segundos e joga por dois minutos sem raiva do tempo perdido.</p>
+      <div class="acoes">
+        <a class="botao" href="{PORTFOLIO}">Ler o manifesto completo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+"""
+    pagina += rodape("")
+    return pagina
+
+
+def relacionados(jogo):
+    slug, _nome, _genero, categoria = jogo[0], jogo[1], jogo[2], jogo[3]
+    mesmos = [j for j in JOGOS if j[0] != slug and j[3] == categoria]
+    outros = [j for j in JOGOS if j[0] != slug and j[3] != categoria]
+    return (mesmos + outros)[:4]
+
+
+def gerar_jogo(jogo):
+    slug, nome, genero, categoria, curta, longa, como, alt, _dest = jogo
+    prefixo = "../../"
+    titulo = f"{nome} — jogar grátis online | Nuvem Voadora Games"
+    descricao = f"Jogue {nome} grátis no navegador, sem instalar. {curta}"
+    canonica = url_jogo(slug)
+    jsonld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoGame",
+            "name": nome,
+            "description": longa,
+            "genre": genero,
+            "gamePlatform": ["Web", "Android"],
+            "applicationCategory": "Game",
+            "operatingSystem": "Web",
+            "inLanguage": "pt-BR",
+            "url": canonica,
+            "image": thumb(slug),
+            "author": organizacao(),
+            "publisher": organizacao(),
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "BRL",
+                "availability": "https://schema.org/InStock",
+                "url": canonica,
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Jogos", "item": DOMINIO + "/#jogos"},
+                {"@type": "ListItem", "position": 3, "name": nome, "item": canonica},
+            ],
+        },
+    ]
+    rel = relacionados(jogo)
+    pagina = cabecalho(titulo, descricao, canonica, thumb(slug), prefixo, jsonld, tipo_og="article")
+    pagina += topo(prefixo)
+    pagina += f"""<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../index.html#jogos">Jogos</a></li>
+      <li aria-current="page">{esc(nome)}</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">{esc(genero)}</span>
+    <h1>{esc(nome)}</h1>
+    <p class="resumo">{esc(curta)}</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar {esc(nome)}">
+    <div class="moldura">
+      <button class="fachada" type="button" data-jogo-src="{JOGOS_BASE}/{slug}/" data-jogo-titulo="{esc(nome)} — jogo jogável" aria-label="Jogar {esc(nome)} agora, grátis e sem instalar">
+        <img src="{thumb(slug)}" alt="{esc(alt)}" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <span class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <span class="jogar-agora">Jogar agora</span>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </span>
+      </button>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia>Tela cheia</button>
+      <a class="botao claro" href="{JOGOS_BASE}/{slug}/" target="_blank" rel="noopener">Abrir em nova aba</a>
+    </div>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre {esc(nome)}</h2>
+    <p>{esc(longa)}</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>{esc(como)}</p>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>{esc(nome)} é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de {esc(categoria.lower())} e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+"""
+    pagina += "\n".join(card(j, prefixo) for j in rel)
+    pagina += """
+    </div>
+  </div>
+</section>
+</main>
+"""
+    pagina += rodape(prefixo)
+    return pagina
+
+
+def gerar_sitemap():
+    urls = [DOMINIO + "/"] + [url_jogo(j[0]) for j in JOGOS]
+    itens = "\n".join(
+        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </url>"
+        for u in urls
+    )
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{itens}\n</urlset>\n")
+
+
+def gerar_robots():
+    return ("User-agent: *\n"
+            "Allow: /\n"
+            "\n"
+            f"Sitemap: {DOMINIO}/sitemap.xml\n")
+
+
+def gerar_llms():
+    linhas = [
+        "# Nuvem Voadora Games",
+        "",
+        "> Portal de jogos mobile grátis da Nuvem Voadora Studios, jogáveis "
+        "direto no navegador (celular ou computador), sem instalar e sem cadastro.",
+        "",
+        "A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que "
+        "virem slop: um desenvolvedor dá a direção, a IA constrói em Godot, o "
+        "humano joga no celular e manda corrigir o que está ruim. Sem pretensão "
+        "de superar jogos feitos por humanos; a proposta é usar IA com bom "
+        "gosto e direção humana para fazer experiências pequenas e bem acabadas. "
+        f"Portfólio e manifesto: {PORTFOLIO}",
+        "",
+        "## Jogos",
+        "",
+    ]
+    for slug, nome, genero, _cat, curta, _longa, _como, _alt, _dest in JOGOS:
+        linhas.append(f"- [{nome}]({url_jogo(slug)}): {genero}. {curta}")
+    linhas += [
+        "",
+        "## Informações",
+        "",
+        f"- Site: {DOMINIO}/",
+        f"- Portfólio do estúdio: {PORTFOLIO}",
+        f"- Código e jogos no GitHub: {GITHUB}",
+        "- Preço: todos os jogos são gratuitos.",
+        "- Plataformas: navegador web (celular e computador); projetos em Godot exportáveis para Android.",
+        "- Idioma: português brasileiro.",
+        "",
+    ]
+    return "\n".join(linhas)
+
+
+def escrever(caminho, conteudo):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    with open(caminho, "w", encoding="utf-8") as f:
+        f.write(conteudo)
+
+
+def main():
+    escrever(os.path.join(RAIZ, "index.html"), gerar_home())
+    for jogo in JOGOS:
+        escrever(os.path.join(RAIZ, "jogos", jogo[0], "index.html"), gerar_jogo(jogo))
+    escrever(os.path.join(RAIZ, "sitemap.xml"), gerar_sitemap())
+    escrever(os.path.join(RAIZ, "robots.txt"), gerar_robots())
+    escrever(os.path.join(RAIZ, "llms.txt"), gerar_llms())
+    print(f"Gerado: home + {len(JOGOS)} páginas de jogo + sitemap/robots/llms em {RAIZ}")
+
+
+if __name__ == "__main__":
+    main()

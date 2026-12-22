@@ -1,0 +1,38 @@
+# Nuvem Voadora Games
+
+> Portal de jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador (celular ou computador), sem instalar e sem cadastro.
+
+A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem slop: um desenvolvedor dá a direção, a IA constrói em Godot, o humano joga no celular e manda corrigir o que está ruim. Sem pretensão de superar jogos feitos por humanos; a proposta é usar IA com bom gosto e direção humana para fazer experiências pequenas e bem acabadas. Portfólio e manifesto: https://son-goku-dev.github.io/nuvem-voadora-studios/
+
+## Jogos
+
+- [Torre Infinita](https://nuvemvoadoragames.com.br/jogos/torre-infinita/): Empilhar · Um toque. Empilhe blocos com um toque e suba até a noite estrelada.
+- [Merge de Frutas](https://nuvemvoadoragames.com.br/jogos/merge-de-frutas/): Fusão · Física. Funda frutas iguais até formar a melancia gigante.
+- [Blocos de Encaixe](https://nuvemvoadoragames.com.br/jogos/blocos-de-encaixe/): Puzzle · Grade 8x8. Complete linhas e colunas na grade 8x8.
+- [Sobrevivente de Ondas](https://nuvemvoadoragames.com.br/jogos/sobrevivente-de-ondas/): Sobrevivência · Ondas. Sobreviva às ondas e monte sua build.
+- [Defesa Merge](https://nuvemvoadoragames.com.br/jogos/defesa-merge/): Defesa · Fusão de torres. Funda torres iguais e proteja o castelo.
+- [Corredor de Faixas](https://nuvemvoadoragames.com.br/jogos/corredor-de-faixas/): Corrida · Desvio. Desvie, colete moedas e raspe nos obstáculos.
+- [Cliqueiro Idle](https://nuvemvoadoragames.com.br/jogos/cliqueiro-idle/): Idle · Negócio. Da barraquinha ao império gastronômico, um toque por vez.
+- [Ritmo de Toque](https://nuvemvoadoragames.com.br/jogos/ritmo-de-toque/): Ritmo. A melodia que você ouve é o chart: toque na faixa quando a nota pousar.
+- [Cobra Arena](https://nuvemvoadoragames.com.br/jogos/cobra-arena/): Arena. Coma orbes, cresça e corte as rivais. Se bater a cabeça, vira comida.
+- [Pesca de Coleção](https://nuvemvoadoragames.com.br/jogos/pesca-de-colecao/): Coleção. 16 espécies num lago no céu. Alguns só aparecem à noite ou na chuva.
+- [Deriva de Um Botão](https://nuvemvoadoragames.com.br/jogos/deriva-de-um-botao/): Deriva. Segurar vira pra direita, soltar vira pra esquerda. Não existe ir reto.
+- [Xeque na Nuvem](https://nuvemvoadoragames.com.br/jogos/xeque-na-nuvem/): Xadrez roguelike. Xadrez em tabuleiro pequeno, com loja, reservas e truques que quebram as regras.
+- [Corte Relâmpago](https://nuvemvoadoragames.com.br/jogos/corte-relampago/): Corte. Deslize e corte as frutas. Combo vale mais, bomba tira vida.
+- [Escavação Idle](https://nuvemvoadoragames.com.br/jogos/escavacao-idle/): Idle. Cave cada vez mais fundo atrás de minérios raros, mesmo offline.
+- [Bichinho Evolutivo](https://nuvemvoadoragames.com.br/jogos/bichinho-evolutivo/): Bichinho. Cuide da nuvenzinha e veja ela evoluir pelo seu jeito de cuidar.
+- [Memória em Sequência](https://nuvemvoadoragames.com.br/jogos/memoria-em-sequencia/): Memória. Observe, ouça e repita. A sequência cresce a cada rodada.
+- [Pênalti de Timing](https://nuvemvoadoragames.com.br/jogos/penalti-de-timing/): Timing. Dois toques no tempo certo. O goleiro aprende a ler você.
+- [Estacionamento Puzzle](https://nuvemvoadoragames.com.br/jogos/estacionamento-puzzle/): Puzzle. 60 fases deslizando carros pra liberar a saída da nuvem.
+- [Cozinha em Correria](https://nuvemvoadoragames.com.br/jogos/cozinha-em-correria/): Cozinha. Monte os pedidos na ordem certa antes de a paciência acabar.
+- [Salto de Gravidade](https://nuvemvoadoragames.com.br/jogos/salto-de-gravidade/): Corrida. Toque inverte a gravidade. Espinhos no chão e no teto.
+- [Mira e Reflexo](https://nuvemvoadoragames.com.br/jogos/mira-e-reflexo/): Reflexo. Alvos surgem e somem. Acerte o centro, fuja da tempestade.
+
+## Informações
+
+- Site: https://nuvemvoadoragames.com.br/
+- Portfólio do estúdio: https://son-goku-dev.github.io/nuvem-voadora-studios/
+- Código e jogos no GitHub: https://github.com/son-goku-dev
+- Preço: todos os jogos são gratuitos.
+- Plataformas: navegador web (celular e computador); projetos em Godot exportáveis para Android.
+- Idioma: português brasileiro.
