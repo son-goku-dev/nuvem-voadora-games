@@ -425,6 +425,22 @@ GUIAS = {
             ("Elevador Lotado é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "labirinto-que-gira": (
+        [
+            "Incline pouco perto dos bueiros e muito nos corredores retos. O erro clássico é chegar rápido demais na curva e escapar da saída por um palmo.",
+            "Soltar o dedo nivela o tabuleiro e freia a laranja. Use isso como freio antes de corredor estreito, em vez de inclinar para o lado contrário.",
+            "As moedas de feira ficam fora do caminho seguro de propósito: pegar todas vale a terceira estrela, mas cada desvio cobra tempo e risco de bueiro.",
+            "Encostar nos caixotes para frear é válido e às vezes necessário. Bater de leve numa parede reta mata a velocidade sem te jogar no buraco.",
+            "Se o tempo está curto, ignore a moeda e vá direto ao caixote. Uma estrela garantida vale mais que três estrelas no bueiro.",
+        ],
+        [
+            ("Como joga Labirinto que Gira?", "Deslize o dedo para inclinar o tabuleiro de caixotes da feira: a laranja rola para onde a gravidade apontar, e soltar o dedo nivela e freia. Leve a laranja ao caixote verde da Dona Marta sem cair nos bueiros pretos e antes de o tempo acabar. São 8 labirintos, com até 3 estrelas cada: chegar, chegar com tempo de sobra e pegar todas as moedas de feira."),
+            ("Por que a laranja escapa do caixote no fim?", "Porque ela chega com velocidade demais. Perto da saída, incline pouco e solte o dedo para nivelar: a laranja perde força e cai no caixote em vez de passar direto para o bueiro do lado."),
+            ("Vale a pena pegar as moedas?", "Vale a terceira estrela de cada labirinto, mas elas ficam fora do caminho seguro, perto de bueiro ou em beco. Com o relógio apertado, a moeda é a primeira coisa a abandonar."),
+            ("Quantos labirintos tem o jogo?", "São 8 labirintos da feira, do Beco do Pastel, com tempo de sobra, à Última Laranja, com mais bueiros e relógio curto. O recorde de tempo de cada um fica salvo."),
+            ("Labirinto que Gira é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo

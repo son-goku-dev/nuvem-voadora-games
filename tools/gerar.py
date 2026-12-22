@@ -165,6 +165,11 @@ JOGOS = [
      "No prédio de coral do Porto Submerso, quem opera o elevador é o Lume, o peixe-lanterna, numa cabine de concha que sobe e desce sozinha entre os andares. Você só decide onde ela para: um toque abre a porta no andar, outro fecha e segue. Quem vai na direção da cabine entra primeiro, mas quem vai ao contrário também entra se a porta ficar aberta, e aí a cabine lota, a paciência de todo mundo cai rápido e a reputação do prédio afunda. A Teca, tartaruga carteirinha, ocupa dois lugares mas espera sem reclamar; o Caco, caranguejo entregador, tem pressa e vale mais. São 8 prédios do porto, de 5 a 9 andares, com meta de entregas por turno e estrelas pela reputação que sobrar.",
      "Toque quando a cabine passar no andar de quem espera para abrir a porta, e toque de novo para fechar e seguir. Feche antes de quem vai ao contrário entrar e lotar a cabine.",
      "Elevador Lotado: cabine de concha do Lume no prédio de coral, com peixes esperando nos andares", True),
+    ("labirinto-que-gira", "Labirinto que Gira", "Labirinto", "Puzzle",
+     "Incline o tabuleiro de caixotes e leve a laranja ao caixote da Marta.",
+     "Uma laranja escapou do caixote na feira e agora rola pelo labirinto de caixotes da barraca. Deslizar o dedo inclina o tabuleiro inteiro e a gravidade faz o resto: leve a laranja ao caixote verde da Dona Marta sem cair nos bueiros e antes de o tempo acabar. São 8 labirintos da feira, do Beco do Pastel à Última Laranja, com moedas de feira fora do caminho seguro. Inclinar tudo de uma vez é rápido e descontrolado; inclinar pouco é seguro e lento demais para o relógio. Pegar todas as moedas vale estrela, mas o desvio arrisca a queda.",
+     "Deslize o dedo na direção que quer inclinar o tabuleiro: a laranja rola para onde a gravidade apontar. Solte para nivelar e frear. Desvie dos bueiros pretos e chegue ao caixote verde com estrela.",
+     "Labirinto que Gira: laranja rolando entre caixotes da feira, desviando dos bueiros", True),
 ]
 
 CATEGORIAS = []
