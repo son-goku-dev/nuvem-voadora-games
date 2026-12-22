@@ -155,6 +155,11 @@ JOGOS = [
      "Na Floresta de Papel, quem entrega as cartas é a Rá, raposa de papel kraft de bicicleta. Você desenha a rota dela com um traço só, sem levantar o dedo, e ao soltar a bicicleta executa o desenho casa a casa, na ordem que você escolher. O problema é que a tinta é curta e os guardas da rua moram bem nas linhas retas: tesoura enferrujada, gota de tinta nanquim e formiga de papelão encerram a entrega se o traço cruzar. São 8 ruas de origami, de 3 a 7 casas, com até 3 selos por rua (entrega, economia de tinta e a estrela de papel dourada, que fica fora da rota segura).",
      "Comece o traço na Rá, no correio de papel, e desenhe sem levantar o dedo passando por todas as casas. Soltou, a bicicleta executa. Desvie dos guardas e fique de olho no medidor de tinta.",
      "Rota do Carteiro: raposa de papel de bicicleta seguindo a rota desenhada entre casas de origami", True),
+    ("forno-de-ceramica", "Forno de Cerâmica", "Forno", "Habilidade",
+     "Segure o fole, fique na faixa verde e encha a prateleira da feira.",
+     "Na barraca de cerâmica do Reino da Feira, o Léo sopra o fole do forno de tijolo enquanto a Dona Marta espera a encomenda. Segurar esquenta, soltar esfria, e a peça só ganha forma dentro da faixa verde do termômetro: quente demais racha, frio demais desmancha. A faixa passeia e estreita a cada peça, o forno tem inércia própria e a feira atrapalha com vento, lenha seca e até pombo na chaminé. São 8 peças para a prateleira, da caneca do Seu Zé ao vaso da promoção, e a partir de certo ponto você escolhe: tirar do forno com esmalte simples ou arriscar até o fim pelo esmalte raro.",
+     "Segure o dedo para soprar o fole e esquentar; solte para esfriar. Mantenha a agulha na faixa verde do termômetro até a peça ficar pronta, ou tire do forno antes pelo esmalte simples.",
+     "Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira", True),
 ]
 
 CATEGORIAS = []

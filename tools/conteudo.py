@@ -395,6 +395,20 @@ GUIAS = {
             ("Rota do Carteiro é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "forno-de-ceramica": (
+        [
+            "O forno tem inércia: solte o fole antes de a agulha chegar no topo da faixa, porque a temperatura continua subindo um pouco depois.",
+            "A faixa verde passeia. Olhe para onde ela está indo, não só onde ela está: antecipar o passeio vale mais que corrigir no susto.",
+            "Evento tem aviso: quando aparecer o vento ou a lenha seca, já deixe a temperatura do lado contrário para compensar.",
+            "Tirar do forno cedo garante a peça com esmalte simples. Se a rachadura já está alta, garantir 2 estrelas é melhor que perder a peça pelo esmalte raro.",
+        ],
+        [
+            ("Como joga Forno de Cerâmica?", "Segure o dedo para soprar o fole e esquentar o forno; solte para esfriar. A peça só ganha forma com a temperatura dentro da faixa verde do termômetro. Fora da faixa, a rachadura avança: quente demais racha, frio demais desmancha."),
+            ("O que é tirar do forno antes?", "A partir de 62% da forma, aparece o botão de tirar a peça do forno com esmalte simples, valendo até 2 estrelas. Continuar até o fim rende o esmalte raro e até 3 estrelas, mas arrisca rachar a peça inteira."),
+            ("Quantas peças tem o jogo?", "São 8 peças para encher a prateleira da barraca, da caneca do Seu Zé ao vaso da promoção. Cada uma muda a inércia do forno, estreita a faixa e traz eventos novos: vento da feira, lenha seca e pombo na chaminé."),
+            ("Forno de Cerâmica é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
