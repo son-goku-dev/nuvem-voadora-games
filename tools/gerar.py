@@ -874,7 +874,7 @@ def gerar_post(post):
   </nav>
   <article class="post">
     <header class="post-cabeca">
-      <p class="diario-data"><time datetime="{LASTMOD}">22 de dezembro de 2026</time> · por Vinícius Casarin</p>
+      <p class="diario-data"><time datetime="{LASTMOD}">22 de dezembro de 2026</time></p>
       <h1>{esc(post['titulo'])}</h1>
       <p class="resumo">{esc(post['subtitulo'])}</p>
       <img class="post-foto" src="{thumb(post['imagem'])}" alt="Ilustração do post {esc(post['titulo'])}" width="540" height="337">
