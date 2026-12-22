@@ -95,13 +95,13 @@ GUIAS = {
     ),
     "sobrevivente-de-ondas": (
         [
-            "Não pare de andar: ficar cercado é o que mata, e as gemas de experiência ficam pelo caminho da fuga.",
+            "Não pare de andar: ficar cercado é o que mata, e as estrelas de papel ficam pelo caminho da fuga.",
             "Escolha upgrades pensando na build, não só no momento: cadência e projétil extra escalam muito bem juntos.",
-            "Guarde vida para o chefão a cada cinco ondas; derrotar o chefão devolve fôlego para continuar.",
+            "Guarde vida para a Tesoura-Mestra a cada cinco páginas; derrotar a chefona devolve fôlego para continuar.",
         ],
         [
-            ("Como joga Sobrevivente de Ondas?", "Arraste o dedo para mover com o joystick virtual. A varinha atira sozinha no inimigo mais próximo, e a cada nível você escolhe um de três upgrades."),
-            ("O que acontece a cada cinco ondas?", "Aparece um chefão com barra de vida própria. Vencer o chefão rende recompensa e um respiro antes das ondas apertarem de novo."),
+            ("Como joga Sobrevivente de Ondas?", "Arraste o dedo para mover com o joystick virtual. A Rá lança aviões de papel sozinha no inimigo mais próximo, e a cada nível você escolhe um de três upgrades."),
+            ("O que acontece a cada cinco páginas?", "Aparece a Tesoura-Mestra, com barra de vida própria. Vencer a chefona rende recompensa e um respiro antes das páginas apertarem de novo."),
             ("É grátis e precisa instalar?", "É grátis, sem instalar e sem cadastro: abre no navegador e joga."),
             ("Meu recorde fica salvo?", "O melhor tempo e as eliminações da sua melhor partida ficam salvos no navegador."),
         ],
@@ -204,10 +204,10 @@ GUIAS = {
             "Leia as casas especiais antes de mover: casa de armadilha destrói quem pisa, inclusive a sua peça.",
         ],
         [
-            ("Como joga Xeque na Nuvem?", "É xadrez em tabuleiros que crescem de 4 por 4 até 8 por 8. Capture todas as peças inimigas para vencer a rodada e compre peças, truques e casas especiais na loja entre rodadas."),
+            ("Como joga Gambito de Bolso?", "É xadrez em tabuleiros que crescem de 4 por 4 até 8 por 8. Capture todas as peças inimigas para vencer a rodada e compre peças, truques e casas especiais na loja entre rodadas."),
             ("Preciso saber xadrez para jogar?", "Ajuda, mas o tabuleiro pequeno e os movimentos mostrados ao tocar na peça deixam o jogo acessível para quem só conhece o básico."),
             ("O que é o rei tempestade?", "É o chefão que aparece a cada cinco rodadas, com escudo que absorve uma captura. Vencer ele é o grande teste da partida."),
-            ("Xeque na Nuvem é grátis?", "Sim, grátis no navegador, sem instalar e sem cadastro."),
+            ("Gambito de Bolso é grátis?", "Sim, grátis no navegador, sem instalar e sem cadastro."),
         ],
     ),
     "corte-relampago": (
@@ -547,7 +547,7 @@ POSTS = [
         "slug": "adocao-das-skills-de-gamedev",
         "titulo": "Skills de gamedev: repertório, não chefe",
         "subtitulo": "Como um pacote aberto de skills entrou no template sem mandar no gosto da casa",
-        "descricao": "O estúdio adotou skills abertas de gamedev no template dos jogos: router mais 35 skills selecionadas, só texto, com as regras anti-slop da casa tendo precedência. O primeiro teste foi uma revisão do Xeque na Nuvem.",
+        "descricao": "O estúdio adotou skills abertas de gamedev no template dos jogos: router mais 35 skills selecionadas, só texto, com as regras anti-slop da casa tendo precedência. O primeiro teste foi uma revisão do Gambito de Bolso (antes Xeque na Nuvem).",
         "imagem": "xeque-na-nuvem",
         "corpo": [
             ("p", "Quem faz jogo com IA esbarra num problema chato: a IA sabe programar, mas nem sempre lembra do básico bem feito. Alvo de toque grande o bastante para o dedo, tela que não redesenha à toa, informação que não depende só de cor. São coisas que eu cobraria de qualquer pessoa fazendo jogo para celular, e que eu estava cobrando na mão, jogo a jogo, a cada playtest."),
@@ -559,12 +559,12 @@ POSTS = [
             ("p", "A parte mais importante da adoção não foi técnica, foi de hierarquia. As regras anti-slop da casa têm precedência sobre qualquer skill: sem emoji nos jogos, sem card branco com bordinha colorida, sombra de texto mínima, nada vazando de painel, a marca do estúdio como tela de carregamento. Se uma skill sugerir algo que briga com isso, a skill perde."),
             ("p", "Parece detalhe, mas é o que separa adotar repertório de terceirizar o gosto. Skill pronta sabe o genérico bem feito. Quem decide a cara do jogo, a sensação, o que é slop e o que não é, continuo sendo eu, jogando no celular e mandando corrigir."),
             ("h2", "O primeiro teste foi uma revisão"),
-            ("p", "Antes de usar em jogo novo, rodei as skills como revisão de um jogo pronto, o Xeque na Nuvem. E elas apontaram coisas que as minhas regras não cobriam: os botões de som e pausa tinham cerca de 32 pixels de altura no celular, pequenos demais para o dedo; a tela redesenhava 60 vezes por segundo num jogo de turno, gastando bateria à toa; e as casas especiais do tabuleiro eram sinalizadas só por cor, o que exclui quem não distingue bem as cores."),
+            ("p", "Antes de usar em jogo novo, rodei as skills como revisão de um jogo pronto, o Gambito de Bolso (antes Xeque na Nuvem). E elas apontaram coisas que as minhas regras não cobriam: os botões de som e pausa tinham cerca de 32 pixels de altura no celular, pequenos demais para o dedo; a tela redesenhava 60 vezes por segundo num jogo de turno, gastando bateria à toa; e as casas especiais do tabuleiro eram sinalizadas só por cor, o que exclui quem não distingue bem as cores."),
             ("p", "As correções baratas entraram na hora: redesenhar só quando algo muda na tela e alvos de toque maiores. O resto ficou registrado como dívida conhecida, que é outra vantagem de revisar com repertório: o problema ganha nome e entra na fila, em vez de ficar como sensação vaga de que algo está meio torto."),
             ("h2", "Jogo novo já nasce com router"),
-            ("p", "Depois do teste, jogo novo passou a nascer com o router escolhendo as skills da tarefa. Na Memória em Sequência, por exemplo, a skill de puzzle trouxe a trava de entrada enquanto a sequência é exibida, para o toque apressado não contar como erro. A de áudio fez cada nuvem ter a sua nota, então a sequência se ouve e não só se vê. E a de UI/UX garantiu que cada nuvem se identifica por cor, ícone e som juntos, não só pela cor, que era justamente uma das lições da revisão do Xeque."),
+            ("p", "Depois do teste, jogo novo passou a nascer com o router escolhendo as skills da tarefa. Na Memória em Sequência, por exemplo, a skill de puzzle trouxe a trava de entrada enquanto a sequência é exibida, para o toque apressado não contar como erro. A de áudio fez cada nuvem ter a sua nota, então a sequência se ouve e não só se vê. E a de UI/UX garantiu que cada nuvem se identifica por cor, ícone e som juntos, não só pela cor, que era justamente uma das lições da revisão do Gambito."),
             ("p", "Nada disso aparece como feature na página do jogo. Aparece como ausência de irritação, que é onde o básico bem feito mora. Adotar skill pronta, no fim, é parar de reinventar layout, acessibilidade e performance para gastar o julgamento onde ele importa: direção de arte, sensação de jogo e a decisão de o que merece existir. O repertório cuida do chão. O gosto continua sendo da casa."),
-            ("links", "Para ver na prática:", [("jogue o Xeque na Nuvem", "../../jogo/xeque-na-nuvem/"), ("jogue a Memória em Sequência", "../../jogo/memoria-em-sequencia/"), ("volte ao diário do estúdio", "../../diario/")]),
+            ("links", "Para ver na prática:", [("jogue o Gambito de Bolso", "../../jogo/xeque-na-nuvem/"), ("jogue a Memória em Sequência", "../../jogo/memoria-em-sequencia/"), ("volte ao diário do estúdio", "../../diario/")]),
         ],
     },
     {
