@@ -112,17 +112,24 @@ section{padding:3.2rem 0}
 .palco{padding:1.6rem 0 .6rem}
 .moldura{position:relative;width:min(430px,100%);margin-inline:auto;aspect-ratio:9/16;max-height:min(78vh,764px);background:var(--tinta);border-radius:28px;box-shadow:var(--sombra);overflow:hidden}
 .moldura iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--ceu)}
-.fachada{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;font:inherit;color:#fff;background:var(--tinta)}
+.fachada{position:absolute;inset:0;width:100%;height:100%;color:#fff;background:var(--tinta)}
 .fachada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;opacity:.85}
 .fachada .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,49,74,.05) 40%,rgba(18,49,74,.72) 100%)}
-.fachada .chamada{position:absolute;left:0;right:0;bottom:2rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:0 1.2rem;text-align:center}
-.fachada .play{width:84px;height:84px;border-radius:50%;background:var(--laranja);box-shadow:0 7px 0 var(--laranja-escuro);display:flex;align-items:center;justify-content:center;transition:transform .12s ease}
-.fachada:hover .play,.fachada:focus-visible .play{transform:scale(1.06)}
-.fachada .play svg{width:34px;height:34px;margin-left:5px}
-.fachada .jogar-agora{font-family:"Arial Black",system-ui,sans-serif;text-transform:uppercase;font-size:1.25rem}
+.fachada .chamada{position:absolute;left:0;right:0;bottom:1.6rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:0 1.2rem;text-align:center}
+.fachada .play{width:72px;height:72px;border-radius:50%;background:var(--laranja);box-shadow:0 7px 0 var(--laranja-escuro);display:flex;align-items:center;justify-content:center}
+.fachada .play svg{width:30px;height:30px;margin-left:5px}
+.fachada-botao{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:min(300px,100%);min-height:56px;padding:.85rem 1.4rem;font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em}
 .fachada .gratis{font-weight:700;font-size:.92rem;opacity:.95}
+.icone-expandir{width:20px;height:20px;flex:none}
 .palco-acoes{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
-.palco-acoes .botao{padding:.6rem 1.2rem;font-size:.92rem}
+.palco-acoes .botao{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;flex:1 1 160px;max-width:230px;min-height:54px;padding:.75rem 1.2rem;font-size:1rem}
+.palco-aviso{text-align:center;color:var(--tinta-suave);font-size:.9rem;font-weight:700;margin:.8rem auto 0;max-width:52ch}
+/* Tela cheia: a moldura ocupa a tela e o jogo fica centralizado na
+   proporção de celular, com fundo escuro nas laterais. */
+.moldura:fullscreen{width:100%;height:100%;max-height:none;border-radius:0;background:#0b1c2c;box-shadow:none}
+.moldura:-webkit-full-screen{width:100%;height:100%;max-height:none;border-radius:0;background:#0b1c2c;box-shadow:none}
+.moldura:fullscreen iframe{width:min(100%,56.25vh);left:50%;transform:translateX(-50%)}
+.moldura:-webkit-full-screen iframe{width:min(100%,56.25vh);left:50%;transform:translateX(-50%)}
 .palco-nota{text-align:center;color:var(--tinta-suave);font-size:.88rem;font-weight:600;margin:.8rem auto 0;max-width:52ch}
 
 /* Texto do jogo */

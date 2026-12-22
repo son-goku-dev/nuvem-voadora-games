@@ -120,20 +120,22 @@
 
   <section class="palco" aria-label="Jogar Cozinha em Correria">
     <div class="moldura">
-      <button class="fachada" type="button" data-jogo-src="https://son-goku-dev.github.io/cozinha-em-correria/" data-jogo-titulo="Cozinha em Correria — jogo jogável" aria-label="Jogar Cozinha em Correria agora, grátis e sem instalar">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/cozinha-em-correria/" data-jogo-titulo="Cozinha em Correria — jogo jogável">
         <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/cozinha-em-correria.jpg" alt="Cozinha em Correria: clientes e pedidos" width="540" height="337">
         <span class="veu" aria-hidden="true"></span>
-        <span class="chamada">
+        <div class="chamada">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
-          <span class="jogar-agora">Jogar agora</span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar Cozinha em Correria agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar Cozinha em Correria em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
           <span class="gratis">Grátis, direto no navegador, sem instalar</span>
-        </span>
-      </button>
+        </div>
+      </div>
     </div>
     <div class="palco-acoes">
-      <button class="botao claro" type="button" data-tela-cheia>Tela cheia</button>
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
       <a class="botao claro" href="https://son-goku-dev.github.io/cozinha-em-correria/" target="_blank" rel="noopener">Abrir em nova aba</a>
     </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
     <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
   </section>
 

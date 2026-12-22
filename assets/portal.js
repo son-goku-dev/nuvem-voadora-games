@@ -3,32 +3,84 @@
 
   /* Fachada click-to-play: o iframe do jogo (Godot, ~10 MB de wasm) só é
      injetado depois do clique. Isso evita baixar o jogo antes da hora e
-     faz o áudio nascer de um gesto do usuário, como os navegadores pedem. */
+     faz o áudio nascer de um gesto do usuário, como os navegadores pedem.
+     Dois caminhos de primeira classe: "Jogar agora" carrega na página e
+     "Jogar em tela cheia" carrega e já pede fullscreen na moldura. */
   var fachada = document.querySelector(".fachada[data-jogo-src]");
-  if (fachada) {
-    fachada.addEventListener("click", function () {
-      var iframe = document.createElement("iframe");
-      iframe.src = fachada.getAttribute("data-jogo-src");
-      iframe.title = fachada.getAttribute("data-jogo-titulo") || "Jogo";
-      iframe.setAttribute("allow", "fullscreen; autoplay");
-      iframe.setAttribute("allowfullscreen", "");
-      iframe.setAttribute("loading", "eager");
-      fachada.replaceWith(iframe);
-      iframe.focus();
-    });
+  var moldura = document.querySelector(".moldura");
+  var aviso = document.querySelector("[data-aviso-tela-cheia]");
+
+  function carregarJogo() {
+    if (!fachada || !fachada.parentNode) return null;
+    var iframe = document.createElement("iframe");
+    iframe.src = fachada.getAttribute("data-jogo-src");
+    iframe.title = fachada.getAttribute("data-jogo-titulo") || "Jogo";
+    iframe.setAttribute("allow", "fullscreen; autoplay");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("loading", "eager");
+    fachada.replaceWith(iframe);
+    fachada = null;
+    iframe.focus();
+    return iframe;
   }
 
-  /* Botão de tela cheia da moldura do jogo. */
+  function elementoEmTelaCheia() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  /* Fullscreen mira o contêiner da moldura (não só o iframe) para manter
+     a proporção de celular centralizada com fundo escuro. No iOS Safari,
+     que não tem fullscreen de elemento, a alternativa é abrir o jogo em
+     nova aba, com aviso discreto na página. */
+  function pedirTelaCheia() {
+    if (!moldura) return;
+    if (elementoEmTelaCheia()) {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      return;
+    }
+    var pedir = moldura.requestFullscreen || moldura.webkitRequestFullscreen;
+    if (!pedir) {
+      abrirEmNovaAba();
+      return;
+    }
+    try {
+      var resultado = pedir.call(moldura);
+      if (resultado && resultado.catch) {
+        resultado.catch(function () { abrirEmNovaAba(); });
+      }
+    } catch (erro) {
+      abrirEmNovaAba();
+    }
+  }
+
+  function abrirEmNovaAba() {
+    var link = document.querySelector(".palco-acoes a[target='_blank']");
+    if (aviso) aviso.hidden = false;
+    if (link) window.open(link.href, "_blank", "noopener");
+  }
+
+  if (fachada) {
+    var botaoJogar = fachada.querySelector("[data-jogar]");
+    var botaoJogarTelaCheia = fachada.querySelector("[data-jogar-tela-cheia]");
+    if (botaoJogar) {
+      botaoJogar.addEventListener("click", function () { carregarJogo(); });
+    }
+    if (botaoJogarTelaCheia) {
+      botaoJogarTelaCheia.addEventListener("click", function () {
+        carregarJogo();
+        pedirTelaCheia();
+      });
+    }
+  }
+
+  /* Botão de tela cheia abaixo da moldura, sempre visível. Se o jogo
+     ainda não carregou, carrega primeiro e depois pede fullscreen. */
   var botaoTelaCheia = document.querySelector("[data-tela-cheia]");
   if (botaoTelaCheia) {
     botaoTelaCheia.addEventListener("click", function () {
-      var moldura = document.querySelector(".moldura");
-      if (!moldura) return;
-      if (document.fullscreenElement) {
-        document.exitFullscreen();
-      } else if (moldura.requestFullscreen) {
-        moldura.requestFullscreen();
-      }
+      if (fachada) carregarJogo();
+      pedirTelaCheia();
     });
   }
 
