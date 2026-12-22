@@ -175,6 +175,11 @@ JOGOS = [
      "A Jata, abelha jataí dos Guardiões do Cerrado, sai da colmeia no tronco do ipê amarelo com o dia inteiro pela frente e uma bolsa pequena. Arraste para voar pelo cerrado de terra vermelha e capim dourado, paire sobre as flores para coletar néctar e volte para depositar antes de escurecer. Flor perto vale pouco; flor longe e rara vale muito, mas a bolsa cheia pesa, deixa a Jata lenta e consome o fôlego, e as vespas patrulham justamente as flores mais ricas. O Guará guarda a colmeia, a Ara avisa quando a luz está acabando, e a partir de certo jardim o vento empurra e a fumaça cansa. São 8 jardins, da Trilha do Pequi à Última Flor, com álbum de flores raras e colmeia que cresce com o néctar acumulado.",
      "Arraste o dedo em qualquer lugar da tela para voar com o joystick virtual. Paire sobre a flor para coletar e volte à colmeia no ipê para depositar e recuperar o fôlego antes de escurecer.",
      "Abelha da Manhã: a Jata voando entre flores do cerrado, fugindo da vespa", True),
+    ("sino-da-vila", "Sino da Vila", "Ritmo", "Ritmo",
+     "Empurre o sino no ritmo. Cada aparelho pede badalada leve ou forte.",
+     "No ferro-velho da Oficina de Sucata, o dia começa com a badalada do sino de sucata pendurado na torre de andaime. A Torra, a torradeira rápida, segura a corda, e você empurra tocando no ritmo do balanço: toque no fundo do arco para ganhar força, toque no extremo para segurar a corda e frear. Cada badalada acorda o próximo eletrodoméstico nas casinhas do pátio, mas cada um pede uma intensidade: os leves se assustam com badalada forte e um vizinho volta a dormir, os pesados, como o Gelão, só acordam com badalada forte. São 6 setores do ferro-velho, do Setor dos Pneus ao Amanhecer com quinze aparelhos, com vento que empurra o sino sem pedir licença e o gato do ferro-velho dormindo na corda e amortecendo tudo. Empurrar sempre enrola a corda; nunca empurrar deixa a vila dormindo.",
+     "Toque quando o sino passar pelo fundo do balanço para empurrar a favor do movimento. Toque no extremo, quando ele quase para, para segurar a corda e frear. Acorde todos os aparelhos do setor antes de o tempo acabar, respeitando a etiqueta LEVE ou FORTE de cada um.",
+     "Sino da Vila: sino de sucata balançando na torre do ferro-velho ao amanhecer, com aparelhos acordando nas casinhas", True),
 ]
 
 CATEGORIAS = []

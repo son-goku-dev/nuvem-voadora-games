@@ -457,6 +457,22 @@ GUIAS = {
             ("Abelha da Manhã é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "sino-da-vila": (
+        [
+            "Empurre no fundo do balanço, quando o sino passa mais rápido. Toque fora de ritmo não só não ajuda: ele amortece o sino e rouba a força que você já tinha.",
+            "Para frear, toque no extremo do arco, quando o sino quase para. Segurar a corda é o jeito de sair de uma badalada forte para uma leve sem esperar o balanço morrer sozinho.",
+            "Olhe a etiqueta do próximo aparelho antes de empurrar. Se vem um LEVE depois de um FORTE, comece a frear uma badalada antes, não na hora.",
+            "O medidor FORÇA à direita mostra onde você está: verde é badalada leve, vermelho é forte, e o topo enrolado é a corda enrolando. Mirar no meio da faixa é mais seguro que mirar na borda.",
+            "Assustar um aparelho leve faz um vizinho voltar a dormir. Um susto custa mais tempo que duas badaladas fracas, então na dúvida, freia.",
+        ],
+        [
+            ("Como joga Sino da Vila?", "O sino de sucata balança como pêndulo na torre do ferro-velho. Toque no fundo do balanço para empurrar a favor do movimento e ganhar força; toque no extremo para segurar a corda e frear. Cada badalada no extremo do arco acorda o próximo eletrodoméstico, se a intensidade for a que ele pede: etiqueta LEVE quer badalada suave, etiqueta FORTE quer badalada forte. Acorde todos os aparelhos do setor antes de o tempo acabar. São 6 setores, com vento e gato na corda nos últimos."),
+            ("O que acontece se a badalada for forte demais?", "Se o próximo aparelho é leve, ele se assusta: o combo zera e um aparelho já acordado volta a dormir. Se você empurrar além da conta, a corda enrola e o sino perde quase todo o balanço. Força demais é tão ruim quanto força de menos."),
+            ("Como eu diminuo a força do sino?", "Toque no extremo do balanço, quando o sino quase para no alto do arco: a Torra segura a corda e freia. É o movimento essencial para passar de um aparelho forte para um leve sem perder tempo esperando o sino acalmar sozinho."),
+            ("Quem são a Torra e o gato?", "São da Oficina de Sucata, o kit de lore sorteado para o jogo: eletrodomésticos velhos que ganharam vida no ferro-velho. A Torra é a torradeira rápida que segura a corda do sino, o Gelão é a geladeira pesada que só acorda com badalada forte, e o gato do ferro-velho dorme em cima da corda nos setores finais, amortecendo o balanço."),
+            ("Sino da Vila é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
