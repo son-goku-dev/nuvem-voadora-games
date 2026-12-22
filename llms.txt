@@ -31,11 +31,12 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Trem de Um Desvio](https://nuvemvoadoragames.com.br/jogo/trem-de-um-desvio/): Desvio. Um toque vira o desvio. Leve o vagão à estação certa do cerrado.
 - [Ponte de Papel](https://nuvemvoadoragames.com.br/jogo/ponte-de-papel/): Desenho. Desenhe a ponte entre as barracas. Arco aguenta, reta racha.
 - [Farol no Breu](https://nuvemvoadoragames.com.br/jogo/farol-no-breu/): Farol. Gire o feixe do Lume. Barco iluminado desvia, no escuro encalha.
+- [Rota do Carteiro](https://nuvemvoadoragames.com.br/jogo/rota-do-carteiro/): Desenho. Desenhe a rota num traço só. A Rá executa, a tinta é curta.
 
 ## Categorias
 
 - [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata.
-- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel.
+- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro.
 - [Jogos de ação](https://nuvemvoadoragames.com.br/jogos/acao/): Sobrevivente de Ondas, Cobra Arena.
 - [Jogos de estratégia](https://nuvemvoadoragames.com.br/jogos/estrategia/): Defesa Merge, Xeque na Nuvem.
 - [Jogos de corrida](https://nuvemvoadoragames.com.br/jogos/corrida/): Corredor de Faixas, Deriva de Um Botão, Salto de Gravidade.

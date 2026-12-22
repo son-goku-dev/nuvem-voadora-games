@@ -150,6 +150,11 @@ JOGOS = [
      "À noite, os barquinhos do Porto Submerso entram na baía sem enxergar as pedras, e quem acende o caminho é o Lume, o peixe-lanterna faroleiro. Arraste o dedo para girar o feixe do farol de coral: barco iluminado enxerga e desvia das pedras, mas no escuro ele segue reto e encalha. São 8 baías por profundidade, com correnteza empurrando os barcos de lado, neblina encurtando o feixe e a Teca, a tartaruga carteirinha, esperando todo mundo no cais. O recorde é o total de barcos salvos numa noite só.",
      "Arraste o dedo para mirar o feixe do farol. Mantenha os barcos na luz perto das pedras: iluminado desvia, no escuro segue reto.",
      "Farol no Breu: feixe de luz guiando barquinhos entre pedras", True),
+    ("rota-do-carteiro", "Rota do Carteiro", "Desenho", "Puzzle",
+     "Desenhe a rota num traço só. A Rá executa, a tinta é curta.",
+     "Na Floresta de Papel, quem entrega as cartas é a Rá, raposa de papel kraft de bicicleta. Você desenha a rota dela com um traço só, sem levantar o dedo, e ao soltar a bicicleta executa o desenho casa a casa, na ordem que você escolher. O problema é que a tinta é curta e os guardas da rua moram bem nas linhas retas: tesoura enferrujada, gota de tinta nanquim e formiga de papelão encerram a entrega se o traço cruzar. São 8 ruas de origami, de 3 a 7 casas, com até 3 selos por rua (entrega, economia de tinta e a estrela de papel dourada, que fica fora da rota segura).",
+     "Comece o traço na Rá, no correio de papel, e desenhe sem levantar o dedo passando por todas as casas. Soltou, a bicicleta executa. Desvie dos guardas e fique de olho no medidor de tinta.",
+     "Rota do Carteiro: raposa de papel de bicicleta seguindo a rota desenhada entre casas de origami", True),
 ]
 
 CATEGORIAS = []

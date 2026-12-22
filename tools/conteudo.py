@@ -381,6 +381,20 @@ GUIAS = {
             ("Farol no Breu é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "rota-do-carteiro": (
+        [
+            "A linha reta entre duas casas quase sempre tem um guarda no meio. Contorne com curva curta: desvio largo come a tinta do resto da rua.",
+            "A ordem das casas é sua. Às vezes entregar a casa do fundo primeiro deixa a volta muito mais barata que ir na ordem da rua.",
+            "A estrela de papel fica fora da rota segura de propósito. Pegar ela pode custar o selo de economia: escolha qual selo você quer.",
+            "Falhou? A rota anterior fica de fantasma tracejado. Corrija só o trecho que deu errado em vez de redesenhar tudo.",
+        ],
+        [
+            ("Como joga Rota do Carteiro?", "Desenhe a rota com um traço só, começando na Rá no correio de papel e passando por todas as casas marcadas, sem levantar o dedo. Ao soltar, a bicicleta executa o desenho. Cruzar a tesoura, a gota de tinta ou a formiga encerra a entrega, e a tinta do traço é limitada."),
+            ("Quem é a Rá?", "A raposa de papel kraft carteirinha da Floresta de Papel, o kit de lore sorteado para o jogo. Ela entrega cartas para o Sapo, a Garça, o Tatu, a Coruja e os outros moradores das casas de origami."),
+            ("Quantas ruas tem o jogo?", "São 8 ruas, do Rio de Papel à Última Dobra, com 3 a 7 casas por rua, mais obstáculos e tinta relativamente mais curta a cada rua. Cada rua rende até 3 selos: entrega, economia de tinta e estrela de papel."),
+            ("Rota do Carteiro é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
