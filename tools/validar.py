@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMINIO = "https://nuvemvoadoragames.com.br"
+GTM_ID = "GTM-NF4V6H4D"
 erros = []
 
 
@@ -107,6 +108,22 @@ for rel, esperada in indexaveis.items():
     if "noindex" in texto:
         erro(f"página indexável com noindex: {rel}")
 
+    # GTM com consentimento: loader gated, noscript, banner e rever escolha.
+    if GTM_ID not in texto:
+        erro(f"sem container GTM {GTM_ID} em {rel}")
+    if "googletagmanager.com/gtm.js?id=" not in texto:
+        erro(f"sem loader do GTM em {rel}")
+    if f"googletagmanager.com/ns.html?id={GTM_ID}" not in texto:
+        erro(f"sem noscript do GTM em {rel}")
+    if "nv-consentimento" not in texto or "nv-consentimento-analytics" not in texto:
+        erro(f"sem banner/chave de consentimento LGPD em {rel}")
+    if "data-rever-consentimento" not in texto:
+        erro(f"sem link para rever consentimento em {rel}")
+    if "window.nuvemEvento" not in texto:
+        erro(f"sem ponte nuvemEvento em {rel}")
+    if 'data-jogar-clique' not in texto and rel in ("index.html", "jogos/index.html"):
+        erro(f"sem botões Jogar instrumentados em {rel}")
+
     m = re.search(r"<title>(.*?)</title>", texto, re.S)
     titulo = m.group(1).strip() if m else ""
     if not titulo:
@@ -142,10 +159,15 @@ for rel, esperada in indexaveis.items():
             erro(f"sem seção de FAQ em {rel}")
         if "data-jogar-tela-cheia" not in texto:
             erro(f"sem botão Jogar em tela cheia em {rel}")
+        if "data-jogo-slug=" not in texto:
+            erro(f"sem slug instrumentado para jogar_clique em {rel}")
     if rel == "jogos/index.html" or (rel.startswith("jogos/") and rel != "jogos/index.html"):
         for tipo in ("ItemList", "BreadcrumbList"):
             if tipo not in tipos:
                 erro(f"sem schema {tipo} em {rel}")
+    if rel.startswith("jogos/") and rel != "jogos/index.html":
+        if "data-categoria-vista=" not in texto:
+            erro(f"sem categoria instrumentada para categoria_vista em {rel}")
     if rel.startswith("diario/") and rel != "diario/index.html":
         for tipo in ("Article", "BreadcrumbList"):
             if tipo not in tipos:
@@ -228,6 +250,14 @@ else:
 for nome in ("robots.txt", "llms.txt", "assets/portal.css", "assets/portal.js"):
     if not os.path.isfile(os.path.join(RAIZ, nome)):
         erro(f"arquivo faltando: {nome}")
+
+portal_js = open(os.path.join(RAIZ, "assets", "portal.js"), encoding="utf-8").read()
+for evento in ("jogar_clique", "categoria_vista"):
+    if evento not in portal_js:
+        erro(f"assets/portal.js sem evento {evento}")
+portal_css = open(os.path.join(RAIZ, "assets", "portal.css"), encoding="utf-8").read()
+if ".nv-consentimento" not in portal_css:
+    erro("assets/portal.css sem estilo do banner de consentimento")
 
 robots = open(os.path.join(RAIZ, "robots.txt"), encoding="utf-8").read()
 if f"Sitemap: {DOMINIO}/sitemap.xml" not in robots:

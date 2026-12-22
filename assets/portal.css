@@ -188,3 +188,10 @@ footer nav{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-
 .post-outros a{color:var(--ceu)}
 footer .rodape-categorias{margin-top:.6rem;gap:.9rem}
 footer .rodape-categorias a{font-size:.86rem}
+
+/* Consentimento de cookies de medição (GTM só após aceite) */
+.nv-consentimento{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:80;width:min(560px,calc(100% - 2rem));background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.9rem}
+.nv-consentimento p{margin:0;font-weight:600;color:var(--tinta);font-size:.98rem}
+.nv-consentimento-acoes{display:flex;gap:.7rem;flex-wrap:wrap}
+.nv-consentimento-acoes .botao{flex:1 1 140px;text-align:center;padding:.7rem 1.2rem}
+footer .link-privacidade{background:none;border:0;padding:0;font:inherit;font-size:.9rem;font-weight:700;color:var(--amarelo);cursor:pointer;text-decoration:underline;text-underline-offset:3px}

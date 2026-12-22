@@ -3,6 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
 <title>Todos os jogos grátis online (31) | Nuvem Voadora Games</title>
 <meta name="description" content="Lista completa com os 31 jogos mobile grátis da Nuvem Voadora Studios: puzzle, corrida, idle, ação, ritmo e mais, jogáveis no navegador sem instalar.">
 <meta name="robots" content="index, follow">
@@ -239,6 +315,7 @@
 </script>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
@@ -298,7 +375,7 @@
         <div class="corpo">
           <h3><a href="../jogo/torre-infinita/">Torre Infinita</a></h3>
           <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
-          <a class="botao" href="../jogo/torre-infinita/" aria-label="Jogar Torre Infinita">Jogar</a>
+          <a class="botao" href="../jogo/torre-infinita/" aria-label="Jogar Torre Infinita" data-jogar-clique data-jogo-slug="torre-infinita" data-jogo-nome="Torre Infinita" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Merge de Frutas" data-categoria="Puzzle">
@@ -307,7 +384,7 @@
         <div class="corpo">
           <h3><a href="../jogo/merge-de-frutas/">Merge de Frutas</a></h3>
           <p>Funda frutas iguais até formar a melancia gigante.</p>
-          <a class="botao" href="../jogo/merge-de-frutas/" aria-label="Jogar Merge de Frutas">Jogar</a>
+          <a class="botao" href="../jogo/merge-de-frutas/" aria-label="Jogar Merge de Frutas" data-jogar-clique data-jogo-slug="merge-de-frutas" data-jogo-nome="Merge de Frutas" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Blocos de Encaixe" data-categoria="Puzzle">
@@ -316,7 +393,7 @@
         <div class="corpo">
           <h3><a href="../jogo/blocos-de-encaixe/">Blocos de Encaixe</a></h3>
           <p>Complete linhas e colunas na grade 8x8.</p>
-          <a class="botao" href="../jogo/blocos-de-encaixe/" aria-label="Jogar Blocos de Encaixe">Jogar</a>
+          <a class="botao" href="../jogo/blocos-de-encaixe/" aria-label="Jogar Blocos de Encaixe" data-jogar-clique data-jogo-slug="blocos-de-encaixe" data-jogo-nome="Blocos de Encaixe" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Sobrevivente de Ondas" data-categoria="Ação">
@@ -325,7 +402,7 @@
         <div class="corpo">
           <h3><a href="../jogo/sobrevivente-de-ondas/">Sobrevivente de Ondas</a></h3>
           <p>A Rá lança aviões de papel contra formigas de papelão e tesouras. Sobreviva às páginas e monte sua build.</p>
-          <a class="botao" href="../jogo/sobrevivente-de-ondas/" aria-label="Jogar Sobrevivente de Ondas">Jogar</a>
+          <a class="botao" href="../jogo/sobrevivente-de-ondas/" aria-label="Jogar Sobrevivente de Ondas" data-jogar-clique data-jogo-slug="sobrevivente-de-ondas" data-jogo-nome="Sobrevivente de Ondas" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Defesa Merge" data-categoria="Estratégia">
@@ -334,7 +411,7 @@
         <div class="corpo">
           <h3><a href="../jogo/defesa-merge/">Defesa Merge</a></h3>
           <p>Funda torres iguais e proteja o castelo.</p>
-          <a class="botao" href="../jogo/defesa-merge/" aria-label="Jogar Defesa Merge">Jogar</a>
+          <a class="botao" href="../jogo/defesa-merge/" aria-label="Jogar Defesa Merge" data-jogar-clique data-jogo-slug="defesa-merge" data-jogo-nome="Defesa Merge" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Corredor de Faixas" data-categoria="Corrida">
@@ -343,7 +420,7 @@
         <div class="corpo">
           <h3><a href="../jogo/corredor-de-faixas/">Corredor de Faixas</a></h3>
           <p>Desvie, colete moedas e raspe nos obstáculos.</p>
-          <a class="botao" href="../jogo/corredor-de-faixas/" aria-label="Jogar Corredor de Faixas">Jogar</a>
+          <a class="botao" href="../jogo/corredor-de-faixas/" aria-label="Jogar Corredor de Faixas" data-jogar-clique data-jogo-slug="corredor-de-faixas" data-jogo-nome="Corredor de Faixas" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Cliqueiro Idle" data-categoria="Idle">
@@ -352,7 +429,7 @@
         <div class="corpo">
           <h3><a href="../jogo/cliqueiro-idle/">Cliqueiro Idle</a></h3>
           <p>Da barraquinha ao império gastronômico, um toque por vez.</p>
-          <a class="botao" href="../jogo/cliqueiro-idle/" aria-label="Jogar Cliqueiro Idle">Jogar</a>
+          <a class="botao" href="../jogo/cliqueiro-idle/" aria-label="Jogar Cliqueiro Idle" data-jogar-clique data-jogo-slug="cliqueiro-idle" data-jogo-nome="Cliqueiro Idle" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Ritmo de Toque" data-categoria="Ritmo">
@@ -361,7 +438,7 @@
         <div class="corpo">
           <h3><a href="../jogo/ritmo-de-toque/">Ritmo de Toque</a></h3>
           <p>A melodia que você ouve é o chart: toque na faixa quando a nota pousar.</p>
-          <a class="botao" href="../jogo/ritmo-de-toque/" aria-label="Jogar Ritmo de Toque">Jogar</a>
+          <a class="botao" href="../jogo/ritmo-de-toque/" aria-label="Jogar Ritmo de Toque" data-jogar-clique data-jogo-slug="ritmo-de-toque" data-jogo-nome="Ritmo de Toque" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Cobra Arena" data-categoria="Ação">
@@ -370,7 +447,7 @@
         <div class="corpo">
           <h3><a href="../jogo/cobra-arena/">Cobra Arena</a></h3>
           <p>Coma orbes, cresça e corte as rivais. Se bater a cabeça, vira comida.</p>
-          <a class="botao" href="../jogo/cobra-arena/" aria-label="Jogar Cobra Arena">Jogar</a>
+          <a class="botao" href="../jogo/cobra-arena/" aria-label="Jogar Cobra Arena" data-jogar-clique data-jogo-slug="cobra-arena" data-jogo-nome="Cobra Arena" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Pesca de Coleção" data-categoria="Coleção">
@@ -379,7 +456,7 @@
         <div class="corpo">
           <h3><a href="../jogo/pesca-de-colecao/">Pesca de Coleção</a></h3>
           <p>16 espécies num lago no céu. Alguns só aparecem à noite ou na chuva.</p>
-          <a class="botao" href="../jogo/pesca-de-colecao/" aria-label="Jogar Pesca de Coleção">Jogar</a>
+          <a class="botao" href="../jogo/pesca-de-colecao/" aria-label="Jogar Pesca de Coleção" data-jogar-clique data-jogo-slug="pesca-de-colecao" data-jogo-nome="Pesca de Coleção" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Deriva de Um Botão" data-categoria="Corrida">
@@ -388,7 +465,7 @@
         <div class="corpo">
           <h3><a href="../jogo/deriva-de-um-botao/">Deriva de Um Botão</a></h3>
           <p>Segurar vira pra direita, soltar vira pra esquerda. Não existe ir reto.</p>
-          <a class="botao" href="../jogo/deriva-de-um-botao/" aria-label="Jogar Deriva de Um Botão">Jogar</a>
+          <a class="botao" href="../jogo/deriva-de-um-botao/" aria-label="Jogar Deriva de Um Botão" data-jogar-clique data-jogo-slug="deriva-de-um-botao" data-jogo-nome="Deriva de Um Botão" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Gambito de Bolso" data-categoria="Estratégia">
@@ -397,7 +474,7 @@
         <div class="corpo">
           <h3><a href="../jogo/xeque-na-nuvem/">Gambito de Bolso</a></h3>
           <p>Xadrez em tabuleiro pequeno, com loja, reservas e truques que quebram as regras.</p>
-          <a class="botao" href="../jogo/xeque-na-nuvem/" aria-label="Jogar Gambito de Bolso">Jogar</a>
+          <a class="botao" href="../jogo/xeque-na-nuvem/" aria-label="Jogar Gambito de Bolso" data-jogar-clique data-jogo-slug="xeque-na-nuvem" data-jogo-nome="Gambito de Bolso" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Corte Relâmpago" data-categoria="Reflexo">
@@ -406,7 +483,7 @@
         <div class="corpo">
           <h3><a href="../jogo/corte-relampago/">Corte Relâmpago</a></h3>
           <p>Deslize e corte as frutas. Combo vale mais, bomba tira vida.</p>
-          <a class="botao" href="../jogo/corte-relampago/" aria-label="Jogar Corte Relâmpago">Jogar</a>
+          <a class="botao" href="../jogo/corte-relampago/" aria-label="Jogar Corte Relâmpago" data-jogar-clique data-jogo-slug="corte-relampago" data-jogo-nome="Corte Relâmpago" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Escavação Idle" data-categoria="Idle">
@@ -415,7 +492,7 @@
         <div class="corpo">
           <h3><a href="../jogo/escavacao-idle/">Escavação Idle</a></h3>
           <p>Cave cada vez mais fundo atrás de minérios raros, mesmo offline.</p>
-          <a class="botao" href="../jogo/escavacao-idle/" aria-label="Jogar Escavação Idle">Jogar</a>
+          <a class="botao" href="../jogo/escavacao-idle/" aria-label="Jogar Escavação Idle" data-jogar-clique data-jogo-slug="escavacao-idle" data-jogo-nome="Escavação Idle" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Bichinho Evolutivo" data-categoria="Coleção">
@@ -424,7 +501,7 @@
         <div class="corpo">
           <h3><a href="../jogo/bichinho-evolutivo/">Bichinho Evolutivo</a></h3>
           <p>Cuide da nuvenzinha e veja ela evoluir pelo seu jeito de cuidar.</p>
-          <a class="botao" href="../jogo/bichinho-evolutivo/" aria-label="Jogar Bichinho Evolutivo">Jogar</a>
+          <a class="botao" href="../jogo/bichinho-evolutivo/" aria-label="Jogar Bichinho Evolutivo" data-jogar-clique data-jogo-slug="bichinho-evolutivo" data-jogo-nome="Bichinho Evolutivo" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Memória em Sequência" data-categoria="Puzzle">
@@ -433,7 +510,7 @@
         <div class="corpo">
           <h3><a href="../jogo/memoria-em-sequencia/">Memória em Sequência</a></h3>
           <p>Observe, ouça e repita. A sequência cresce a cada rodada.</p>
-          <a class="botao" href="../jogo/memoria-em-sequencia/" aria-label="Jogar Memória em Sequência">Jogar</a>
+          <a class="botao" href="../jogo/memoria-em-sequencia/" aria-label="Jogar Memória em Sequência" data-jogar-clique data-jogo-slug="memoria-em-sequencia" data-jogo-nome="Memória em Sequência" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Pênalti de Timing" data-categoria="Reflexo">
@@ -442,7 +519,7 @@
         <div class="corpo">
           <h3><a href="../jogo/penalti-de-timing/">Pênalti de Timing</a></h3>
           <p>Dois toques no tempo certo. O goleiro aprende a ler você.</p>
-          <a class="botao" href="../jogo/penalti-de-timing/" aria-label="Jogar Pênalti de Timing">Jogar</a>
+          <a class="botao" href="../jogo/penalti-de-timing/" aria-label="Jogar Pênalti de Timing" data-jogar-clique data-jogo-slug="penalti-de-timing" data-jogo-nome="Pênalti de Timing" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Estacionamento Puzzle" data-categoria="Puzzle">
@@ -451,7 +528,7 @@
         <div class="corpo">
           <h3><a href="../jogo/estacionamento-puzzle/">Estacionamento Puzzle</a></h3>
           <p>60 fases deslizando carros pra liberar a saída da nuvem.</p>
-          <a class="botao" href="../jogo/estacionamento-puzzle/" aria-label="Jogar Estacionamento Puzzle">Jogar</a>
+          <a class="botao" href="../jogo/estacionamento-puzzle/" aria-label="Jogar Estacionamento Puzzle" data-jogar-clique data-jogo-slug="estacionamento-puzzle" data-jogo-nome="Estacionamento Puzzle" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Cozinha em Correria" data-categoria="Reflexo">
@@ -460,7 +537,7 @@
         <div class="corpo">
           <h3><a href="../jogo/cozinha-em-correria/">Cozinha em Correria</a></h3>
           <p>Monte os pedidos na ordem certa antes de a paciência acabar.</p>
-          <a class="botao" href="../jogo/cozinha-em-correria/" aria-label="Jogar Cozinha em Correria">Jogar</a>
+          <a class="botao" href="../jogo/cozinha-em-correria/" aria-label="Jogar Cozinha em Correria" data-jogar-clique data-jogo-slug="cozinha-em-correria" data-jogo-nome="Cozinha em Correria" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Salto de Gravidade" data-categoria="Corrida">
@@ -469,7 +546,7 @@
         <div class="corpo">
           <h3><a href="../jogo/salto-de-gravidade/">Salto de Gravidade</a></h3>
           <p>Toque inverte a gravidade. Espinhos no chão e no teto.</p>
-          <a class="botao" href="../jogo/salto-de-gravidade/" aria-label="Jogar Salto de Gravidade">Jogar</a>
+          <a class="botao" href="../jogo/salto-de-gravidade/" aria-label="Jogar Salto de Gravidade" data-jogar-clique data-jogo-slug="salto-de-gravidade" data-jogo-nome="Salto de Gravidade" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Mira e Reflexo" data-categoria="Reflexo">
@@ -478,7 +555,7 @@
         <div class="corpo">
           <h3><a href="../jogo/mira-e-reflexo/">Mira e Reflexo</a></h3>
           <p>Alvos surgem e somem. Acerte o centro, fuja da tempestade.</p>
-          <a class="botao" href="../jogo/mira-e-reflexo/" aria-label="Jogar Mira e Reflexo">Jogar</a>
+          <a class="botao" href="../jogo/mira-e-reflexo/" aria-label="Jogar Mira e Reflexo" data-jogar-clique data-jogo-slug="mira-e-reflexo" data-jogo-nome="Mira e Reflexo" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Cordas da Sucata" data-categoria="Habilidade">
@@ -487,7 +564,7 @@
         <div class="corpo">
           <h3><a href="../jogo/cordas-da-sucata/">Cordas da Sucata</a></h3>
           <p>A Torra balança em correntes pelo ferro-velho. Solte na hora certa.</p>
-          <a class="botao" href="../jogo/cordas-da-sucata/" aria-label="Jogar Cordas da Sucata">Jogar</a>
+          <a class="botao" href="../jogo/cordas-da-sucata/" aria-label="Jogar Cordas da Sucata" data-jogar-clique data-jogo-slug="cordas-da-sucata" data-jogo-nome="Cordas da Sucata" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Trem de Um Desvio" data-categoria="Reflexo">
@@ -496,7 +573,7 @@
         <div class="corpo">
           <h3><a href="../jogo/trem-de-um-desvio/">Trem de Um Desvio</a></h3>
           <p>Um toque vira o desvio. Leve o vagão à estação certa do cerrado.</p>
-          <a class="botao" href="../jogo/trem-de-um-desvio/" aria-label="Jogar Trem de Um Desvio">Jogar</a>
+          <a class="botao" href="../jogo/trem-de-um-desvio/" aria-label="Jogar Trem de Um Desvio" data-jogar-clique data-jogo-slug="trem-de-um-desvio" data-jogo-nome="Trem de Um Desvio" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Ponte de Papel" data-categoria="Puzzle">
@@ -505,7 +582,7 @@
         <div class="corpo">
           <h3><a href="../jogo/ponte-de-papel/">Ponte de Papel</a></h3>
           <p>Desenhe a ponte entre as barracas. Arco aguenta, reta racha.</p>
-          <a class="botao" href="../jogo/ponte-de-papel/" aria-label="Jogar Ponte de Papel">Jogar</a>
+          <a class="botao" href="../jogo/ponte-de-papel/" aria-label="Jogar Ponte de Papel" data-jogar-clique data-jogo-slug="ponte-de-papel" data-jogo-nome="Ponte de Papel" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Farol no Breu" data-categoria="Reflexo">
@@ -514,7 +591,7 @@
         <div class="corpo">
           <h3><a href="../jogo/farol-no-breu/">Farol no Breu</a></h3>
           <p>Gire o feixe do Lume. Barco iluminado desvia, no escuro encalha.</p>
-          <a class="botao" href="../jogo/farol-no-breu/" aria-label="Jogar Farol no Breu">Jogar</a>
+          <a class="botao" href="../jogo/farol-no-breu/" aria-label="Jogar Farol no Breu" data-jogar-clique data-jogo-slug="farol-no-breu" data-jogo-nome="Farol no Breu" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Rota do Carteiro" data-categoria="Puzzle">
@@ -523,7 +600,7 @@
         <div class="corpo">
           <h3><a href="../jogo/rota-do-carteiro/">Rota do Carteiro</a></h3>
           <p>Desenhe a rota num traço só. A Rá executa, a tinta é curta.</p>
-          <a class="botao" href="../jogo/rota-do-carteiro/" aria-label="Jogar Rota do Carteiro">Jogar</a>
+          <a class="botao" href="../jogo/rota-do-carteiro/" aria-label="Jogar Rota do Carteiro" data-jogar-clique data-jogo-slug="rota-do-carteiro" data-jogo-nome="Rota do Carteiro" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Forno de Cerâmica" data-categoria="Habilidade">
@@ -532,7 +609,7 @@
         <div class="corpo">
           <h3><a href="../jogo/forno-de-ceramica/">Forno de Cerâmica</a></h3>
           <p>Segure o fole, fique na faixa verde e encha a prateleira da feira.</p>
-          <a class="botao" href="../jogo/forno-de-ceramica/" aria-label="Jogar Forno de Cerâmica">Jogar</a>
+          <a class="botao" href="../jogo/forno-de-ceramica/" aria-label="Jogar Forno de Cerâmica" data-jogar-clique data-jogo-slug="forno-de-ceramica" data-jogo-nome="Forno de Cerâmica" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Elevador Lotado" data-categoria="Habilidade">
@@ -541,7 +618,7 @@
         <div class="corpo">
           <h3><a href="../jogo/elevador-lotado/">Elevador Lotado</a></h3>
           <p>A cabine sobe e desce sozinha. Abra no andar certo e não deixe lotar.</p>
-          <a class="botao" href="../jogo/elevador-lotado/" aria-label="Jogar Elevador Lotado">Jogar</a>
+          <a class="botao" href="../jogo/elevador-lotado/" aria-label="Jogar Elevador Lotado" data-jogar-clique data-jogo-slug="elevador-lotado" data-jogo-nome="Elevador Lotado" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Labirinto que Gira" data-categoria="Puzzle">
@@ -550,7 +627,7 @@
         <div class="corpo">
           <h3><a href="../jogo/labirinto-que-gira/">Labirinto que Gira</a></h3>
           <p>Incline o tabuleiro de caixotes e leve a laranja ao caixote da Marta.</p>
-          <a class="botao" href="../jogo/labirinto-que-gira/" aria-label="Jogar Labirinto que Gira">Jogar</a>
+          <a class="botao" href="../jogo/labirinto-que-gira/" aria-label="Jogar Labirinto que Gira" data-jogar-clique data-jogo-slug="labirinto-que-gira" data-jogo-nome="Labirinto que Gira" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Abelha da Manhã" data-categoria="Habilidade">
@@ -559,7 +636,7 @@
         <div class="corpo">
           <h3><a href="../jogo/abelha-da-manha/">Abelha da Manhã</a></h3>
           <p>Colete néctar no cerrado e volte ao ipê antes de escurecer.</p>
-          <a class="botao" href="../jogo/abelha-da-manha/" aria-label="Jogar Abelha da Manhã">Jogar</a>
+          <a class="botao" href="../jogo/abelha-da-manha/" aria-label="Jogar Abelha da Manhã" data-jogar-clique data-jogo-slug="abelha-da-manha" data-jogo-nome="Abelha da Manhã" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Sino da Vila" data-categoria="Ritmo">
@@ -568,7 +645,7 @@
         <div class="corpo">
           <h3><a href="../jogo/sino-da-vila/">Sino da Vila</a></h3>
           <p>Empurre o sino no ritmo. Cada aparelho pede badalada leve ou forte.</p>
-          <a class="botao" href="../jogo/sino-da-vila/" aria-label="Jogar Sino da Vila">Jogar</a>
+          <a class="botao" href="../jogo/sino-da-vila/" aria-label="Jogar Sino da Vila" data-jogar-clique data-jogo-slug="sino-da-vila" data-jogo-nome="Sino da Vila" data-origem="card">Jogar</a>
         </div>
       </article>
     </div>
@@ -597,6 +674,7 @@
       <a href="../jogos/reflexo/">Jogos de reflexo</a>
     </nav>
     <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
   </div>
 </footer>
 <script src="../assets/portal.js" defer></script>

@@ -79,6 +79,31 @@ Domínio final já assumido em tudo: `https://nuvemvoadoragames.com.br`.
 - HTML semântico, alt descritivo, headings em ordem e links internos
   relativos, que funcionam tanto no `github.io` quanto no domínio final.
 
+## Analytics (GTM)
+
+Google Tag Manager, container **`GTM-NF4V6H4D`**, instalado pelo gerador
+em todas as páginas (loader no `head` + `noscript` no `body`), com
+consentimento LGPD: banner discreto no rodapé, o container só baixa
+depois do aceite, escolha salva em `localStorage` na chave
+`nv-consentimento-analytics` e link "Privacidade e cookies" no rodapé
+para rever a escolha. Recusar não carrega nada; o `noscript` padrão só
+dispara em navegador sem JavaScript, onde o banner não roda. O mesmo
+container e a mesma chave valem para a casca dos jogos (template
+`publish_web.py`); nos `github.io` a escolha é compartilhada entre os
+jogos, no domínio do portal é separada.
+
+Eventos no `dataLayer` (além do page view do próprio container):
+
+- `jogar_clique` — clique em Jogar, com `jogo_slug`, `jogo_nome` e
+  `origem` (`card`, `fachada`, `fachada-tela-cheia` ou `nova-aba`).
+- `categoria_vista` — listagem de categoria aberta ou filtro aplicado,
+  com `categoria`/`categoria_nome` e `origem` (`listagem` ou `filtro`).
+- Nos jogos, via `window.nuvemEvento` / `scripts/analytics.gd` do
+  template: `game_start`, `level_complete`, `game_over`,
+  `record_broken` (a casca inclui `jogo_slug`).
+
+O validador exige snippet, banner e eventos em toda página indexável.
+
 ## Publicar e ligar o domínio
 
 1. Publique esta pasta num repositório público e ative GitHub Pages

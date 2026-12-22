@@ -3,6 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
 <title>Mira e Reflexo — jogar grátis online | Nuvem Voadora Games</title>
 <meta name="description" content="Jogue Mira e Reflexo grátis no navegador, sem instalar. Alvos surgem e somem. Acerte o centro, fuja da tempestade.">
 <meta name="robots" content="index, follow">
@@ -138,6 +214,7 @@
 </script>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
@@ -167,7 +244,7 @@
 
   <section class="palco" aria-label="Jogar Mira e Reflexo">
     <div class="moldura">
-      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/mira-e-reflexo/" data-jogo-titulo="Mira e Reflexo — jogo jogável">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/mira-e-reflexo/" data-jogo-titulo="Mira e Reflexo — jogo jogável" data-jogo-slug="mira-e-reflexo" data-jogo-nome="Mira e Reflexo">
         <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/mira-e-reflexo.jpg" alt="Mira e Reflexo: alvos e nuvem de tempestade" width="540" height="337">
         <span class="veu" aria-hidden="true"></span>
         <div class="chamada">
@@ -180,7 +257,7 @@
     </div>
     <div class="palco-acoes">
       <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
-      <a class="botao claro" href="https://son-goku-dev.github.io/mira-e-reflexo/" target="_blank" rel="noopener">Abrir em nova aba</a>
+      <a class="botao claro" href="https://son-goku-dev.github.io/mira-e-reflexo/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="mira-e-reflexo" data-jogo-nome="Mira e Reflexo" data-origem="nova-aba">Abrir em nova aba</a>
     </div>
     <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
     <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
@@ -222,7 +299,7 @@
         <div class="corpo">
           <h3><a href="../../jogo/corte-relampago/">Corte Relâmpago</a></h3>
           <p>Deslize e corte as frutas. Combo vale mais, bomba tira vida.</p>
-          <a class="botao" href="../../jogo/corte-relampago/" aria-label="Jogar Corte Relâmpago">Jogar</a>
+          <a class="botao" href="../../jogo/corte-relampago/" aria-label="Jogar Corte Relâmpago" data-jogar-clique data-jogo-slug="corte-relampago" data-jogo-nome="Corte Relâmpago" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Pênalti de Timing" data-categoria="Reflexo">
@@ -231,7 +308,7 @@
         <div class="corpo">
           <h3><a href="../../jogo/penalti-de-timing/">Pênalti de Timing</a></h3>
           <p>Dois toques no tempo certo. O goleiro aprende a ler você.</p>
-          <a class="botao" href="../../jogo/penalti-de-timing/" aria-label="Jogar Pênalti de Timing">Jogar</a>
+          <a class="botao" href="../../jogo/penalti-de-timing/" aria-label="Jogar Pênalti de Timing" data-jogar-clique data-jogo-slug="penalti-de-timing" data-jogo-nome="Pênalti de Timing" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Cozinha em Correria" data-categoria="Reflexo">
@@ -240,7 +317,7 @@
         <div class="corpo">
           <h3><a href="../../jogo/cozinha-em-correria/">Cozinha em Correria</a></h3>
           <p>Monte os pedidos na ordem certa antes de a paciência acabar.</p>
-          <a class="botao" href="../../jogo/cozinha-em-correria/" aria-label="Jogar Cozinha em Correria">Jogar</a>
+          <a class="botao" href="../../jogo/cozinha-em-correria/" aria-label="Jogar Cozinha em Correria" data-jogar-clique data-jogo-slug="cozinha-em-correria" data-jogo-nome="Cozinha em Correria" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Trem de Um Desvio" data-categoria="Reflexo">
@@ -249,7 +326,7 @@
         <div class="corpo">
           <h3><a href="../../jogo/trem-de-um-desvio/">Trem de Um Desvio</a></h3>
           <p>Um toque vira o desvio. Leve o vagão à estação certa do cerrado.</p>
-          <a class="botao" href="../../jogo/trem-de-um-desvio/" aria-label="Jogar Trem de Um Desvio">Jogar</a>
+          <a class="botao" href="../../jogo/trem-de-um-desvio/" aria-label="Jogar Trem de Um Desvio" data-jogar-clique data-jogo-slug="trem-de-um-desvio" data-jogo-nome="Trem de Um Desvio" data-origem="card">Jogar</a>
         </div>
       </article>
     </div>
@@ -278,6 +355,7 @@
       <a href="../../jogos/reflexo/">Jogos de reflexo</a>
     </nav>
     <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
   </div>
 </footer>
 <script src="../../assets/portal.js" defer></script>

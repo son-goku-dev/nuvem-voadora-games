@@ -1,6 +1,42 @@
 (function () {
   "use strict";
 
+  /* Eventos para o GTM (dataLayer definido no head pelo gerador).
+     Sem consentimento, o container não carrega e nada sai daqui. */
+  function evento(nome, dados) {
+    if (window.nuvemEvento) window.nuvemEvento(nome, dados);
+  }
+
+  function jogarClique(slug, nome, origem) {
+    evento("jogar_clique", {
+      jogo_slug: slug || "",
+      jogo_nome: nome || "",
+      origem: origem || ""
+    });
+  }
+
+  /* Botões Jogar dos cards e "Abrir em nova aba" da página do jogo. */
+  var botoesJogar = document.querySelectorAll("[data-jogar-clique]");
+  Array.prototype.forEach.call(botoesJogar, function (botao) {
+    botao.addEventListener("click", function () {
+      jogarClique(
+        botao.getAttribute("data-jogo-slug"),
+        botao.getAttribute("data-jogo-nome"),
+        botao.getAttribute("data-origem")
+      );
+    });
+  });
+
+  /* Listagem de categoria aberta. */
+  var mainCategoria = document.querySelector("[data-categoria-vista]");
+  if (mainCategoria) {
+    evento("categoria_vista", {
+      categoria: mainCategoria.getAttribute("data-categoria-vista"),
+      categoria_nome: mainCategoria.getAttribute("data-categoria-nome"),
+      origem: "listagem"
+    });
+  }
+
   /* Fachada click-to-play: o iframe do jogo (Godot, ~10 MB de wasm) só é
      injetado depois do clique. Isso evita baixar o jogo antes da hora e
      faz o áudio nascer de um gesto do usuário, como os navegadores pedem.
@@ -64,10 +100,16 @@
     var botaoJogar = fachada.querySelector("[data-jogar]");
     var botaoJogarTelaCheia = fachada.querySelector("[data-jogar-tela-cheia]");
     if (botaoJogar) {
-      botaoJogar.addEventListener("click", function () { carregarJogo(); });
+      botaoJogar.addEventListener("click", function () {
+        jogarClique(fachada.getAttribute("data-jogo-slug"),
+                    fachada.getAttribute("data-jogo-nome"), "fachada");
+        carregarJogo();
+      });
     }
     if (botaoJogarTelaCheia) {
       botaoJogarTelaCheia.addEventListener("click", function () {
+        jogarClique(fachada.getAttribute("data-jogo-slug"),
+                    fachada.getAttribute("data-jogo-nome"), "fachada-tela-cheia");
         carregarJogo();
         pedirTelaCheia();
       });
@@ -116,6 +158,12 @@
     filtros.forEach(function (botao) {
       botao.addEventListener("click", function () {
         categoriaAtual = botao.getAttribute("data-categoria");
+        if (categoriaAtual !== "todos") {
+          evento("categoria_vista", {
+            categoria_nome: categoriaAtual,
+            origem: "filtro"
+          });
+        }
         filtros.forEach(function (b) {
           b.setAttribute("aria-pressed", b === botao ? "true" : "false");
         });

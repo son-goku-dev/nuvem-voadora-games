@@ -21,6 +21,97 @@ THUMB_BASE = "https://son-goku-dev.github.io/nuvem-voadora-studios/assets"
 PORTFOLIO = "https://son-goku-dev.github.io/nuvem-voadora-studios/"
 GITHUB = "https://github.com/son-goku-dev"
 LASTMOD = "2026-12-22"
+GTM_ID = "GTM-NF4V6H4D"
+
+# GTM com consentimento LGPD: o container só é baixado depois do aceite
+# no banner (escolha salva em localStorage). Antes disso, só o dataLayer
+# existe e os eventos ficam enfileirados; se recusar, nada é enviado.
+# O noscript padrão só dispara em navegador sem JavaScript, onde o
+# banner não tem como rodar.
+GTM_HEAD = """
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=__GTM_ID__';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+""".replace("__GTM_ID__", GTM_ID)
+
+GTM_NOSCRIPT = (
+    '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id='
+    + GTM_ID
+    + '" height="0" width="0" style="display:none;visibility:hidden" '
+    'title="Google Tag Manager"></iframe></noscript>\n'
+)
 
 # slug, nome, gênero (rótulo), categoria (filtro), descrição curta (card),
 # descrição expandida (página interna), como joga, alt da thumb, destaque?
@@ -247,7 +338,7 @@ def cabecalho(titulo, descricao, canonica, imagem, prefixo, jsonld, tipo_og="web
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{GTM_HEAD}
 <title>{esc(titulo)}</title>
 <meta name="description" content="{esc(descricao)}">
 <meta name="robots" content="index, follow">
@@ -269,7 +360,7 @@ def cabecalho(titulo, descricao, canonica, imagem, prefixo, jsonld, tipo_og="web
 {blocos}
 </head>
 <body>
-"""
+{GTM_NOSCRIPT}"""
 
 
 def topo(prefixo):
@@ -305,6 +396,7 @@ def rodape(prefixo):
       {categorias_rodape}
     </nav>
     <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
   </div>
 </footer>
 <script src="{prefixo}assets/portal.js" defer></script>
@@ -321,7 +413,7 @@ def card(jogo, prefixo):
         <div class="corpo">
           <h3><a href="{prefixo}jogo/{slug}/">{esc(nome)}</a></h3>
           <p>{esc(curta)}</p>
-          <a class="botao" href="{prefixo}jogo/{slug}/" aria-label="Jogar {esc(nome)}">Jogar</a>
+          <a class="botao" href="{prefixo}jogo/{slug}/" aria-label="Jogar {esc(nome)}" data-jogar-clique data-jogo-slug="{esc(slug)}" data-jogo-nome="{esc(nome)}" data-origem="card">Jogar</a>
         </div>
       </article>"""
 
@@ -539,7 +631,7 @@ def gerar_jogo(jogo):
 
   <section class="palco" aria-label="Jogar {esc(nome)}">
     <div class="moldura">
-      <div class="fachada" data-jogo-src="{JOGOS_BASE}/{slug}/" data-jogo-titulo="{esc(nome)} — jogo jogável">
+      <div class="fachada" data-jogo-src="{JOGOS_BASE}/{slug}/" data-jogo-titulo="{esc(nome)} — jogo jogável" data-jogo-slug="{esc(slug)}" data-jogo-nome="{esc(nome)}">
         <img src="{thumb(slug)}" alt="{esc(alt)}" width="540" height="337">
         <span class="veu" aria-hidden="true"></span>
         <div class="chamada">
@@ -552,7 +644,7 @@ def gerar_jogo(jogo):
     </div>
     <div class="palco-acoes">
       <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
-      <a class="botao claro" href="{JOGOS_BASE}/{slug}/" target="_blank" rel="noopener">Abrir em nova aba</a>
+      <a class="botao claro" href="{JOGOS_BASE}/{slug}/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="{esc(slug)}" data-jogo-nome="{esc(nome)}" data-origem="nova-aba">Abrir em nova aba</a>
     </div>
     <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
     <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
@@ -678,7 +770,12 @@ def gerar_listagem(categoria=None):
     ]
     pagina = cabecalho(titulo, descricao, canonica, thumb(jogos[0][0]), prefixo, jsonld)
     pagina += topo(prefixo)
-    pagina += f"""<main>
+    atributo_categoria = (
+        f' data-categoria-vista="{esc(CATEGORIA_INFO[categoria][0])}"'
+        f' data-categoria-nome="{esc(categoria)}"'
+        if categoria is not None else ""
+    )
+    pagina += f"""<main{atributo_categoria}>
 <div class="wrap">
   <nav class="breadcrumb" aria-label="Você está aqui">
     <ol>

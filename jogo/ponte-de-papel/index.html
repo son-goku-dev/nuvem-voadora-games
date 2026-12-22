@@ -3,6 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
 <title>Ponte de Papel — jogar grátis online | Nuvem Voadora Games</title>
 <meta name="description" content="Jogue Ponte de Papel grátis no navegador, sem instalar. Desenhe a ponte entre as barracas. Arco aguenta, reta racha.">
 <meta name="robots" content="index, follow">
@@ -138,6 +214,7 @@
 </script>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
@@ -167,7 +244,7 @@
 
   <section class="palco" aria-label="Jogar Ponte de Papel">
     <div class="moldura">
-      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/ponte-de-papel/" data-jogo-titulo="Ponte de Papel — jogo jogável">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/ponte-de-papel/" data-jogo-titulo="Ponte de Papel — jogo jogável" data-jogo-slug="ponte-de-papel" data-jogo-nome="Ponte de Papel">
         <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/ponte-de-papel.jpg" alt="Ponte de Papel: ponte desenhada em arco entre barracas de feira" width="540" height="337">
         <span class="veu" aria-hidden="true"></span>
         <div class="chamada">
@@ -180,7 +257,7 @@
     </div>
     <div class="palco-acoes">
       <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
-      <a class="botao claro" href="https://son-goku-dev.github.io/ponte-de-papel/" target="_blank" rel="noopener">Abrir em nova aba</a>
+      <a class="botao claro" href="https://son-goku-dev.github.io/ponte-de-papel/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="ponte-de-papel" data-jogo-nome="Ponte de Papel" data-origem="nova-aba">Abrir em nova aba</a>
     </div>
     <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
     <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
@@ -223,7 +300,7 @@
         <div class="corpo">
           <h3><a href="../../jogo/merge-de-frutas/">Merge de Frutas</a></h3>
           <p>Funda frutas iguais até formar a melancia gigante.</p>
-          <a class="botao" href="../../jogo/merge-de-frutas/" aria-label="Jogar Merge de Frutas">Jogar</a>
+          <a class="botao" href="../../jogo/merge-de-frutas/" aria-label="Jogar Merge de Frutas" data-jogar-clique data-jogo-slug="merge-de-frutas" data-jogo-nome="Merge de Frutas" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Blocos de Encaixe" data-categoria="Puzzle">
@@ -232,7 +309,7 @@
         <div class="corpo">
           <h3><a href="../../jogo/blocos-de-encaixe/">Blocos de Encaixe</a></h3>
           <p>Complete linhas e colunas na grade 8x8.</p>
-          <a class="botao" href="../../jogo/blocos-de-encaixe/" aria-label="Jogar Blocos de Encaixe">Jogar</a>
+          <a class="botao" href="../../jogo/blocos-de-encaixe/" aria-label="Jogar Blocos de Encaixe" data-jogar-clique data-jogo-slug="blocos-de-encaixe" data-jogo-nome="Blocos de Encaixe" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Memória em Sequência" data-categoria="Puzzle">
@@ -241,7 +318,7 @@
         <div class="corpo">
           <h3><a href="../../jogo/memoria-em-sequencia/">Memória em Sequência</a></h3>
           <p>Observe, ouça e repita. A sequência cresce a cada rodada.</p>
-          <a class="botao" href="../../jogo/memoria-em-sequencia/" aria-label="Jogar Memória em Sequência">Jogar</a>
+          <a class="botao" href="../../jogo/memoria-em-sequencia/" aria-label="Jogar Memória em Sequência" data-jogar-clique data-jogo-slug="memoria-em-sequencia" data-jogo-nome="Memória em Sequência" data-origem="card">Jogar</a>
         </div>
       </article>
       <article class="card" data-nome="Estacionamento Puzzle" data-categoria="Puzzle">
@@ -250,7 +327,7 @@
         <div class="corpo">
           <h3><a href="../../jogo/estacionamento-puzzle/">Estacionamento Puzzle</a></h3>
           <p>60 fases deslizando carros pra liberar a saída da nuvem.</p>
-          <a class="botao" href="../../jogo/estacionamento-puzzle/" aria-label="Jogar Estacionamento Puzzle">Jogar</a>
+          <a class="botao" href="../../jogo/estacionamento-puzzle/" aria-label="Jogar Estacionamento Puzzle" data-jogar-clique data-jogo-slug="estacionamento-puzzle" data-jogo-nome="Estacionamento Puzzle" data-origem="card">Jogar</a>
         </div>
       </article>
     </div>
@@ -279,6 +356,7 @@
       <a href="../../jogos/reflexo/">Jogos de reflexo</a>
     </nav>
     <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
   </div>
 </footer>
 <script src="../../assets/portal.js" defer></script>
