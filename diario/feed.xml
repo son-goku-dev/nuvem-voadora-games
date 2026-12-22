@@ -40,5 +40,12 @@
       <description>O estúdio adotou skills abertas de gamedev no template dos jogos: router mais 35 skills selecionadas, só texto, com as regras anti-slop da casa tendo precedência. O primeiro teste foi uma revisão do Xeque na Nuvem.</description>
       <pubDate>Tue, 22 Dec 2026 12:00:00 -0300</pubDate>
     </item>
+    <item>
+      <title>Por que todo jogo era uma nuvenzinha</title>
+      <link>https://nuvemvoadoragames.com.br/diario/por-que-todo-jogo-era-uma-nuvenzinha/</link>
+      <guid isPermaLink="true">https://nuvemvoadoragames.com.br/diario/por-que-todo-jogo-era-uma-nuvenzinha/</guid>
+      <description>Sem ninguém mandar, a IA foi transformando a nuvem mascote do estúdio em protagonista de quase todo jogo. Um diagnóstico de por que isso aconteceu, o que fizemos com os lore kits e o que ainda falta provar.</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
   </channel>
 </rss>
