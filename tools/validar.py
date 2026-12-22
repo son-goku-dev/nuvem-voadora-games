@@ -21,8 +21,8 @@ slugs = sorted(os.listdir(jogos_dir)) if os.path.isdir(jogos_dir) else []
 for slug in slugs:
     paginas.append(os.path.join(jogos_dir, slug, "index.html"))
 
-if len(slugs) != 21:
-    erro(f"esperava 21 jogos, achei {len(slugs)}")
+if len(slugs) < 21:
+    erro(f"esperava pelo menos 21 jogos, achei {len(slugs)}")
 
 titulos, descricoes, canonicas = {}, {}, {}
 emoji_re = re.compile(
@@ -86,14 +86,14 @@ for caminho in paginas:
         if not os.path.isfile(destino):
             erro(f"link interno quebrado em {rel}: {href}")
 
-# Sitemap: 22 URLs do domínio final.
+# Sitemap: home + uma URL por jogo, no domínio final.
 sitemap = os.path.join(RAIZ, "sitemap.xml")
 try:
     arvore = ET.parse(sitemap)
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in arvore.getroot().findall(".//sm:loc", ns)]
-    if len(locs) != 22:
-        erro(f"sitemap com {len(locs)} URLs, esperava 22")
+    if len(locs) != len(slugs) + 1:
+        erro(f"sitemap com {len(locs)} URLs, esperava {len(slugs) + 1}")
     for loc in locs:
         if not loc.startswith(DOMINIO):
             erro(f"sitemap fora do domínio final: {loc}")
@@ -122,4 +122,4 @@ if erros:
         print(" -", e)
     sys.exit(1)
 print(f"OK: home + {len(slugs)} páginas de jogo, links internos, JSON-LD, "
-      "canonical/title/description únicos, sitemap com 22 URLs, sem emojis.")
+      "canonical/title/description únicos, sitemap com home + jogos, sem emojis.")

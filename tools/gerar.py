@@ -125,6 +125,11 @@ JOGOS = [
      "Alvos surgem com um anel de tempo fechando e somem rápido: deixar um escapar custa um coração. O alvo dourado é menor, mais rápido e vale mais, e a nuvem de tempestade é a armadilha que você deve deixar expirar. Acerto no centro e acerto rápido rendem bônus, e o combo sobe o tom de cada toque.",
      "Toque nos alvos antes de o anel fechar, mirando no centro. Não toque na nuvem de tempestade.",
      "Mira e Reflexo: alvos e nuvem de tempestade", False),
+    ("cordas-da-sucata", "Cordas da Sucata", "Pêndulo", "Habilidade",
+     "A Torra balança em correntes pelo ferro-velho. Solte na hora certa.",
+     "A Torra, a torradeira rápida da Oficina de Sucata, quer atravessar o ferro-velho balançando em correntes entre guindastes e pilhas de pneus. Segurar prende no gancho mais próximo e o balanço ganha altura; soltar no instante certo lança a Torra para a próxima corrente. Parafusos e engrenagens no arco valem pontos, e cair nas pilhas encerra a partida com curto-circuito.",
+     "Segure para prender na corrente e ganhar altura no balanço. Solte na hora certa para voar até a próxima.",
+     "Cordas da Sucata: torradeira balançando no ferro-velho", True),
 ]
 
 CATEGORIAS = []

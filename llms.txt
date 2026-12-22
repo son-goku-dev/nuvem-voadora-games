@@ -27,6 +27,7 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Cozinha em Correria](https://nuvemvoadoragames.com.br/jogos/cozinha-em-correria/): Cozinha. Monte os pedidos na ordem certa antes de a paciência acabar.
 - [Salto de Gravidade](https://nuvemvoadoragames.com.br/jogos/salto-de-gravidade/): Corrida. Toque inverte a gravidade. Espinhos no chão e no teto.
 - [Mira e Reflexo](https://nuvemvoadoragames.com.br/jogos/mira-e-reflexo/): Reflexo. Alvos surgem e somem. Acerte o centro, fuja da tempestade.
+- [Cordas da Sucata](https://nuvemvoadoragames.com.br/jogos/cordas-da-sucata/): Pêndulo. A Torra balança em correntes pelo ferro-velho. Solte na hora certa.
 
 ## Informações
 
