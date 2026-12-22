@@ -340,6 +340,19 @@ GUIAS = {
             ("Cordas da Sucata é grátis?", "Sim, grátis no navegador, sem instalar e sem cadastro."),
         ],
     ),
+    "trem-de-um-desvio": (
+        [
+            "Leia o letreiro do vagão antes da bifurcação: a placa no topo diz a estação e a cor do ramo que precisa ficar aceso.",
+            "Vire o desvio cedo e confira a seta da alavanca; toque de última hora é onde nasce o erro por distração.",
+            "A velocidade sobe a cada entrega, então crie o ritual: letreiro, ramo aceso, alavanca. Nessa ordem, sempre.",
+        ],
+        [
+            ("Como joga Trem de Um Desvio?", "O trenzinho avança sozinho e um toque em qualquer lugar alterna o desvio da próxima bifurcação. Deixe aceso o ramo da estação do vagão: Ipê Amarelo, Rio Seco ou Trilha do Pequi."),
+            ("Quem viaja no vagão?", "Os Guardiões do Cerrado, um de cada vez: o Guará, lobo-guará, vai para o Ipê Amarelo; o Tamá, tamanduá, para o Rio Seco; e a Ara, arara-canindé, para a Trilha do Pequi."),
+            ("Quando a partida acaba?", "No primeiro desvio errado: o vagão chega à estação errada e a sequência de entregas termina. Dá para tentar de novo em menos de dois segundos."),
+            ("Trem de Um Desvio é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo

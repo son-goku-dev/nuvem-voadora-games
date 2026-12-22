@@ -135,6 +135,11 @@ JOGOS = [
      "A Torra, a torradeira rápida da Oficina de Sucata, quer atravessar o ferro-velho balançando em correntes entre guindastes e pilhas de pneus. Segurar prende no gancho mais próximo e o balanço ganha altura; soltar no instante certo lança a Torra para a próxima corrente. Parafusos e engrenagens no arco valem pontos, e cair nas pilhas encerra a partida com curto-circuito.",
      "Segure para prender na corrente e ganhar altura no balanço. Solte na hora certa para voar até a próxima.",
      "Cordas da Sucata: torradeira balançando no ferro-velho", True),
+    ("trem-de-um-desvio", "Trem de Um Desvio", "Desvio", "Reflexo",
+     "Um toque vira o desvio. Leve o vagão à estação certa do cerrado.",
+     "O trenzinho dos Guardiões do Cerrado avança sozinho e os trilhos se bifurcam: de um lado o Ipê Amarelo, do outro o Rio Seco ou a Trilha do Pequi. Cada vagão leva o Guará, o Tamá ou a Ara para a estação dele, e um toque em qualquer lugar vira a alavanca do próximo desvio. O ramo certo acende na cor do destino, a velocidade sobe a cada entrega e um desvio errado encerra a sequência na estação errada.",
+     "Toque em qualquer lugar para virar o desvio da próxima bifurcação. Confira o letreiro do vagão e deixe o ramo da estação dele aceso.",
+     "Trem de Um Desvio: trenzinho do cerrado numa bifurcação", True),
 ]
 
 CATEGORIAS = []
