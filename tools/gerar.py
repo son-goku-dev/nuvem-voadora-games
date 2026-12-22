@@ -140,6 +140,11 @@ JOGOS = [
      "O trenzinho dos Guardiões do Cerrado avança sozinho e os trilhos se bifurcam: de um lado o Ipê Amarelo, do outro o Rio Seco ou a Trilha do Pequi. Cada vagão leva o Guará, o Tamá ou a Ara para a estação dele, e um toque em qualquer lugar vira a alavanca do próximo desvio. O ramo certo acende na cor do destino, a velocidade sobe a cada entrega e um desvio errado encerra a sequência na estação errada.",
      "Toque em qualquer lugar para virar o desvio da próxima bifurcação. Confira o letreiro do vagão e deixe o ramo da estação dele aceso.",
      "Trem de Um Desvio: trenzinho do cerrado numa bifurcação", True),
+    ("ponte-de-papel", "Ponte de Papel", "Desenho", "Puzzle",
+     "Desenhe a ponte entre as barracas. Arco aguenta, reta racha.",
+     "Na feira do Reino da Feira, o carrinho do Léo, cheio de laranjas, precisa atravessar o vão entre duas barracas para chegar à Dona Marta. Quem constrói a travessia é você: desenhe a ponte de papel com o dedo, com papel limitado, e ao soltar o carrinho testa o traço na hora. Ponte reta em vão grande entorta e racha; arco bem desenhado aguenta. São 12 ruas da feira, com vãos cada vez maiores, ladeiras e vento balançando o papel, e estrelas para quem economiza no desenho.",
+     "Desenhe do anel da barraca da esquerda até a da direita e solte o dedo: o carrinho atravessa testando a ponte. Arco aguenta, reta comprida racha.",
+     "Ponte de Papel: ponte desenhada em arco entre barracas de feira", True),
 ]
 
 CATEGORIAS = []

@@ -29,11 +29,12 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Mira e Reflexo](https://nuvemvoadoragames.com.br/jogo/mira-e-reflexo/): Reflexo. Alvos surgem e somem. Acerte o centro, fuja da tempestade.
 - [Cordas da Sucata](https://nuvemvoadoragames.com.br/jogo/cordas-da-sucata/): Pêndulo. A Torra balança em correntes pelo ferro-velho. Solte na hora certa.
 - [Trem de Um Desvio](https://nuvemvoadoragames.com.br/jogo/trem-de-um-desvio/): Desvio. Um toque vira o desvio. Leve o vagão à estação certa do cerrado.
+- [Ponte de Papel](https://nuvemvoadoragames.com.br/jogo/ponte-de-papel/): Desenho. Desenhe a ponte entre as barracas. Arco aguenta, reta racha.
 
 ## Categorias
 
 - [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata.
-- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle.
+- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel.
 - [Jogos de ação](https://nuvemvoadoragames.com.br/jogos/acao/): Sobrevivente de Ondas, Cobra Arena.
 - [Jogos de estratégia](https://nuvemvoadoragames.com.br/jogos/estrategia/): Defesa Merge, Xeque na Nuvem.
 - [Jogos de corrida](https://nuvemvoadoragames.com.br/jogos/corrida/): Corredor de Faixas, Deriva de Um Botão, Salto de Gravidade.

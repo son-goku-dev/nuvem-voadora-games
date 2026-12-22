@@ -353,6 +353,20 @@ GUIAS = {
             ("Trem de Um Desvio é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "ponte-de-papel": (
+        [
+            "Desenhe um arco, como ponte de verdade: quanto maior o vão, mais o arco precisa subir para aguentar o carrinho sem rachar.",
+            "Arco alto demais vira ladeira e o carrinho volta de ré. O ponto certo é arco firme e baixo, sem barriga para baixo.",
+            "Para ganhar três estrelas, economize papel: traço direto e limpo, sem volta nem enfeite, gasta bem menos que rabisco.",
+            "Nas ruas de vento, reforce o arco e evite pontas finas no meio do vão, que é onde a ponte racha primeiro.",
+        ],
+        [
+            ("Como joga Ponte de Papel?", "Desenhe com o dedo do anel da barraca da esquerda até a barraca da direita, com papel limitado. Ao soltar, o carrinho de feira atravessa e testa a ponte: se o traço aguentar, ele entrega as laranjas para a Dona Marta."),
+            ("Por que minha ponte rachou?", "Ponte reta ou com barriga para baixo não aguenta vão grande. Desenhe um arco subindo no meio, como ponte de verdade, e ela distribui o peso do carrinho."),
+            ("Quantas ruas tem o jogo?", "São 12 ruas da feira, com vãos cada vez maiores, barracas em alturas diferentes e vento nas ruas mais avançadas. Cada rua dá até três estrelas por economia de papel."),
+            ("Ponte de Papel é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
