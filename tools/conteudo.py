@@ -409,6 +409,22 @@ GUIAS = {
             ("Forno de Cerâmica é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "elevador-lotado": (
+        [
+            "Quem vai na direção da cabine entra primeiro. Se o próximo da fila vai ao contrário, feche a porta antes que ele entre e lote a cabine.",
+            "Parar em todo andar parece prestativo, mas cada parada custa tempo de porta e enche a cabine. Às vezes pular um andar paciente salva quem está no limite em outro.",
+            "Fechar a porta na cara de quem ia na mesma direção irrita e corta a paciência dele. Se abriu para a fila, deixe a fila entrar: quem vem atrás entra mais rápido.",
+            "A Teca ocupa dois lugares, mas espera o dobro. O Caco tem pressa e vale mais: quando ele aparecer no balão, priorize a entrega dele.",
+            "Cabine lotada aperta todo mundo e a paciência cai rápido lá dentro. Guardar um lugar livre vale mais que encher a cabine de gente paciente.",
+        ],
+        [
+            ("Como joga Elevador Lotado?", "A cabine de concha sobe e desce sozinha pelo prédio de coral. Toque quando ela passar no andar de quem espera para abrir a porta, e toque de novo para fechar e seguir. O balão de cada passageiro mostra o andar de destino e a seta da direção. Entregue a meta do turno sem deixar a reputação do prédio zerar."),
+            ("Por que a cabine lota?", "Quem vai na direção da cabine entra primeiro, mas se a porta ficar aberta, quem vai ao contrário entra também e ocupa lugar por uma viagem longa. Cabine cheia faz a paciência de quem está dentro cair rápido. Fechar a porta na hora certa é metade do jogo."),
+            ("Quem são a Teca e o Caco?", "São os trabalhadores do Porto Submerso, o kit de lore sorteado para o jogo. A Teca, tartaruga carteirinha, ocupa dois lugares da cabine mas espera paciente. O Caco, caranguejo ferreiro entregador, tem pouca paciência e vale mais pontos. O ascensorista é o Lume, o peixe-lanterna."),
+            ("Quantos prédios tem o jogo?", "São 8 prédios do porto, do Cais das Conchas, com 5 andares, à Cobertura da Pérola, com 9. Cada turno tem meta de entregas, chegada de passageiros mais rápida e até 3 estrelas pela reputação que sobrar no fim."),
+            ("Elevador Lotado é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo

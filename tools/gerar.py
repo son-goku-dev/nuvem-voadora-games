@@ -160,6 +160,11 @@ JOGOS = [
      "Na barraca de cerâmica do Reino da Feira, o Léo sopra o fole do forno de tijolo enquanto a Dona Marta espera a encomenda. Segurar esquenta, soltar esfria, e a peça só ganha forma dentro da faixa verde do termômetro: quente demais racha, frio demais desmancha. A faixa passeia e estreita a cada peça, o forno tem inércia própria e a feira atrapalha com vento, lenha seca e até pombo na chaminé. São 8 peças para a prateleira, da caneca do Seu Zé ao vaso da promoção, e a partir de certo ponto você escolhe: tirar do forno com esmalte simples ou arriscar até o fim pelo esmalte raro.",
      "Segure o dedo para soprar o fole e esquentar; solte para esfriar. Mantenha a agulha na faixa verde do termômetro até a peça ficar pronta, ou tire do forno antes pelo esmalte simples.",
      "Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira", True),
+    ("elevador-lotado", "Elevador Lotado", "Elevador", "Habilidade",
+     "A cabine sobe e desce sozinha. Abra no andar certo e não deixe lotar.",
+     "No prédio de coral do Porto Submerso, quem opera o elevador é o Lume, o peixe-lanterna, numa cabine de concha que sobe e desce sozinha entre os andares. Você só decide onde ela para: um toque abre a porta no andar, outro fecha e segue. Quem vai na direção da cabine entra primeiro, mas quem vai ao contrário também entra se a porta ficar aberta, e aí a cabine lota, a paciência de todo mundo cai rápido e a reputação do prédio afunda. A Teca, tartaruga carteirinha, ocupa dois lugares mas espera sem reclamar; o Caco, caranguejo entregador, tem pressa e vale mais. São 8 prédios do porto, de 5 a 9 andares, com meta de entregas por turno e estrelas pela reputação que sobrar.",
+     "Toque quando a cabine passar no andar de quem espera para abrir a porta, e toque de novo para fechar e seguir. Feche antes de quem vai ao contrário entrar e lotar a cabine.",
+     "Elevador Lotado: cabine de concha do Lume no prédio de coral, com peixes esperando nos andares", True),
 ]
 
 CATEGORIAS = []
