@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Diário do estúdio — Nuvem Voadora Games</title>
+    <link>https://nuvemvoadoragames.com.br/diario/</link>
+    <description>Bastidores da Nuvem Voadora Studios: jogos com IA sem slop, Godot no navegador e playtest no celular.</description>
+    <language>pt-BR</language>
+    <item>
+      <title>O experimento: jogos com IA sem virar slop</title>
+      <link>https://nuvemvoadoragames.com.br/diario/o-experimento/</link>
+      <guid isPermaLink="true">https://nuvemvoadoragames.com.br/diario/o-experimento/</guid>
+      <description>A Nuvem Voadora Studios é um experimento de criar jogos com IA e direção humana, sem virar slop. Um desenvolvedor dirige, a IA constrói, o humano joga no celular e manda corrigir.</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
+    <item>
+      <title>Como publicar jogo Godot no GitHub Pages</title>
+      <link>https://nuvemvoadoragames.com.br/diario/godot-no-github-pages/</link>
+      <guid isPermaLink="true">https://nuvemvoadoragames.com.br/diario/godot-no-github-pages/</guid>
+      <description>Publicar jogo Godot na web pelo GitHub Pages esbarra no limite de upload: o wasm tem cerca de 31 MB. A solução foi gzipar para uns 9 MB e descomprimir no navegador, com a marca do estúdio como tela de carregamento.</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
+    <item>
+      <title>Lore kits: por que nem todo jogo é uma nuvenzinha</title>
+      <link>https://nuvemvoadoragames.com.br/diario/lore-kits/</link>
+      <guid isPermaLink="true">https://nuvemvoadoragames.com.br/diario/lore-kits/</guid>
+      <description>Muitos jogos do estúdio nasciam com personagem de nuvem. Cria identidade, mas corre o risco de ficar genérico. A resposta foram cinco lore kits sorteáveis: feira, porto submerso, oficina de sucata, floresta de papel e cerrado.</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
+    <item>
+      <title>Playtest no celular manda</title>
+      <link>https://nuvemvoadoragames.com.br/diario/playtest-no-celular-manda/</link>
+      <guid isPermaLink="true">https://nuvemvoadoragames.com.br/diario/playtest-no-celular-manda/</guid>
+      <description>Dois exemplos do método do estúdio: o Sobrevivente de Ondas engasgava com muitos inimigos e o Pênalti de Timing demorava entre chutes. Feedback jogando no celular virou correção publicada.</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
+  </channel>
+</rss>

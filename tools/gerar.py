@@ -8,6 +8,11 @@ Os arquivos gerados são HTML/XML/TXT puros, sem build step no deploy.
 import html
 import json
 import os
+import sys
+import unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from conteudo import CATEGORIA_INFO, GUIAS, POSTS  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMINIO = "https://nuvemvoadoragames.com.br"
@@ -165,8 +170,25 @@ def thumb(slug):
     return f"{THUMB_BASE}/{slug}.jpg"
 
 
+def slugify(texto):
+    sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+    return sem_acento.lower().replace(" ", "-")
+
+
 def url_jogo(slug):
-    return f"{DOMINIO}/jogos/{slug}/"
+    return f"{DOMINIO}/jogo/{slug}/"
+
+
+def url_listagem():
+    return f"{DOMINIO}/jogos/"
+
+
+def url_categoria(categoria):
+    return f"{DOMINIO}/jogos/{CATEGORIA_INFO[categoria][0]}/"
+
+
+def jogos_da_categoria(categoria):
+    return [j for j in JOGOS if j[3] == categoria]
 
 
 def cabecalho(titulo, descricao, canonica, imagem, prefixo, jsonld, tipo_og="website"):
@@ -210,8 +232,8 @@ def topo(prefixo):
   <div class="wrap">
     <a class="marca" href="{prefixo}index.html">{NUVEM_MINI}<span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
     <nav aria-label="Navegação principal">
-      <a href="{prefixo}index.html#destaques">Destaques</a>
-      <a href="{prefixo}index.html#jogos">Todos os jogos</a>
+      <a href="{prefixo}jogos/">Jogos</a>
+      <a href="{prefixo}diario/">Diário</a>
       <a href="{prefixo}index.html#sobre">O estúdio</a>
     </nav>
   </div>
@@ -220,14 +242,22 @@ def topo(prefixo):
 
 
 def rodape(prefixo):
+    categorias_rodape = "\n      ".join(
+        f'<a href="{prefixo}jogos/{CATEGORIA_INFO[c][0]}/">{esc(CATEGORIA_INFO[c][1])}</a>'
+        for c in CATEGORIAS
+    )
     return f"""<footer>
   <div class="wrap">
     <p class="marca">Nuvem Voadora Games</p>
     <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
     <nav aria-label="Links do rodapé">
-      <a href="{prefixo}index.html#jogos">Todos os jogos</a>
+      <a href="{prefixo}jogos/">Todos os jogos</a>
+      <a href="{prefixo}diario/">Diário do estúdio</a>
       <a href="{PORTFOLIO}">Portfólio e manifesto do estúdio</a>
       <a href="{GITHUB}">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      {categorias_rodape}
     </nav>
     <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
   </div>
@@ -244,9 +274,9 @@ def card(jogo, prefixo):
         <img class="foto" src="{thumb(slug)}" alt="{esc(alt)}" loading="lazy" width="540" height="337">
         <span class="genero">{esc(genero)}</span>
         <div class="corpo">
-          <h3><a href="{prefixo}jogos/{slug}/">{esc(nome)}</a></h3>
+          <h3><a href="{prefixo}jogo/{slug}/">{esc(nome)}</a></h3>
           <p>{esc(curta)}</p>
-          <a class="botao" href="{prefixo}jogos/{slug}/" aria-label="Jogar {esc(nome)}">Jogar</a>
+          <a class="botao" href="{prefixo}jogo/{slug}/" aria-label="Jogar {esc(nome)}">Jogar</a>
         </div>
       </article>"""
 
@@ -262,7 +292,7 @@ def organizacao():
 
 def gerar_home():
     titulo = "Nuvem Voadora Games — jogos mobile grátis no navegador"
-    descricao = ("Portal da Nuvem Voadora Studios com 21 jogos mobile grátis: "
+    descricao = (f"Portal da Nuvem Voadora Studios com {len(JOGOS)} jogos mobile grátis: "
                  "puzzle, corrida, idle, ritmo e mais, jogáveis direto no "
                  "navegador do celular, sem instalar nada.")
     jsonld = [
@@ -315,7 +345,7 @@ def gerar_home():
     <h1>Nuvem Voadora <span class="amarelo">Games</span></h1>
     <p class="frase">Jogos mobile grátis, direto no navegador do celular. Sem instalar, sem cadastro: abriu, jogou.</p>
     <div class="acoes">
-      <a class="botao" href="#jogos">Ver todos os jogos</a>
+      <a class="botao" href="jogos/">Ver todos os jogos</a>
       <a class="botao claro" href="#sobre">Conhecer o estúdio</a>
     </div>
   </div>
@@ -353,6 +383,7 @@ def gerar_home():
     pagina += f"""
     </div>
     <p class="sem-resultado" id="sem-resultado" hidden>Nenhum jogo com esse nome nessa categoria. Tente outra busca.</p>
+    <p class="ver-listagem"><a class="botao claro" href="jogos/">Abrir a página com todos os jogos</a></p>
   </div>
 </section>
 
@@ -417,12 +448,31 @@ def gerar_jogo(jogo):
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
-                {"@type": "ListItem", "position": 2, "name": "Jogos", "item": DOMINIO + "/#jogos"},
-                {"@type": "ListItem", "position": 3, "name": nome, "item": canonica},
+                {"@type": "ListItem", "position": 2, "name": "Jogos", "item": url_listagem()},
+                {"@type": "ListItem", "position": 3, "name": CATEGORIA_INFO[categoria][1], "item": url_categoria(categoria)},
+                {"@type": "ListItem", "position": 4, "name": nome, "item": canonica},
             ],
         },
     ]
+    dicas, faq = GUIAS[slug]
+    jsonld.append({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": pergunta,
+                "acceptedAnswer": {"@type": "Answer", "text": resposta},
+            }
+            for pergunta, resposta in faq
+        ],
+    })
     rel = relacionados(jogo)
+    dicas_html = "\n".join(f"      <li>{esc(d)}</li>" for d in dicas)
+    faq_html = "\n".join(
+        f"      <details><summary>{esc(pergunta)}</summary><p>{esc(resposta)}</p></details>"
+        for pergunta, resposta in faq
+    )
     pagina = cabecalho(titulo, descricao, canonica, thumb(slug), prefixo, jsonld, tipo_og="article")
     pagina += topo(prefixo)
     pagina += f"""<main>
@@ -430,7 +480,8 @@ def gerar_jogo(jogo):
   <nav class="breadcrumb" aria-label="Você está aqui">
     <ol>
       <li><a href="../../index.html">Início</a></li>
-      <li><a href="../../index.html#jogos">Jogos</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/{CATEGORIA_INFO[categoria][0]}/">{esc(CATEGORIA_INFO[categoria][1])}</a></li>
       <li aria-current="page">{esc(nome)}</li>
     </ol>
   </nav>
@@ -469,6 +520,14 @@ def gerar_jogo(jogo):
       <h2>Como joga</h2>
       <p>{esc(como)}</p>
     </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+{dicas_html}
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+{faq_html}
+    </div>
     <h2>Grátis e sem instalar</h2>
     <p>{esc(nome)} é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
   </article>
@@ -491,8 +550,313 @@ def gerar_jogo(jogo):
     return pagina
 
 
+def ferramentas(prefixo):
+    filtros = "\n".join(
+        ['        <button class="filtro" type="button" data-categoria="todos" aria-pressed="true">Todos</button>']
+        + [
+            f'        <button class="filtro" type="button" data-categoria="{esc(c)}" aria-pressed="false">{esc(c)}</button>'
+            for c in CATEGORIAS
+        ]
+    )
+    return f"""    <div class="ferramentas">
+      <div class="busca">
+        <label for="busca-jogo">Buscar jogo pelo nome</label>
+        <input id="busca-jogo" type="search" placeholder="Buscar jogo pelo nome" autocomplete="off">
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+{filtros}
+      </div>
+    </div>"""
+
+
+def links_categorias(prefixo, atual=None):
+    itens = [f'<a href="{prefixo}jogos/">Todos os jogos</a>']
+    for c in CATEGORIAS:
+        if c == atual:
+            itens.append(f'<span aria-current="page">{esc(CATEGORIA_INFO[c][1])}</span>')
+        else:
+            itens.append(f'<a href="{prefixo}jogos/{CATEGORIA_INFO[c][0]}/">{esc(CATEGORIA_INFO[c][1])}</a>')
+    return "\n      ".join(itens)
+
+
+def gerar_listagem(categoria=None):
+    if categoria is None:
+        prefixo = "../"
+        jogos = JOGOS
+        titulo = f"Todos os jogos grátis online ({len(JOGOS)}) | Nuvem Voadora Games"
+        descricao = (f"Lista completa com os {len(JOGOS)} jogos mobile grátis da Nuvem Voadora Studios: "
+                     "puzzle, corrida, idle, ação, ritmo e mais, jogáveis no navegador sem instalar.")
+        canonica = url_listagem()
+        cabeca = "Todos os jogos"
+        intro = ("O catálogo completo do portal, num lugar só. Cada jogo é pequeno de propósito: "
+                 "loop simples, partida curta, revanche imediata e acabamento testado no celular antes de publicar. "
+                 "Busque pelo nome, filtre pela categoria ou navegue pelas listagens temáticas.")
+        breadcrumb_itens = [
+            {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Jogos", "item": canonica},
+        ]
+        breadcrumb_html = """      <li><a href="../index.html">Início</a></li>
+      <li aria-current="page">Jogos</li>"""
+    else:
+        prefixo = "../../"
+        slug_cat, titulo_cat, intro = CATEGORIA_INFO[categoria]
+        jogos = jogos_da_categoria(categoria)
+        titulo = f"{titulo_cat} grátis online | Nuvem Voadora Games"
+        descricao = (f"{titulo_cat} grátis para jogar no navegador, sem instalar: "
+                     + ", ".join(j[1] for j in jogos) + ".")
+        canonica = url_categoria(categoria)
+        cabeca = titulo_cat
+        breadcrumb_itens = [
+            {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Jogos", "item": url_listagem()},
+            {"@type": "ListItem", "position": 3, "name": titulo_cat, "item": canonica},
+        ]
+        breadcrumb_html = f"""      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li aria-current="page">{esc(titulo_cat)}</li>"""
+    jsonld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": cabeca + " da Nuvem Voadora Games",
+            "numberOfItems": len(jogos),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": j[1], "url": url_jogo(j[0])}
+                for i, j in enumerate(jogos)
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": breadcrumb_itens,
+        },
+    ]
+    pagina = cabecalho(titulo, descricao, canonica, thumb(jogos[0][0]), prefixo, jsonld)
+    pagina += topo(prefixo)
+    pagina += f"""<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+{breadcrumb_html}
+    </ol>
+  </nav>
+  <header class="listagem-cabeca">
+    <h1>{esc(cabeca)}</h1>
+    <p class="resumo">{esc(intro)}</p>
+  </header>
+  <nav class="categorias-links" aria-label="Jogos por categoria">
+      {links_categorias(prefixo, categoria)}
+  </nav>
+"""
+    if categoria is None:
+        pagina += ferramentas(prefixo) + "\n"
+    pagina += '    <div class="grade" id="grade-jogos">\n'
+    pagina += "\n".join(card(j, prefixo) for j in jogos)
+    pagina += """
+    </div>
+    <p class="sem-resultado" id="sem-resultado" hidden>Nenhum jogo com esse nome nessa categoria. Tente outra busca.</p>
+</div>
+</main>
+"""
+    pagina += rodape(prefixo)
+    return pagina
+
+
+def gerar_redirect(jogo):
+    slug, nome = jogo[0], jogo[1]
+    destino = f"../../jogo/{slug}/"
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{esc(nome)} mudou de endereço | Nuvem Voadora Games</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{url_jogo(slug)}">
+<meta http-equiv="refresh" content="0; url={destino}">
+</head>
+<body>
+<p>{esc(nome)} agora mora em <a href="{destino}">{url_jogo(slug)}</a>. Redirecionando...</p>
+</body>
+</html>
+"""
+
+
+def url_post(post):
+    return f"{DOMINIO}/diario/{post['slug']}/"
+
+
+def gerar_diario():
+    prefixo = "../"
+    titulo = "Diário do estúdio | Nuvem Voadora Games"
+    descricao = ("Bastidores da Nuvem Voadora Studios: o experimento de jogos com IA sem slop, "
+                 "publicação em Godot no GitHub Pages, lore kits e correções a partir de playtest no celular.")
+    canonica = DOMINIO + "/diario/"
+    jsonld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "Diário do estúdio",
+            "url": canonica,
+            "inLanguage": "pt-BR",
+            "description": descricao,
+            "publisher": organizacao(),
+            "blogPost": [
+                {"@type": "BlogPosting", "headline": post["titulo"], "url": url_post(post),
+                 "datePublished": LASTMOD}
+                for post in POSTS
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Diário", "item": canonica},
+            ],
+        },
+    ]
+    pagina = cabecalho(titulo, descricao, canonica, thumb(POSTS[0]["imagem"]), prefixo, jsonld)
+    pagina += topo(prefixo)
+    pagina += """<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../index.html">Início</a></li>
+      <li aria-current="page">Diário</li>
+    </ol>
+  </nav>
+  <header class="listagem-cabeca">
+    <h1>Diário do estúdio</h1>
+    <p class="resumo">Bastidores do experimento: como os jogos nascem, o que quebra no caminho e o que o playtest no celular manda corrigir. Sem texto de marketing, só o processo como ele é.</p>
+  </header>
+  <div class="diario-lista">
+"""
+    for post in POSTS:
+        pagina += f"""    <article class="diario-item">
+      <a class="diario-foto" href="{post['slug']}/"><img src="{thumb(post['imagem'])}" alt="Ilustração do post {esc(post['titulo'])}" loading="lazy" width="540" height="337"></a>
+      <div class="diario-corpo">
+        <p class="diario-data"><time datetime="{LASTMOD}">22 de dezembro de 2026</time></p>
+        <h2><a href="{post['slug']}/">{esc(post['titulo'])}</a></h2>
+        <p>{esc(post['descricao'])}</p>
+        <a class="botao" href="{post['slug']}/">Ler o post</a>
+      </div>
+    </article>
+"""
+    pagina += """  </div>
+</div>
+</main>
+"""
+    pagina += rodape(prefixo)
+    return pagina
+
+
+def gerar_post(post):
+    prefixo = "../../"
+    titulo = f"{post['titulo']} | Diário da Nuvem Voadora"
+    canonica = url_post(post)
+    jsonld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": post["titulo"],
+            "description": post["descricao"],
+            "image": thumb(post["imagem"]),
+            "datePublished": LASTMOD,
+            "dateModified": LASTMOD,
+            "inLanguage": "pt-BR",
+            "url": canonica,
+            "mainEntityOfPage": canonica,
+            "author": {"@type": "Person", "name": "Vinícius Casarin"},
+            "publisher": organizacao(),
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Diário", "item": DOMINIO + "/diario/"},
+                {"@type": "ListItem", "position": 3, "name": post["titulo"], "item": canonica},
+            ],
+        },
+    ]
+    corpo = ""
+    for bloco in post["corpo"]:
+        if bloco[0] == "h2":
+            corpo += f"    <h2>{esc(bloco[1])}</h2>\n"
+        else:
+            corpo += f"    <p>{esc(bloco[1])}</p>\n"
+    outros = [p for p in POSTS if p["slug"] != post["slug"]]
+    outros_html = "\n".join(
+        f'      <li><a href="../{p["slug"]}/">{esc(p["titulo"])}</a></li>' for p in outros
+    )
+    pagina = cabecalho(titulo, post["descricao"], canonica, thumb(post["imagem"]),
+                       prefixo, jsonld, tipo_og="article")
+    pagina += topo(prefixo)
+    pagina += f"""<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../diario/">Diário</a></li>
+      <li aria-current="page">{esc(post['titulo'])}</li>
+    </ol>
+  </nav>
+  <article class="post">
+    <header class="post-cabeca">
+      <p class="diario-data"><time datetime="{LASTMOD}">22 de dezembro de 2026</time> · por Vinícius Casarin</p>
+      <h1>{esc(post['titulo'])}</h1>
+      <p class="resumo">{esc(post['subtitulo'])}</p>
+      <img class="post-foto" src="{thumb(post['imagem'])}" alt="Ilustração do post {esc(post['titulo'])}" width="540" height="337">
+    </header>
+    <div class="post-texto">
+{corpo}    </div>
+    <div class="post-acoes">
+      <a class="botao" href="../../jogos/">Ver todos os jogos</a>
+      <a class="botao claro" href="../../diario/">Voltar ao diário</a>
+    </div>
+    <nav class="post-outros" aria-label="Outros posts do diário">
+      <h2>Continue lendo</h2>
+      <ul>
+{outros_html}
+      </ul>
+    </nav>
+  </article>
+</div>
+</main>
+"""
+    pagina += rodape(prefixo)
+    return pagina
+
+
+def gerar_feed():
+    itens = ""
+    for post in POSTS:
+        itens += f"""    <item>
+      <title>{esc(post['titulo'])}</title>
+      <link>{url_post(post)}</link>
+      <guid isPermaLink="true">{url_post(post)}</guid>
+      <description>{esc(post['descricao'])}</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0300</pubDate>
+    </item>
+"""
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Diário do estúdio — Nuvem Voadora Games</title>
+    <link>{DOMINIO}/diario/</link>
+    <description>Bastidores da Nuvem Voadora Studios: jogos com IA sem slop, Godot no navegador e playtest no celular.</description>
+    <language>pt-BR</language>
+{itens}  </channel>
+</rss>
+"""
+
+
 def gerar_sitemap():
-    urls = [DOMINIO + "/"] + [url_jogo(j[0]) for j in JOGOS]
+    urls = ([DOMINIO + "/", url_listagem()]
+            + [url_categoria(c) for c in CATEGORIAS]
+            + [url_jogo(j[0]) for j in JOGOS]
+            + [DOMINIO + "/diario/"]
+            + [url_post(p) for p in POSTS])
     itens = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </url>"
         for u in urls
@@ -528,6 +892,13 @@ def gerar_llms():
     ]
     for slug, nome, genero, _cat, curta, _longa, _como, _alt, _dest in JOGOS:
         linhas.append(f"- [{nome}]({url_jogo(slug)}): {genero}. {curta}")
+    linhas += ["", "## Categorias", ""]
+    for categoria in CATEGORIAS:
+        nomes = ", ".join(j[1] for j in jogos_da_categoria(categoria))
+        linhas.append(f"- [{CATEGORIA_INFO[categoria][1]}]({url_categoria(categoria)}): {nomes}.")
+    linhas += ["", "## Diário do estúdio", ""]
+    for post in POSTS:
+        linhas.append(f"- [{post['titulo']}]({url_post(post)}): {post['descricao']}")
     linhas += [
         "",
         "## Informações",
@@ -551,12 +922,22 @@ def escrever(caminho, conteudo):
 
 def main():
     escrever(os.path.join(RAIZ, "index.html"), gerar_home())
+    escrever(os.path.join(RAIZ, "jogos", "index.html"), gerar_listagem())
+    for categoria in CATEGORIAS:
+        escrever(os.path.join(RAIZ, "jogos", CATEGORIA_INFO[categoria][0], "index.html"),
+                 gerar_listagem(categoria))
     for jogo in JOGOS:
-        escrever(os.path.join(RAIZ, "jogos", jogo[0], "index.html"), gerar_jogo(jogo))
+        escrever(os.path.join(RAIZ, "jogo", jogo[0], "index.html"), gerar_jogo(jogo))
+        escrever(os.path.join(RAIZ, "jogos", jogo[0], "index.html"), gerar_redirect(jogo))
+    escrever(os.path.join(RAIZ, "diario", "index.html"), gerar_diario())
+    for post in POSTS:
+        escrever(os.path.join(RAIZ, "diario", post["slug"], "index.html"), gerar_post(post))
+    escrever(os.path.join(RAIZ, "diario", "feed.xml"), gerar_feed())
     escrever(os.path.join(RAIZ, "sitemap.xml"), gerar_sitemap())
     escrever(os.path.join(RAIZ, "robots.txt"), gerar_robots())
     escrever(os.path.join(RAIZ, "llms.txt"), gerar_llms())
-    print(f"Gerado: home + {len(JOGOS)} páginas de jogo + sitemap/robots/llms em {RAIZ}")
+    print(f"Gerado: home + listagem + {len(CATEGORIAS)} categorias + {len(JOGOS)} páginas "
+          f"em /jogo/ + {len(JOGOS)} redirects + diário com {len(POSTS)} posts em {RAIZ}")
 
 
 if __name__ == "__main__":

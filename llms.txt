@@ -6,28 +6,47 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 
 ## Jogos
 
-- [Torre Infinita](https://nuvemvoadoragames.com.br/jogos/torre-infinita/): Empilhar · Um toque. Empilhe blocos com um toque e suba até a noite estrelada.
-- [Merge de Frutas](https://nuvemvoadoragames.com.br/jogos/merge-de-frutas/): Fusão · Física. Funda frutas iguais até formar a melancia gigante.
-- [Blocos de Encaixe](https://nuvemvoadoragames.com.br/jogos/blocos-de-encaixe/): Puzzle · Grade 8x8. Complete linhas e colunas na grade 8x8.
-- [Sobrevivente de Ondas](https://nuvemvoadoragames.com.br/jogos/sobrevivente-de-ondas/): Sobrevivência · Ondas. Sobreviva às ondas e monte sua build.
-- [Defesa Merge](https://nuvemvoadoragames.com.br/jogos/defesa-merge/): Defesa · Fusão de torres. Funda torres iguais e proteja o castelo.
-- [Corredor de Faixas](https://nuvemvoadoragames.com.br/jogos/corredor-de-faixas/): Corrida · Desvio. Desvie, colete moedas e raspe nos obstáculos.
-- [Cliqueiro Idle](https://nuvemvoadoragames.com.br/jogos/cliqueiro-idle/): Idle · Negócio. Da barraquinha ao império gastronômico, um toque por vez.
-- [Ritmo de Toque](https://nuvemvoadoragames.com.br/jogos/ritmo-de-toque/): Ritmo. A melodia que você ouve é o chart: toque na faixa quando a nota pousar.
-- [Cobra Arena](https://nuvemvoadoragames.com.br/jogos/cobra-arena/): Arena. Coma orbes, cresça e corte as rivais. Se bater a cabeça, vira comida.
-- [Pesca de Coleção](https://nuvemvoadoragames.com.br/jogos/pesca-de-colecao/): Coleção. 16 espécies num lago no céu. Alguns só aparecem à noite ou na chuva.
-- [Deriva de Um Botão](https://nuvemvoadoragames.com.br/jogos/deriva-de-um-botao/): Deriva. Segurar vira pra direita, soltar vira pra esquerda. Não existe ir reto.
-- [Xeque na Nuvem](https://nuvemvoadoragames.com.br/jogos/xeque-na-nuvem/): Xadrez roguelike. Xadrez em tabuleiro pequeno, com loja, reservas e truques que quebram as regras.
-- [Corte Relâmpago](https://nuvemvoadoragames.com.br/jogos/corte-relampago/): Corte. Deslize e corte as frutas. Combo vale mais, bomba tira vida.
-- [Escavação Idle](https://nuvemvoadoragames.com.br/jogos/escavacao-idle/): Idle. Cave cada vez mais fundo atrás de minérios raros, mesmo offline.
-- [Bichinho Evolutivo](https://nuvemvoadoragames.com.br/jogos/bichinho-evolutivo/): Bichinho. Cuide da nuvenzinha e veja ela evoluir pelo seu jeito de cuidar.
-- [Memória em Sequência](https://nuvemvoadoragames.com.br/jogos/memoria-em-sequencia/): Memória. Observe, ouça e repita. A sequência cresce a cada rodada.
-- [Pênalti de Timing](https://nuvemvoadoragames.com.br/jogos/penalti-de-timing/): Timing. Dois toques no tempo certo. O goleiro aprende a ler você.
-- [Estacionamento Puzzle](https://nuvemvoadoragames.com.br/jogos/estacionamento-puzzle/): Puzzle. 60 fases deslizando carros pra liberar a saída da nuvem.
-- [Cozinha em Correria](https://nuvemvoadoragames.com.br/jogos/cozinha-em-correria/): Cozinha. Monte os pedidos na ordem certa antes de a paciência acabar.
-- [Salto de Gravidade](https://nuvemvoadoragames.com.br/jogos/salto-de-gravidade/): Corrida. Toque inverte a gravidade. Espinhos no chão e no teto.
-- [Mira e Reflexo](https://nuvemvoadoragames.com.br/jogos/mira-e-reflexo/): Reflexo. Alvos surgem e somem. Acerte o centro, fuja da tempestade.
-- [Cordas da Sucata](https://nuvemvoadoragames.com.br/jogos/cordas-da-sucata/): Pêndulo. A Torra balança em correntes pelo ferro-velho. Solte na hora certa.
+- [Torre Infinita](https://nuvemvoadoragames.com.br/jogo/torre-infinita/): Empilhar · Um toque. Empilhe blocos com um toque e suba até a noite estrelada.
+- [Merge de Frutas](https://nuvemvoadoragames.com.br/jogo/merge-de-frutas/): Fusão · Física. Funda frutas iguais até formar a melancia gigante.
+- [Blocos de Encaixe](https://nuvemvoadoragames.com.br/jogo/blocos-de-encaixe/): Puzzle · Grade 8x8. Complete linhas e colunas na grade 8x8.
+- [Sobrevivente de Ondas](https://nuvemvoadoragames.com.br/jogo/sobrevivente-de-ondas/): Sobrevivência · Ondas. Sobreviva às ondas e monte sua build.
+- [Defesa Merge](https://nuvemvoadoragames.com.br/jogo/defesa-merge/): Defesa · Fusão de torres. Funda torres iguais e proteja o castelo.
+- [Corredor de Faixas](https://nuvemvoadoragames.com.br/jogo/corredor-de-faixas/): Corrida · Desvio. Desvie, colete moedas e raspe nos obstáculos.
+- [Cliqueiro Idle](https://nuvemvoadoragames.com.br/jogo/cliqueiro-idle/): Idle · Negócio. Da barraquinha ao império gastronômico, um toque por vez.
+- [Ritmo de Toque](https://nuvemvoadoragames.com.br/jogo/ritmo-de-toque/): Ritmo. A melodia que você ouve é o chart: toque na faixa quando a nota pousar.
+- [Cobra Arena](https://nuvemvoadoragames.com.br/jogo/cobra-arena/): Arena. Coma orbes, cresça e corte as rivais. Se bater a cabeça, vira comida.
+- [Pesca de Coleção](https://nuvemvoadoragames.com.br/jogo/pesca-de-colecao/): Coleção. 16 espécies num lago no céu. Alguns só aparecem à noite ou na chuva.
+- [Deriva de Um Botão](https://nuvemvoadoragames.com.br/jogo/deriva-de-um-botao/): Deriva. Segurar vira pra direita, soltar vira pra esquerda. Não existe ir reto.
+- [Xeque na Nuvem](https://nuvemvoadoragames.com.br/jogo/xeque-na-nuvem/): Xadrez roguelike. Xadrez em tabuleiro pequeno, com loja, reservas e truques que quebram as regras.
+- [Corte Relâmpago](https://nuvemvoadoragames.com.br/jogo/corte-relampago/): Corte. Deslize e corte as frutas. Combo vale mais, bomba tira vida.
+- [Escavação Idle](https://nuvemvoadoragames.com.br/jogo/escavacao-idle/): Idle. Cave cada vez mais fundo atrás de minérios raros, mesmo offline.
+- [Bichinho Evolutivo](https://nuvemvoadoragames.com.br/jogo/bichinho-evolutivo/): Bichinho. Cuide da nuvenzinha e veja ela evoluir pelo seu jeito de cuidar.
+- [Memória em Sequência](https://nuvemvoadoragames.com.br/jogo/memoria-em-sequencia/): Memória. Observe, ouça e repita. A sequência cresce a cada rodada.
+- [Pênalti de Timing](https://nuvemvoadoragames.com.br/jogo/penalti-de-timing/): Timing. Dois toques no tempo certo. O goleiro aprende a ler você.
+- [Estacionamento Puzzle](https://nuvemvoadoragames.com.br/jogo/estacionamento-puzzle/): Puzzle. 60 fases deslizando carros pra liberar a saída da nuvem.
+- [Cozinha em Correria](https://nuvemvoadoragames.com.br/jogo/cozinha-em-correria/): Cozinha. Monte os pedidos na ordem certa antes de a paciência acabar.
+- [Salto de Gravidade](https://nuvemvoadoragames.com.br/jogo/salto-de-gravidade/): Corrida. Toque inverte a gravidade. Espinhos no chão e no teto.
+- [Mira e Reflexo](https://nuvemvoadoragames.com.br/jogo/mira-e-reflexo/): Reflexo. Alvos surgem e somem. Acerte o centro, fuja da tempestade.
+- [Cordas da Sucata](https://nuvemvoadoragames.com.br/jogo/cordas-da-sucata/): Pêndulo. A Torra balança em correntes pelo ferro-velho. Solte na hora certa.
+
+## Categorias
+
+- [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata.
+- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle.
+- [Jogos de ação](https://nuvemvoadoragames.com.br/jogos/acao/): Sobrevivente de Ondas, Cobra Arena.
+- [Jogos de estratégia](https://nuvemvoadoragames.com.br/jogos/estrategia/): Defesa Merge, Xeque na Nuvem.
+- [Jogos de corrida](https://nuvemvoadoragames.com.br/jogos/corrida/): Corredor de Faixas, Deriva de Um Botão, Salto de Gravidade.
+- [Jogos idle](https://nuvemvoadoragames.com.br/jogos/idle/): Cliqueiro Idle, Escavação Idle.
+- [Jogos de ritmo](https://nuvemvoadoragames.com.br/jogos/ritmo/): Ritmo de Toque.
+- [Jogos de coleção](https://nuvemvoadoragames.com.br/jogos/colecao/): Pesca de Coleção, Bichinho Evolutivo.
+- [Jogos de reflexo](https://nuvemvoadoragames.com.br/jogos/reflexo/): Corte Relâmpago, Pênalti de Timing, Cozinha em Correria, Mira e Reflexo.
+
+## Diário do estúdio
+
+- [O experimento: jogos com IA sem virar slop](https://nuvemvoadoragames.com.br/diario/o-experimento/): A Nuvem Voadora Studios é um experimento de criar jogos com IA e direção humana, sem virar slop. Um desenvolvedor dirige, a IA constrói, o humano joga no celular e manda corrigir.
+- [Como publicar jogo Godot no GitHub Pages](https://nuvemvoadoragames.com.br/diario/godot-no-github-pages/): Publicar jogo Godot na web pelo GitHub Pages esbarra no limite de upload: o wasm tem cerca de 31 MB. A solução foi gzipar para uns 9 MB e descomprimir no navegador, com a marca do estúdio como tela de carregamento.
+- [Lore kits: por que nem todo jogo é uma nuvenzinha](https://nuvemvoadoragames.com.br/diario/lore-kits/): Muitos jogos do estúdio nasciam com personagem de nuvem. Cria identidade, mas corre o risco de ficar genérico. A resposta foram cinco lore kits sorteáveis: feira, porto submerso, oficina de sucata, floresta de papel e cerrado.
+- [Playtest no celular manda](https://nuvemvoadoragames.com.br/diario/playtest-no-celular-manda/): Dois exemplos do método do estúdio: o Sobrevivente de Ondas engasgava com muitos inimigos e o Pênalti de Timing demorava entre chutes. Feedback jogando no celular virou correção publicada.
 
 ## Informações
 

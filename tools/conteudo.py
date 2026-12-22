@@ -1,0 +1,413 @@
+"""Conteúdo editorial do portal: categorias, guias/FAQ dos jogos e Diário.
+
+Separado de gerar.py para o gerador continuar legível. Ao entrar jogo novo,
+adicione a entrada em JOGOS (gerar.py) e o guia dele aqui em GUIAS.
+"""
+
+# categoria -> (slug da URL, título da listagem, introdução)
+CATEGORIA_INFO = {
+    "Habilidade": (
+        "habilidade",
+        "Jogos de habilidade",
+        "Aqui o dedo manda: precisão, timing e leitura do movimento decidem a partida. São jogos de um controle só, fáceis de entender em segundos e difíceis de dominar, daqueles em que o erro é sempre por um palmo e a revanche vem na hora.",
+    ),
+    "Puzzle": (
+        "puzzle",
+        "Jogos de puzzle",
+        "Quebra-cabeças para jogar sem pressa ou contra a própria bagunça: fundir frutas, encaixar blocos, liberar a saída do estacionamento e repetir sequências de memória. Cada um tem sua lógica, todos cabem numa pausa curta.",
+    ),
+    "Ação": (
+        "acao",
+        "Jogos de ação",
+        "Reflexo e posicionamento em tempo real: sobreviver a ondas de inimigos montando a própria build ou disputar orbes numa arena onde tamanho é poder e também é alvo. Partidas intensas, derrota rápida e vontade imediata de tentar de novo.",
+    ),
+    "Estratégia": (
+        "estrategia",
+        "Jogos de estratégia",
+        "Decisões que pesam mais que a velocidade do dedo: onde plantar cada torre, quando fundir, o que comprar na loja entre rodadas de xadrez. Jogos para pensar um passo à frente e ver o plano funcionar, ou desmoronar.",
+    ),
+    "Corrida": (
+        "corrida",
+        "Jogos de corrida",
+        "Velocidade crescente e desvio no reflexo: trocar de faixa, derrapar sem ir reto e inverter a gravidade entre chão e teto. Corridas infinitas em que a distância é o recorde e um erro encerra tudo.",
+    ),
+    "Idle": (
+        "idle",
+        "Jogos idle",
+        "Jogos de clicar, melhorar e voltar depois para coletar: da barraquinha ao império gastronômico, da superfície ao fundo da mina. O progresso continua mesmo com o jogo fechado, e o prestígio recompensa quem recomeça mais forte.",
+    ),
+    "Ritmo": (
+        "ritmo",
+        "Jogos de ritmo",
+        "Música e timing na mesma tela: as notas caem no tempo da melodia e o seu toque é parte da banda. Combo, precisão e aquela sensação boa de fechar uma música sem errar.",
+    ),
+    "Coleção": (
+        "colecao",
+        "Jogos de coleção",
+        "Completar o álbum é o objetivo: espécies de peixe que só aparecem em certas condições e evoluções de um bichinho que mudam conforme o seu cuidado. Jogos calmos, de voltar todo dia um pouquinho.",
+    ),
+    "Reflexo": (
+        "reflexo",
+        "Jogos de reflexo",
+        "Olho rápido e dedo mais rápido ainda: cortar frutas no ar, montar pedidos sob pressão, acertar alvos que somem e travar o chute no tempo certo. Partidas curtas em que um segundo de distração custa caro.",
+    ),
+}
+
+# slug -> (dicas [3], faq [(pergunta, resposta), ...])
+GUIAS = {
+    "torre-infinita": (
+        [
+            "Mire no acerto perfeito em sequência: o combo devolve largura ao bloco, e torre larga é torre que dura.",
+            "Quando o bloco já estiver estreito, jogue pelo centro e aceite perder um pedaço pequeno em vez de arriscar a borda.",
+            "O bloco acelera com a altura; antecipe o toque um instante antes do alinhamento visual quando estiver alto.",
+        ],
+        [
+            ("Como joga Torre Infinita?", "Um bloco desliza sobre a torre e você toca, clica ou aperta Espaço para soltá-lo. O pedaço que sobra para fora cai, e a partida termina quando não sobra bloco para empilhar."),
+            ("O que o acerto perfeito faz?", "Acertar alinhado com o bloco de baixo rende combo e recupera largura, o que compensa os cortes anteriores e prolonga a subida."),
+            ("Torre Infinita é grátis?", "Sim, é grátis e roda direto no navegador, no celular ou no computador, sem instalar nada."),
+            ("Onde fica meu recorde?", "A maior altura alcançada fica salva no próprio navegador, então volta quando você abrir o jogo de novo no mesmo aparelho."),
+        ],
+    ),
+    "merge-de-frutas": (
+        [
+            "Guarde as frutas grandes num canto e construa a evolução de um lado só, deixando o outro livre para manobrar.",
+            "Não solte fruta igual longe da gêmea dela: a fusão rende mais quando a pilha está organizada por tamanho.",
+            "Quando a linha de perigo aparecer, priorize fundir qualquer par para baixar a pilha, mesmo que não seja a fusão dos sonhos.",
+        ],
+        [
+            ("Como joga Merge de Frutas?", "Arraste para mirar e solte para deixar a fruta cair na caixa. Duas frutas iguais se fundem na próxima da evolução, da cereja até a melancia."),
+            ("Quando a partida acaba?", "Se as frutas passarem da linha de perigo por tempo demais, a caixa transborda e a partida termina."),
+            ("Preciso instalar para jogar?", "Não. Merge de Frutas roda no navegador, grátis, sem baixar nem criar conta."),
+            ("Qual é a maior fruta?", "A melancia é o topo da evolução. Formar uma é a grande meta de cada partida."),
+        ],
+    ),
+    "blocos-de-encaixe": (
+        [
+            "Olhe as três peças da bandeja antes de colocar a primeira: a ordem de encaixe muda tudo.",
+            "Evite criar buracos isolados de uma casa só; são eles que travam a grade no fim.",
+            "Limpar linha e coluna ao mesmo tempo rende muito mais que limpar uma de cada vez, então prepare o cruzamento.",
+        ],
+        [
+            ("Como joga Blocos de Encaixe?", "Arraste as peças da bandeja para a grade de 8 por 8. Completar uma linha ou coluna inteira limpa aquelas casas e rende pontos."),
+            ("Dá para girar as peças?", "Não, as peças entram como vêm. O desafio é achar lugar para as três antes de a grade travar."),
+            ("Blocos de Encaixe funciona no celular?", "Sim, foi feito para toque no celular e também funciona com mouse no computador, grátis no navegador."),
+        ],
+    ),
+    "sobrevivente-de-ondas": (
+        [
+            "Não pare de andar: ficar cercado é o que mata, e as gemas de experiência ficam pelo caminho da fuga.",
+            "Escolha upgrades pensando na build, não só no momento: cadência e projétil extra escalam muito bem juntos.",
+            "Guarde vida para o chefão a cada cinco ondas; derrotar o chefão devolve fôlego para continuar.",
+        ],
+        [
+            ("Como joga Sobrevivente de Ondas?", "Arraste o dedo para mover com o joystick virtual. A varinha atira sozinha no inimigo mais próximo, e a cada nível você escolhe um de três upgrades."),
+            ("O que acontece a cada cinco ondas?", "Aparece um chefão com barra de vida própria. Vencer o chefão rende recompensa e um respiro antes das ondas apertarem de novo."),
+            ("É grátis e precisa instalar?", "É grátis, sem instalar e sem cadastro: abre no navegador e joga."),
+            ("Meu recorde fica salvo?", "O melhor tempo e as eliminações da sua melhor partida ficam salvos no navegador."),
+        ],
+    ),
+    "defesa-merge": (
+        [
+            "Funda torres iguais cedo: uma torre de nível alto segura mais que duas fracas ocupando bases.",
+            "Gelo perto da entrada e canhão onde o caminho dobra aproveitam melhor o alcance de cada torre.",
+            "Chamar a próxima onda antes da hora rende bônus de moedas; use quando o tabuleiro estiver folgado.",
+        ],
+        [
+            ("Como joga Defesa Merge?", "Compre torres, escolha em qual base cada uma entra e arraste torres iguais uma sobre a outra para fundir em torres mais fortes. O objetivo é impedir que os inimigos cheguem ao castelo."),
+            ("Posso escolher onde a torre nova entra?", "Sim. Ao comprar, você vê qual torre vem e escolhe a base livre, inclusive fundindo direto sobre uma torre igual."),
+            ("Quantas vidas o castelo tem?", "O castelo aguenta dez pontos de dano. Cada inimigo que atravessa tira vida conforme a força dele."),
+            ("Defesa Merge é grátis?", "Sim, grátis no navegador, no celular ou no computador, sem instalar."),
+        ],
+    ),
+    "corredor-de-faixas": (
+        [
+            "Siga a linha de moedas: ela costuma marcar a faixa livre entre os obstáculos.",
+            "Passar raspando num obstáculo rende bônus de combo, mas só arrisque quando a próxima faixa já estiver lida.",
+            "Guarde o escudo para os trechos rápidos; ele salva a corrida de um erro que seria fatal.",
+        ],
+        [
+            ("Como joga Corredor de Faixas?", "Deslize o dedo para os lados ou toque nas laterais da tela para trocar de faixa, desviando de cones, barreiras e caixas enquanto coleta moedas."),
+            ("Um deslize muda quantas faixas?", "Um deslize muda uma faixa só, mesmo que seja um deslize longo. Para atravessar duas faixas, deslize duas vezes."),
+            ("O que são ímã, escudo e turbo?", "São power-ups do caminho: o ímã puxa moedas, o escudo protege de uma batida e o turbo acelera rendendo mais distância."),
+            ("Preciso baixar o jogo?", "Não, ele roda direto no navegador, grátis e sem cadastro."),
+        ],
+    ),
+    "cliqueiro-idle": (
+        [
+            "No começo, toque muito e compre o primeiro gerador assim que der: renda automática muda o ritmo do jogo.",
+            "Fique de olho nas metas de quantidade de cada gerador, que dobram a produção dele.",
+            "Prestígio com estrelas parece perda, mas o bônus permanente acelera todas as partidas seguintes.",
+        ],
+        [
+            ("Como joga Cliqueiro Idle?", "Toque na loja para vender pedidos e gaste as moedas em geradores que vendem sozinhos, da barraquinha ao império gastronômico."),
+            ("O jogo rende com ele fechado?", "Sim. Os geradores continuam rendendo offline, e ao voltar você coleta o que acumulou."),
+            ("O que é o prestígio?", "É reiniciar o negócio ganhando estrelas que aumentam a produção para sempre, trocando o progresso atual por velocidade nas próximas partidas."),
+            ("Cliqueiro Idle é grátis?", "Sim, grátis no navegador, sem instalar e sem conta."),
+        ],
+    ),
+    "ritmo-de-toque": (
+        [
+            "Ouça a melodia: cada nota que você ouve é uma nota para tocar, então o ouvido antecipa o dedo.",
+            "Comece pela música mais lenta para pegar o tempo e só depois encare a tempestade.",
+            "Errou uma nota? Volte para o ritmo na próxima em vez de tentar recuperar a perdida e perder duas.",
+        ],
+        [
+            ("Como joga Ritmo de Toque?", "Notas caem em quatro faixas no tempo da música e você toca na faixa quando a nota chega na zona de acerto. No teclado, use D, F, J e K."),
+            ("Quantas músicas tem?", "São três músicas sintetizadas pelo próprio jogo, com dificuldades e climas diferentes, da manhã calma à tempestade."),
+            ("Preciso de fone de ouvido?", "Não é obrigatório, mas o som ajuda muito: a melodia que você ouve é exatamente o desenho das notas."),
+            ("Ritmo de Toque é grátis?", "Sim, grátis direto no navegador, sem instalar nada."),
+        ],
+    ),
+    "cobra-arena": (
+        [
+            "Coma orbes perto das bordas no começo, longe das cobras grandes, até ter tamanho para disputar o centro.",
+            "Cortar o caminho de uma rival menor faz ela bater em você e virar orbes: é assim que se cresce rápido.",
+            "Turbo gasta o próprio tamanho; use para fugir ou fechar um corte, não para passear.",
+        ],
+        [
+            ("Como joga Cobra Arena?", "Arraste para guiar a cobra com o joystick virtual, coma orbes para crescer e segure o turbo para acelerar gastando tamanho."),
+            ("Como uma cobra morre?", "Batendo a cabeça no corpo de outra cobra ou na borda da arena. Quem morre vira orbes para as outras comerem."),
+            ("Quantas rivais tem na arena?", "São catorze rivais controladas pelo jogo, disputando os mesmos orbes que você."),
+            ("É grátis e funciona no celular?", "Sim, grátis no navegador do celular ou do computador, sem instalar."),
+        ],
+    ),
+    "pesca-de-colecao": (
+        [
+            "Espere a fisgada de verdade: tocar cedo demais espanta o peixe e perde a isca da vez.",
+            "Na barra de fisgada, mire o centro da zona verde para o bônus, mas garanta o acerto nas espécies raras.",
+            "Volte em horários e climas diferentes: tem espécie que só aparece à noite e lendário que só vem na chuva.",
+        ],
+        [
+            ("Como joga Pesca de Coleção?", "Toque para lançar a isca, espere o peixe fisgar e pare o marcador na zona verde da barra para capturar. Cada espécie entra no álbum com peso e recorde."),
+            ("Quantas espécies tem para colecionar?", "São dezesseis espécies em cinco raridades, algumas restritas a noite, entardecer ou chuva."),
+            ("Para que servem as moedas?", "Os peixes são vendidos na hora e as moedas melhoram a vara e a isca, facilitando capturar espécies raras."),
+            ("Preciso instalar para pescar?", "Não, roda grátis no navegador, sem baixar nem criar conta."),
+        ],
+    ),
+    "deriva-de-um-botao": (
+        [
+            "Pense um trecho à frente: como não existe ir reto, cada curva pede segurar ou soltar no tempo certo.",
+            "Soltar cedo demais numa curva fechada joga o carro para fora; segure um instante a mais e confie na derrapagem.",
+            "Estrelas ficam no arco arriscado; pegue quando a pista estiver larga e ignore quando ela estreitar.",
+        ],
+        [
+            ("Como joga Deriva de Um Botão?", "Segurar o dedo vira para a direita e soltar vira para a esquerda. Não existe ir em linha reta: o carro está sempre virando para algum lado."),
+            ("Funciona com teclado?", "Sim, dá para jogar com mouse e com a tecla Espaço, além do toque no celular."),
+            ("Quando a partida acaba?", "Ao bater num cone ou ficar fora da pista tempo demais. Sair um pouco tem uma graça curta para voltar."),
+            ("Deriva de Um Botão é grátis?", "Sim, grátis no navegador, sem instalar."),
+        ],
+    ),
+    "xeque-na-nuvem": (
+        [
+            "Guarde moedas quando puder: os juros da loja entre rodadas pagam o truque que muda a partida.",
+            "Peça de reserva entra na última fileira quando abre espaço; perder uma peça nem sempre é o fim da rodada.",
+            "Leia as casas especiais antes de mover: casa de armadilha destrói quem pisa, inclusive a sua peça.",
+        ],
+        [
+            ("Como joga Xeque na Nuvem?", "É xadrez em tabuleiros que crescem de 4 por 4 até 8 por 8. Capture todas as peças inimigas para vencer a rodada e compre peças, truques e casas especiais na loja entre rodadas."),
+            ("Preciso saber xadrez para jogar?", "Ajuda, mas o tabuleiro pequeno e os movimentos mostrados ao tocar na peça deixam o jogo acessível para quem só conhece o básico."),
+            ("O que é o rei tempestade?", "É o chefão que aparece a cada cinco rodadas, com escudo que absorve uma captura. Vencer ele é o grande teste da partida."),
+            ("Xeque na Nuvem é grátis?", "Sim, grátis no navegador, sem instalar e sem cadastro."),
+        ],
+    ),
+    "corte-relampago": (
+        [
+            "Corte em arcos longos atravessando várias frutas: o combo de sequência paga bônus por fruta.",
+            "Fruta dourada vale muito mais; quando ela aparecer, priorize o corte mesmo quebrando o ritmo.",
+            "Bomba com pavio aceso é para deixar cair. Cortar bomba e deixar fruta cair custam vida do mesmo jeito.",
+        ],
+        [
+            ("Como joga Corte Relâmpago?", "Deslize o dedo ou o mouse sobre as frutas lançadas para cortá-las no ar. Cortar várias em sequência fecha combo com bônus."),
+            ("Quantas vidas eu tenho?", "Três. Cortar uma bomba tira uma vida, e deixar uma fruta cair sem corte também."),
+            ("O que a fruta dourada faz?", "Ela vale muitos pontos a mais que uma fruta comum, então vale o desvio do corte para pegá-la."),
+            ("Preciso instalar?", "Não, é grátis e roda direto no navegador do celular ou do computador."),
+        ],
+    ),
+    "escavacao-idle": (
+        [
+            "Melhore a picareta e a equipe em equilíbrio: toque forte abre caminho, equipe rende enquanto você não está.",
+            "Sorte na loja aumenta a chance de minério raro, que é onde o dinheiro de verdade aparece.",
+            "Dinamite resolve a fileira inteira; guarde para as camadas duras em que cada bloco demora.",
+        ],
+        [
+            ("Como joga Escavação Idle?", "Toque nos blocos da fileira da frente para quebrar e descer metro a metro, vendendo minérios e melhorando picareta, equipe e sorte na loja da mina."),
+            ("A equipe cava com o jogo fechado?", "Sim, a equipe rende offline e você coleta o resultado ao voltar."),
+            ("O que é abrir uma mina nova?", "É o prestígio do jogo: recomeçar a escavação ganhando cristais permanentes que aumentam dano e valor para sempre."),
+            ("Escavação Idle é grátis?", "Sim, grátis no navegador, sem instalar."),
+        ],
+    ),
+    "bichinho-evolutivo": (
+        [
+            "Atenda o pedido da barrinha mais baixa primeiro: bichinho bem cuidado rende experiência mais rápido.",
+            "O minijogo de bolhas é a melhor fonte de humor; bolha dourada vale por três.",
+            "A forma final depende do cuidado dominante, então varie ou especialize de propósito para colecionar o álbum.",
+        ],
+        [
+            ("Como joga Bichinho Evolutivo?", "Cuide da nuvenzinha com os botões de alimentar, brincar, limpar e dormir, conforme as barrinhas pedirem. Toque nela para fazer carinho."),
+            ("Como ela evolui?", "Cada cuidado rende experiência e avança cinco estágios de evolução. A forma final muda conforme o tipo de cuidado que você mais fez."),
+            ("O que acontece se eu ficar dias sem abrir?", "Ela sente sua falta e as barrinhas caem um pouco, mas com limite: nunca fica abandonada de verdade."),
+            ("É grátis?", "Sim, grátis no navegador, sem instalar e sem conta."),
+        ],
+    ),
+    "memoria-em-sequencia": (
+        [
+            "Repita a sequência em voz alta ou mentalmente nomeando as nuvens: nomear fixa melhor que só olhar.",
+            "Cada nuvem tem cor, ícone e nota próprios; use os três sinais, principalmente quando a sequência acelerar.",
+            "Guarde a segunda chance para as rodadas longas: errar cedo custa menos que errar no fim.",
+        ],
+        [
+            ("Como joga Memória em Sequência?", "Quatro nuvens acendem numa sequência com som, e você repete tocando na mesma ordem. A sequência cresce a cada rodada e acelera com o tempo."),
+            ("O que é a rodada relâmpago?", "A cada cinco rodadas a sequência toca mais rápido e vale bônus. É o teste de memória sob pressão."),
+            ("Errei uma vez, acabou?", "Você tem uma segunda chance por partida: a sequência repete e você tenta de novo. O segundo erro encerra."),
+            ("Funciona no teclado?", "Sim, use as teclas Q, W, A e S, ou toque direto nas nuvens no celular."),
+        ],
+    ),
+    "penalti-de-timing": (
+        [
+            "Varie o canto: o goleiro lê o chute cada vez melhor, e repetir o mesmo lugar vira defesa anunciada.",
+            "Canto alto vale mais, mas perto demais da trave é madeira. Mire um palmo para dentro do ângulo.",
+            "Toque para pular a espera entre chutes e manter o ritmo da série.",
+        ],
+        [
+            ("Como joga Pênalti de Timing?", "A mira varre o gol na horizontal e depois na vertical: toque uma vez para travar o canto e outra para travar a altura e chutar."),
+            ("Por que o goleiro defende mais com o tempo?", "Ele lê o chute com probabilidade crescente a cada rodada. Variar canto e altura é a forma de continuar marcando."),
+            ("O que vale mais pontos?", "Gol no ângulo é o chute mais valioso, seguido do canto. Gol comum vale menos, e sequência de gols rende bônus."),
+            ("Pênalti de Timing é grátis?", "Sim, grátis no navegador, sem instalar."),
+        ],
+    ),
+    "estacionamento-puzzle": (
+        [
+            "Pense de trás para frente: veja o que bloqueia a saída do carro laranja e desfaça a fila a partir dali.",
+            "Caminhão de três casas é a peça que mais trava; mova ele cedo, enquanto ainda há espaço.",
+            "Use desfazer sem culpa para testar ideias, e a dica só quando travar de verdade, para não estragar as estrelas.",
+        ],
+        [
+            ("Como joga Estacionamento Puzzle?", "Arraste os carros e caminhões no sentido de cada um para abrir caminho e tirar o carro laranja pela saída indicada."),
+            ("Quantas fases tem?", "São sessenta fases progressivas, todas validadas como solucionáveis, com estrelas pela economia de movimentos."),
+            ("Travei numa fase, e agora?", "Desfazer é ilimitado e a dica mostra o próximo movimento da solução. Reiniciar a fase também é sempre uma opção."),
+            ("É grátis e funciona no celular?", "Sim, grátis no navegador do celular ou do computador, sem instalar."),
+        ],
+    ),
+    "cozinha-em-correria": (
+        [
+            "Atenda primeiro quem tem a paciência mais curta, mesmo que o pedido seja maior.",
+            "O próximo ingrediente fica destacado no pedido e no botão; seguir o destaque evita o erro que quebra o combo.",
+            "Entregar rápido rende gorjeta e mantém o combo; vale mais que caprichar num pedido só.",
+        ],
+        [
+            ("Como joga Cozinha em Correria?", "Toque num cliente para selecionar o pedido e toque nos ingredientes na ordem mostrada para montar o sanduíche antes de a paciência acabar."),
+            ("O que acontece se eu errar o ingrediente?", "O combo zera e o cliente perde um pouco de paciência. O pedido continua do ponto em que estava."),
+            ("Cliente sem paciência faz o quê?", "Ele vai embora e você perde um dos três corações. Perder os três encerra a partida."),
+            ("Cozinha em Correria é grátis?", "Sim, grátis no navegador, sem instalar e sem cadastro."),
+        ],
+    ),
+    "salto-de-gravidade": (
+        [
+            "Vire antes do obstáculo, não em cima dele: o voo entre chão e teto leva um instante.",
+            "Nos pares desencontrados, virar de novo no meio do voo é a saída; treine o toque duplo.",
+            "Estrelas ficam no lado oposto ao obstáculo; pegue quando houver folga e ignore quando o trecho apertar.",
+        ],
+        [
+            ("Como joga Salto de Gravidade?", "Toque em qualquer lugar para inverter a gravidade e passar a correr no teto, desviando de espinhos e blocos dos dois lados."),
+            ("Posso virar no meio do voo?", "Pode. Tocar de novo durante a queda inverte a gravidade outra vez, o que salva nos obstáculos desencontrados."),
+            ("Quando a partida acaba?", "Ao bater num espinho ou bloco. A velocidade sobe com a distância, então o reflexo precisa acompanhar."),
+            ("É grátis?", "Sim, grátis direto no navegador, sem instalar."),
+        ],
+    ),
+    "mira-e-reflexo": (
+        [
+            "Mire no centro do alvo: acerto central e acerto rápido rendem bônus que o toque na borda não rende.",
+            "Nuvem de tempestade é para deixar expirar. Tocar nela custa coração; ignorar mantém o combo.",
+            "Alvo dourado some rápido e vale mais; se ele aparecer perto do seu dedo, ele é a prioridade.",
+        ],
+        [
+            ("Como joga Mira e Reflexo?", "Alvos surgem com um anel de tempo fechando e você toca neles antes de sumirem. Deixar um alvo comum escapar custa um coração."),
+            ("O que é a nuvem de tempestade?", "É a armadilha do jogo: tocar nela custa um coração. O certo é deixar ela expirar sozinha."),
+            ("Como o combo funciona?", "Acertos seguidos somam bônus por toque, com extra para acerto no centro e acerto rápido. Tocar no vazio zera o combo."),
+            ("Mira e Reflexo é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar."),
+        ],
+    ),
+    "cordas-da-sucata": (
+        [
+            "Segure para ganhar altura no balanço antes de soltar: lançamento sem altura é queda anunciada.",
+            "Solte na subida do arco, não no topo; é o ângulo da soltura que decide a distância do voo.",
+            "Parafusos e engrenagens marcam o arco bom; seguir a linha deles costuma entregar você no próximo gancho.",
+        ],
+        [
+            ("Como joga Cordas da Sucata?", "Segure para a Torra prender na corrente mais próxima e balançar ganhando altura; solte na hora certa para voar até a próxima corrente."),
+            ("Quem é a Torra?", "É a torradeira rápida da Oficina de Sucata, um dos lore kits do estúdio: eletrodomésticos vivos num ferro-velho. Ela quer atravessar o ferro-velho balançando em correntes."),
+            ("Quando a partida acaba?", "Ao cair nas pilhas de sucata. A distância e os coletáveis do caminho viram sua pontuação e recorde."),
+            ("Cordas da Sucata é grátis?", "Sim, grátis no navegador, sem instalar e sem cadastro."),
+        ],
+    ),
+}
+
+# Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
+# cuja thumb ilustra o post), corpo em blocos (h2, p) ou (p,)
+POSTS = [
+    {
+        "slug": "o-experimento",
+        "titulo": "O experimento: jogos com IA sem virar slop",
+        "subtitulo": "O que a Nuvem Voadora Studios é, e o que não pretende ser",
+        "descricao": "A Nuvem Voadora Studios é um experimento de criar jogos com IA e direção humana, sem virar slop. Um desenvolvedor dirige, a IA constrói, o humano joga no celular e manda corrigir.",
+        "imagem": "torre-infinita",
+        "corpo": [
+            ("p", "Isso aqui é um experimento. Eu queria saber se dá pra fazer jogo com IA sem o resultado ficar com cara de slop, aquela coisa genérica, meio torta, que a gente reconhece de longe e finge que não viu."),
+            ("p", "A Nuvem Voadora Studios é um desenvolvedor, uma IA e uma nuvem. Eu dou a direção: escolho o jogo, defino as regras da casa e jogo no celular. A IA constrói em Godot, publica e volta com o link. Aí começa a parte importante, que é eu jogar de verdade e mandar corrigir o que irrita."),
+            ("h2", "O vai e volta é o método"),
+            ("p", "Na Torre Infinita, os blocos encolhiam rápido demais e a partida morria sem graça. Corrigiu. Um emoji quebrou na web e ficou um quadradinho no lugar do desenho, então virou regra: sem emoji nos jogos. Card branco com bordinha colorida apareceu no site do estúdio, eu chamei de cara de slop e virou polaroid. Botão apagado atrás do véu de fim de jogo, lista vazando por cima das abas, sombra de texto exagerada: tudo isso só aparece jogando no aparelho real, com o dedo, na tela alta do celular."),
+            ("p", "É esse ciclo que separa o experimento do descuido em escala. IA gerando jogo sem ninguém jogar é exatamente a receita do slop. Aqui, nenhum jogo entra no ar sem teste, e nenhum feedback meu fica sem resposta: vira correção publicada, não promessa."),
+            ("h2", "Sem pretensão, com critério"),
+            ("p", "Não é pretensão de fazer jogo melhor que gente que faz jogo. Tem estúdio indie fazendo coisa linda com equipe, tempo e orçamento que eu não tenho. A proposta aqui é menor e honesta: joguinho pequeno, loop simples, bem acabado no que se propõe, que você entende em cinco segundos e joga por dois minutos sem raiva do tempo perdido."),
+            ("p", "Se no fim das contas der pra dizer que IA com bom gosto e direção humana faz experiência boa, o experimento valeu. Os jogos estão todos no portal, grátis e sem instalar. Joga um e me diz onde está o slop, que eu mando corrigir."),
+        ],
+    },
+    {
+        "slug": "godot-no-github-pages",
+        "titulo": "Como publicar jogo Godot no GitHub Pages",
+        "subtitulo": "O wasm de 31 MB, o gzip de 9 MB e a marca como tela de carregamento",
+        "descricao": "Publicar jogo Godot na web pelo GitHub Pages esbarra no limite de upload: o wasm tem cerca de 31 MB. A solução foi gzipar para uns 9 MB e descomprimir no navegador, com a marca do estúdio como tela de carregamento.",
+        "imagem": "merge-de-frutas",
+        "corpo": [
+            ("p", "Todo jogo do portal é feito em Godot e roda no navegador. O caminho óbvio seria exportar para web e subir os arquivos no GitHub Pages, que é gratuito e simples. O problema aparece no primeiro upload: o arquivo principal do motor, o wasm, tem cerca de 31 MB, acima do limite de upload pela interface do GitHub."),
+            ("h2", "Gzip resolve, com uma ajudinha no navegador"),
+            ("p", "Texto e código comprimem muito bem, e o wasm não é exceção: gzipado, ele cai para algo em torno de 9 MB, bem dentro do limite. O truque é fazer o navegador baixar a versão comprimida e descomprimir antes de entregar para o motor. Isso se faz com um gancho pequeno no carregamento da página: quando o Godot pede o arquivo .wasm, a página busca o .wasm.gz, descomprime com a API DecompressionStream que os navegadores modernos já têm e entrega o resultado como se nada tivesse acontecido."),
+            ("p", "O jogador não percebe nada disso, além de o jogo baixar bem mais rápido. Num celular com internet móvel, sair de 31 MB para 9 MB é a diferença entre esperar e desistir."),
+            ("h2", "A marca como tela de carregamento"),
+            ("p", "Jogo web tem um momento ingrato: a tela enquanto baixa. Em vez de deixar a barra padrão do Godot, a abertura do estúdio virou a própria tela de carregamento. A nuvem animada aparece imediatamente ao abrir a página, com barra mostrando o progresso real do download, e some quando o motor assume. A intro interna do jogo ficou curtinha, só uma transição, porque ninguém merece esperar duas aberturas."),
+            ("p", "Isso virou padrão da casa e mora no template que todo jogo novo usa: exportar, rodar o script de publicação que gzipa e injeta a tela da marca, subir os arquivos e ativar o Pages. O resto, o jogador vê como mágica, que é o jeito certo de infraestrutura aparecer."),
+        ],
+    },
+    {
+        "slug": "lore-kits",
+        "titulo": "Lore kits: por que nem todo jogo é uma nuvenzinha",
+        "subtitulo": "Cinco mundos fechados para sortear quando o jogo nasce sem temática",
+        "descricao": "Muitos jogos do estúdio nasciam com personagem de nuvem. Cria identidade, mas corre o risco de ficar genérico. A resposta foram cinco lore kits sorteáveis: feira, porto submerso, oficina de sucata, floresta de papel e cerrado.",
+        "imagem": "cordas-da-sucata",
+        "corpo": [
+            ("p", "Percebi um padrão incômodo jogando os jogos novos: quase todo protagonista era uma nuvenzinha. A nuvem é a marca do estúdio, está na tela de carregamento e no nome, então fazia sentido. Mas identidade repetida sem critério vira genérico: jogos diferentes começam a parecer o mesmo jogo com outra mecânica."),
+            ("h2", "Cinco kits, sorteio antes de desenhar"),
+            ("p", "A solução foram os lore kits: cinco combinações fechadas de personagens, temática, paleta, materiais de interface, coletáveis e sons. Reino da Feira, com feirantes defendendo a barraca. Porto Submerso, com bichos marinhos trabalhadores. Oficina de Sucata, com eletrodomésticos vivos num ferro-velho. Floresta de Papel, com animais de origami. Guardiões do Cerrado, com lobo-guará, tamanduá e arara protegendo o último ipê florido."),
+            ("p", "A regra é simples: se o jogo já nasce com personagens e temática definidos, respeita a definição. Se não nasce, sorteia um dos cinco kits antes de desenhar qualquer coisa. Se cair o mesmo kit do jogo anterior, sorteia de novo. A nuvem continua na abertura do estúdio e, dentro do jogo, no máximo como aparição pequena."),
+            ("h2", "O primeiro sorteio"),
+            ("p", "O primeiro jogo a passar pelo sorteio era um pêndulo de cordas entre ilhas flutuantes, com nuvenzinha de capa. Caiu Oficina de Sucata, e o jogo virou Cordas da Sucata: a protagonista é a Torra, uma torradeira rápida balançando em correntes entre guindastes e pilhas de pneus, coletando parafusos e engrenagens, com a geladeira Gelão e o gato do ferro-velho dormindo nas pilhas."),
+            ("p", "Mesmo loop, outro mundo. É exatamente esse o ponto do kit: a mecânica continua simples, mas o jogo ganha cara própria sem depender de inspiração do dia. Os próximos jogos do backlog já nascem com o sorteio na ficha."),
+        ],
+    },
+    {
+        "slug": "playtest-no-celular-manda",
+        "titulo": "Playtest no celular manda",
+        "subtitulo": "O engasgo do Sobrevivente e a espera do Pênalti, corrigidos a partir de feedback real",
+        "descricao": "Dois exemplos do método do estúdio: o Sobrevivente de Ondas engasgava com muitos inimigos e o Pênalti de Timing demorava entre chutes. Feedback jogando no celular virou correção publicada.",
+        "imagem": "sobrevivente-de-ondas",
+        "corpo": [
+            ("p", "Jogo de celular se testa no celular. Parece óbvio, mas é a regra que mais muda o resultado por aqui: eu jogo no meu aparelho, mando print do que irritou e a correção entra no ar. Dois casos recentes mostram bem como isso funciona."),
+            ("h2", "O Sobrevivente que engasgava"),
+            ("p", "O Sobrevivente de Ondas estava bom, até a tela encher de inimigos e o jogo começar a engasgar bem na hora em que a partida fica divertida. A investigação achou os culpados: cada inimigo era desenhado com várias formas vetoriais por quadro, e a separação entre eles comparava todo mundo com todo mundo, um custo que explode quando a horda cresce."),
+            ("p", "A correção trocou o desenho por imagens pré-renderizadas de cada tipo de inimigo, organizou o espaço numa grade para só comparar vizinhos e cortou alocação por quadro. O tempo de atualização caiu mais da metade nas medições, sem mudar balanceamento nem o limite de inimigos. O jogo continuou o mesmo, só parou de tropeçar nele mesmo."),
+            ("h2", "A espera entre chutes"),
+            ("p", "No Pênalti de Timing, o problema era ritmo: depois do chute, demorava muito até o próximo. Medindo, eram mais de cinco segundos de resultado parado entre uma cobrança e outra, uma eternidade para um jogo de timing. A correção encurtou o ciclo para menos de dois segundos, com goleiro e bola voltando animados durante o resultado e toque para pular a espera."),
+            ("p", "Nenhum dos dois problemas aparecia em teste automático. Engasgo se sente no dedo, espera se sente no tédio. Por isso o playtest aqui não é etapa final de enfeite: é o que decide o que entra na próxima versão. Se você jogar algum jogo do portal e algo irritar, esse é exatamente o tipo de retorno que vira correção."),
+        ],
+    },
+]

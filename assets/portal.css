@@ -146,3 +146,45 @@ footer .marca{font-family:"Arial Black",system-ui,sans-serif;color:#fff;text-tra
 footer a{color:var(--amarelo);font-weight:700}
 footer p{margin:.5rem auto 0;max-width:56ch;font-size:.94rem}
 footer nav{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+
+/* Listagens, categorias, FAQ e diário */
+.listagem-cabeca{text-align:center;padding:1.4rem 0 .4rem}
+.listagem-cabeca h1{font-size:clamp(1.9rem,7vw,3.2rem);text-transform:uppercase}
+.listagem-cabeca .resumo{color:var(--tinta-suave);font-weight:600;font-size:1.05rem;max-width:62ch;margin:.7rem auto 0}
+.categorias-links{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.4rem 0 2rem}
+.categorias-links a,.categorias-links span{font-weight:800;font-size:.85rem;text-decoration:none;background:#fff;border:2px solid var(--ceu-claro);border-radius:999px;padding:.42rem .95rem;color:var(--tinta)}
+.categorias-links a:hover{border-color:var(--laranja)}
+.categorias-links span{background:var(--laranja);border-color:var(--laranja-escuro);color:#fff}
+.ver-listagem{text-align:center;margin-top:2rem}
+.dicas{margin:0 0 1rem;padding-left:1.2rem}
+.dicas li{margin-bottom:.55rem;font-size:1.03rem}
+.faq details{background:#fff;border-radius:16px;box-shadow:0 8px 16px rgba(18,49,74,.12);padding:.9rem 1.2rem;margin-bottom:.7rem}
+.faq summary{font-weight:800;cursor:pointer}
+.faq details p{margin:.6rem 0 0}
+.diario-lista{display:grid;gap:1.2rem;max-width:860px;margin-inline:auto;padding-bottom:2rem}
+.diario-item{background:#fff;border-radius:var(--raio);box-shadow:0 8px 16px rgba(18,49,74,.12);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:720px){.diario-item{flex-direction:row}.diario-foto{flex:0 0 42%}.diario-foto img{height:100%;object-fit:cover}}
+.diario-foto img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 32%}
+.diario-corpo{padding:1.1rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.45rem}
+.diario-corpo h2{font-size:1.25rem;text-transform:uppercase}
+.diario-corpo h2 a{text-decoration:none}
+.diario-corpo h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.diario-corpo p{margin:0;color:var(--tinta-suave)}
+.diario-corpo .botao{align-self:flex-start;margin-top:.5rem}
+.diario-data{font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--laranja-escuro);margin:0}
+.post{max-width:72ch;margin-inline:auto;padding-bottom:2rem}
+.post-cabeca{text-align:center;padding:1.4rem 0 .4rem}
+.post-cabeca h1{font-size:clamp(1.8rem,6.5vw,3rem);text-transform:uppercase;margin-top:.6rem}
+.post-cabeca .resumo{color:var(--tinta-suave);font-weight:600;font-size:1.08rem;max-width:54ch;margin:.7rem auto 0}
+.post-foto{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 32%;border-radius:var(--raio);box-shadow:var(--sombra);margin-top:1.6rem}
+.post-texto{margin-top:1.6rem}
+.post-texto h2{font-size:1.35rem;text-transform:uppercase;margin:1.9rem 0 .6rem}
+.post-texto p{margin:0 0 1.05rem;font-size:1.06rem}
+.post-acoes{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.post-outros{margin-top:2.2rem}
+.post-outros h2{font-size:1.2rem;text-transform:uppercase;margin-bottom:.6rem}
+.post-outros ul{margin:0;padding-left:1.2rem}
+.post-outros li{margin-bottom:.4rem;font-weight:700}
+.post-outros a{color:var(--ceu)}
+footer .rodape-categorias{margin-top:.6rem;gap:.9rem}
+footer .rodape-categorias a{font-size:.86rem}
