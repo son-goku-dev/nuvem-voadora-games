@@ -521,7 +521,7 @@ POSTS = [
     },
     {
         "slug": "adocao-das-skills-de-gamedev",
-        "titulo": "Skills de gamedev: repertório, não chefe",
+        "titulo": "Skills de gamedev emprestadas, regras da casa",
         "subtitulo": "Como um pacote aberto de skills entrou no template sem mandar no gosto da casa",
         "descricao": "O estúdio adotou skills abertas de gamedev no template dos jogos: router mais 35 skills selecionadas, só texto, com as regras anti-slop da casa tendo precedência. O primeiro teste foi uma revisão do Gambito de Bolso (antes Xeque na Nuvem).",
         "imagem": "xeque-na-nuvem",
