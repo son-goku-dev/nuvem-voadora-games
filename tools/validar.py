@@ -221,8 +221,9 @@ for post in posts:
     if f"{DOMINIO}/diario/{post}/" not in llms:
         erro(f"llms.txt sem o post {post}")
 
-if os.path.exists(os.path.join(RAIZ, "CNAME")):
-    erro("CNAME presente antes da hora (fundador configura o domínio depois)")
+cname = os.path.join(RAIZ, "CNAME")
+if not os.path.exists(cname) or open(cname, encoding="utf-8").read().strip() != "nuvemvoadoragames.com.br":
+    erro("CNAME ausente ou diferente de nuvemvoadoragames.com.br")
 
 if erros:
     print(f"FALHOU com {len(erros)} problema(s):")
