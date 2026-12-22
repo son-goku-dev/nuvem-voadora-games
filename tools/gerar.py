@@ -170,6 +170,11 @@ JOGOS = [
      "Uma laranja escapou do caixote na feira e agora rola pelo labirinto de caixotes da barraca. Deslizar o dedo inclina o tabuleiro inteiro e a gravidade faz o resto: leve a laranja ao caixote verde da Dona Marta sem cair nos bueiros e antes de o tempo acabar. São 8 labirintos da feira, do Beco do Pastel à Última Laranja, com moedas de feira fora do caminho seguro. Inclinar tudo de uma vez é rápido e descontrolado; inclinar pouco é seguro e lento demais para o relógio. Pegar todas as moedas vale estrela, mas o desvio arrisca a queda.",
      "Deslize o dedo na direção que quer inclinar o tabuleiro: a laranja rola para onde a gravidade apontar. Solte para nivelar e frear. Desvie dos bueiros pretos e chegue ao caixote verde com estrela.",
      "Labirinto que Gira: laranja rolando entre caixotes da feira, desviando dos bueiros", True),
+    ("abelha-da-manha", "Abelha da Manhã", "Coleta", "Habilidade",
+     "Colete néctar no cerrado e volte ao ipê antes de escurecer.",
+     "A Jata, abelha jataí dos Guardiões do Cerrado, sai da colmeia no tronco do ipê amarelo com o dia inteiro pela frente e uma bolsa pequena. Arraste para voar pelo cerrado de terra vermelha e capim dourado, paire sobre as flores para coletar néctar e volte para depositar antes de escurecer. Flor perto vale pouco; flor longe e rara vale muito, mas a bolsa cheia pesa, deixa a Jata lenta e consome o fôlego, e as vespas patrulham justamente as flores mais ricas. O Guará guarda a colmeia, a Ara avisa quando a luz está acabando, e a partir de certo jardim o vento empurra e a fumaça cansa. São 8 jardins, da Trilha do Pequi à Última Flor, com álbum de flores raras e colmeia que cresce com o néctar acumulado.",
+     "Arraste o dedo em qualquer lugar da tela para voar com o joystick virtual. Paire sobre a flor para coletar e volte à colmeia no ipê para depositar e recuperar o fôlego antes de escurecer.",
+     "Abelha da Manhã: a Jata voando entre flores do cerrado, fugindo da vespa", True),
 ]
 
 CATEGORIAS = []

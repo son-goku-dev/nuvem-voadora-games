@@ -441,6 +441,22 @@ GUIAS = {
             ("Labirinto que Gira é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "abelha-da-manha": (
+        [
+            "Bolsa cheia não é vitória: ela pesa, deixa a Jata lenta e consome fôlego. Voltar com a bolsa pela metade e respirar na colmeia rende mais que uma viagem heroica.",
+            "A flor rara vale 16 de néctar, mas fica longe e quase sempre tem vespa por perto. Espere a patrulha afastar antes de pairar sobre ela.",
+            "Os pontinhos dourados sobre a flor mostram o valor dela. Flor de 2 perto da colmeia só vale no fim do dia, para fechar a meta.",
+            "Depositar recupera fôlego. Se o medidor está baixo, volte mesmo com pouca carga: sem fôlego a Jata dorme onde estiver e perde o dia.",
+            "Quando a Ara avisa que está escurecendo, largue a flor tentadora. A seta dourada aponta a colmeia quando ela sai da tela.",
+        ],
+        [
+            ("Como joga Abelha da Manhã?", "Arraste o dedo em qualquer lugar da tela para voar com o joystick virtual (WASD ou setas no teclado). Paire sobre as flores do cerrado para coletar néctar e volte à colmeia no tronco do ipê para depositar e recuperar o fôlego. Bata a meta de néctar do jardim antes de escurecer. São 8 jardins, com até 3 estrelas cada: bater a meta, pegar uma flor rara e voltar sem ferroada e com luz de sobra."),
+            ("O que acontece se a vespa me ferroar?", "A ferroada derruba mais da metade do néctar da bolsa, custa fôlego e joga a Jata para trás. Não mata, mas uma ferroada com a bolsa cheia pode custar o jardim inteiro. As vespas patrulham as flores mais ricas, então chegue quando a patrulha estiver longe."),
+            ("Vale a pena ir até a flor rara?", "Vale 16 de néctar, o suficiente para fechar muita meta numa viagem só, e entra para o álbum de flores raras. Mas ela fica longe, demora para coletar e costuma ter vespa guardando. Com o dia no fim, a flor rara é a tentação que faz a Jata dormir fora de casa."),
+            ("Quem são a Jata, o Guará e a Ara?", "São os Guardiões do Cerrado, o kit de lore sorteado para o jogo. A Jata é a abelha jataí protagonista, o Guará é o lobo-guará que guarda a colmeia no pé do ipê, e a Ara é a arara azul e amarela que avisa quando a luz ou o fôlego estão acabando."),
+            ("Abelha da Manhã é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
