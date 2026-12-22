@@ -145,6 +145,11 @@ JOGOS = [
      "Na feira do Reino da Feira, o carrinho do Léo, cheio de laranjas, precisa atravessar o vão entre duas barracas para chegar à Dona Marta. Quem constrói a travessia é você: desenhe a ponte de papel com o dedo, com papel limitado, e ao soltar o carrinho testa o traço na hora. Ponte reta em vão grande entorta e racha; arco bem desenhado aguenta. São 12 ruas da feira, com vãos cada vez maiores, ladeiras e vento balançando o papel, e estrelas para quem economiza no desenho.",
      "Desenhe do anel da barraca da esquerda até a da direita e solte o dedo: o carrinho atravessa testando a ponte. Arco aguenta, reta comprida racha.",
      "Ponte de Papel: ponte desenhada em arco entre barracas de feira", True),
+    ("farol-no-breu", "Farol no Breu", "Farol", "Reflexo",
+     "Gire o feixe do Lume. Barco iluminado desvia, no escuro encalha.",
+     "À noite, os barquinhos do Porto Submerso entram na baía sem enxergar as pedras, e quem acende o caminho é o Lume, o peixe-lanterna faroleiro. Arraste o dedo para girar o feixe do farol de coral: barco iluminado enxerga e desvia das pedras, mas no escuro ele segue reto e encalha. São 8 baías por profundidade, com correnteza empurrando os barcos de lado, neblina encurtando o feixe e a Teca, a tartaruga carteirinha, esperando todo mundo no cais. O recorde é o total de barcos salvos numa noite só.",
+     "Arraste o dedo para mirar o feixe do farol. Mantenha os barcos na luz perto das pedras: iluminado desvia, no escuro segue reto.",
+     "Farol no Breu: feixe de luz guiando barquinhos entre pedras", True),
 ]
 
 CATEGORIAS = []

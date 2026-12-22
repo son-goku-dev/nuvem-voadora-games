@@ -367,6 +367,20 @@ GUIAS = {
             ("Ponte de Papel é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "farol-no-breu": (
+        [
+            "Não persiga o barco: mire o feixe na pedra que ele vai encontrar. É perto da pedra que a luz precisa estar.",
+            "O anel coral com exclamação é o barco no escuro chegando numa pedra. Ele é sempre a prioridade do feixe.",
+            "Na correnteza, o barco anda de lado mesmo no escuro. Ilumine um pouco antes para ele corrigir a rota com folga.",
+            "Na neblina o feixe encurta: barco longe do farol pode estar no breu mesmo com a luz apontada para ele. Espere ele descer.",
+        ],
+        [
+            ("Como joga Farol no Breu?", "Arraste o dedo para girar o feixe do farol do Lume. Barco iluminado enxerga as pedras e desvia; no escuro, ele segue reto. Guie todos os barcos da baía até o cais sem nenhum encalhar."),
+            ("Quem é o Lume?", "O peixe-lanterna faroleiro do Porto Submerso, o kit de lore sorteado para o jogo. A Teca, tartaruga carteirinha, espera os barcos no cais, e o Caco, caranguejo ferreiro, viaja num dos barquinhos."),
+            ("Quantas baías tem o jogo?", "São 8 baías por profundidade, de 10 a 75 metros, com mais barcos, mais pedras, correnteza lateral e neblina que encurta o feixe. Salvar todos numa baía abre a próxima."),
+            ("Farol no Breu é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
