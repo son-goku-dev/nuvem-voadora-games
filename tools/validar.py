@@ -7,6 +7,7 @@ Estrutura esperada:
 - página de cada jogo em /jogo/<slug>/ (com FAQPage)
 - redirect noindex em /jogos/<slug>/ (URL antiga)
 - diário em /diario/ + posts em /diario/<slug>/ (Article) + feed.xml
+- redirect noindex em /diario/<slug-antigo>/ para o post que fundiu os antigos
 Contagens derivadas dos diretórios gerados, sem número fixo de jogos.
 """
 import json
@@ -34,16 +35,20 @@ def subdirs(*partes):
     )
 
 
+sys.path.insert(0, os.path.join(RAIZ, "tools"))
+from conteudo import POSTS, REDIRECTS_POSTS  # noqa: E402
+
 slugs = subdirs("jogo")
 categorias = [d for d in subdirs("jogos") if d not in slugs]
-posts = subdirs("diario")
+posts = [post["slug"] for post in POSTS]
+redirects_posts = REDIRECTS_POSTS
 
 if len(slugs) < 21:
     erro(f"esperava pelo menos 21 jogos, achei {len(slugs)}")
 if not categorias:
     erro("nenhuma página de categoria em /jogos/<categoria>/")
-if len(posts) < 4:
-    erro(f"esperava pelo menos 4 posts no diário, achei {len(posts)}")
+if len(posts) < 3:
+    erro(f"esperava pelo menos 3 posts no diário, achei {len(posts)}")
 
 # Páginas indexáveis: caminho relativo -> canonical esperada
 indexaveis = {"index.html": DOMINIO + "/"}
@@ -151,6 +156,10 @@ for rel, esperada in indexaveis.items():
         if re.search(rf'href="[^"]*jogos/{slug}/"', texto):
             erro(f"link para URL antiga /jogos/{slug}/ em {rel}")
 
+    for slug_antigo in redirects_posts:
+        if re.search(rf'href="[^"]*diario/{slug_antigo}/"', texto):
+            erro(f"link para post antigo /diario/{slug_antigo}/ em {rel}")
+
     checar_links(rel, caminho, texto)
 
 # Redirects das URLs antigas: noindex, refresh e canonical para /jogo/<slug>/
@@ -167,6 +176,22 @@ for slug in slugs:
         erro(f"redirect sem meta refresh para /jogo/{slug}/: {rel}")
     if f'<link rel="canonical" href="{DOMINIO}/jogo/{slug}/">' not in texto:
         erro(f"redirect sem canonical para a nova URL: {rel}")
+    checar_links(rel, caminho, texto)
+
+# Redirects dos posts fundidos: noindex, refresh com âncora e canonical do post novo.
+for slug_antigo, (ancora, _titulo) in redirects_posts.items():
+    rel = f"diario/{slug_antigo}/index.html"
+    caminho = os.path.join(RAIZ, rel)
+    if not os.path.isfile(caminho):
+        erro(f"redirect de post antigo faltando: {rel}")
+        continue
+    texto = open(caminho, encoding="utf-8").read()
+    if "noindex" not in texto:
+        erro(f"redirect de post sem noindex: {rel}")
+    if f'content="0; url=../dia-1-nasceu-um-estudio/#{ancora}"' not in texto:
+        erro(f"redirect de post sem meta refresh para o Dia 1: {rel}")
+    if f'<link rel="canonical" href="{DOMINIO}/diario/dia-1-nasceu-um-estudio/">' not in texto:
+        erro(f"redirect de post sem canonical para o Dia 1: {rel}")
     checar_links(rel, caminho, texto)
 
 # Sitemap: exatamente as URLs indexáveis novas.
@@ -220,6 +245,9 @@ for cat in categorias:
 for post in posts:
     if f"{DOMINIO}/diario/{post}/" not in llms:
         erro(f"llms.txt sem o post {post}")
+for slug_antigo in redirects_posts:
+    if f"{DOMINIO}/diario/{slug_antigo}/" in llms:
+        erro(f"llms.txt ainda com post antigo {slug_antigo}")
 
 cname = os.path.join(RAIZ, "CNAME")
 if not os.path.exists(cname) or open(cname, encoding="utf-8").read().strip() != "nuvemvoadoragames.com.br":
@@ -231,6 +259,7 @@ if erros:
         print(" -", e)
     sys.exit(1)
 print(f"OK: home + listagem + {len(categorias)} categorias + {len(slugs)} jogos em /jogo/ "
-      f"+ {len(slugs)} redirects noindex + diário com {len(posts)} posts e feed; "
+      f"+ {len(slugs)} redirects noindex + diário com {len(posts)} posts "
+      f"+ {len(redirects_posts)} redirects de posts e feed; "
       "links internos, JSON-LD (VideoGame/FAQPage/Article/ItemList), "
       "canonical/title/description únicos, sitemap só com URLs novas, sem emojis.")

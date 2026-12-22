@@ -12,7 +12,7 @@ import sys
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from conteudo import CATEGORIA_INFO, GUIAS, POSTS  # noqa: E402
+from conteudo import CATEGORIA_INFO, GUIAS, POSTS, REDIRECTS_POSTS  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMINIO = "https://nuvemvoadoragames.com.br"
@@ -730,11 +730,30 @@ def url_post(post):
     return f"{DOMINIO}/diario/{post['slug']}/"
 
 
+def gerar_redirect_post(slug_antigo, ancora, titulo_antigo):
+    destino = f"../dia-1-nasceu-um-estudio/#{ancora}"
+    canonica = f"{DOMINIO}/diario/dia-1-nasceu-um-estudio/"
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{esc(titulo_antigo)} virou parte do Dia 1 | Nuvem Voadora Games</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{canonica}">
+<meta http-equiv="refresh" content="0; url={destino}">
+</head>
+<body>
+<p>Este texto agora é um capítulo de <a href="{destino}">Dia 1: nasceu um estúdio</a>. Redirecionando...</p>
+</body>
+</html>
+"""
+
+
 def gerar_diario():
     prefixo = "../"
     titulo = "Diário do estúdio | Nuvem Voadora Games"
-    descricao = ("Bastidores da Nuvem Voadora Studios: o experimento de jogos com IA sem slop, "
-                 "publicação em Godot no GitHub Pages, lore kits e correções a partir de playtest no celular.")
+    descricao = ("Bastidores da Nuvem Voadora Studios em série: o Dia 1 do estúdio, as skills de gamedev "
+                 "no template e o diagnóstico de por que todo jogo era uma nuvenzinha.")
     canonica = DOMINIO + "/diario/"
     jsonld = [
         {
@@ -827,7 +846,8 @@ def gerar_post(post):
     corpo = ""
     for bloco in post["corpo"]:
         if bloco[0] == "h2":
-            corpo += f"    <h2>{esc(bloco[1])}</h2>\n"
+            ancora = f' id="{esc(bloco[2])}"' if len(bloco) > 2 else ""
+            corpo += f"    <h2{ancora}>{esc(bloco[1])}</h2>\n"
         elif bloco[0] == "links":
             # ("links", "texto antes", [(rótulo, href relativo), ...])
             ancoras = " · ".join(
@@ -983,12 +1003,16 @@ def main():
     escrever(os.path.join(RAIZ, "diario", "index.html"), gerar_diario())
     for post in POSTS:
         escrever(os.path.join(RAIZ, "diario", post["slug"], "index.html"), gerar_post(post))
+    for slug_antigo, (ancora, titulo_antigo) in REDIRECTS_POSTS.items():
+        escrever(os.path.join(RAIZ, "diario", slug_antigo, "index.html"),
+                 gerar_redirect_post(slug_antigo, ancora, titulo_antigo))
     escrever(os.path.join(RAIZ, "diario", "feed.xml"), gerar_feed())
     escrever(os.path.join(RAIZ, "sitemap.xml"), gerar_sitemap())
     escrever(os.path.join(RAIZ, "robots.txt"), gerar_robots())
     escrever(os.path.join(RAIZ, "llms.txt"), gerar_llms())
     print(f"Gerado: home + listagem + {len(CATEGORIAS)} categorias + {len(JOGOS)} páginas "
-          f"em /jogo/ + {len(JOGOS)} redirects + diário com {len(POSTS)} posts em {RAIZ}")
+          f"em /jogo/ + {len(JOGOS)} redirects + diário com {len(POSTS)} posts "
+          f"+ {len(REDIRECTS_POSTS)} redirects de posts em {RAIZ}")
 
 
 if __name__ == "__main__":
