@@ -473,6 +473,22 @@ GUIAS = {
             ("Sino da Vila é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "chuva-na-horta": (
+        [
+            "Viaje com a chuva desligada: solte o dedo para se deslocar entre colunas e só segure quando estiver sobre o canteiro que precisa. Chover no caminho encharca quem não pediu.",
+            "Saia antes de encher: a umidade continua subindo um pouco depois que você sai, e a água escorre para o canteiro de baixo. Mire no meio da faixa verde, não no topo.",
+            "A alface e o morango são os delicados: faixa estreita e pouca paciência. Regue os sedentos, milho e abóbora, com passadas mais longas e os delicados com toques curtos.",
+            "Quando o aviso de murcha aparecer, aquele canteiro vira prioridade absoluta, mas um toque curto resolve: despejar água em cima de planta encharcada acelera a murcha em vez de salvar.",
+            "Nas hortas com vento, antecipe a deriva: posicione a nuvem um pouco contra o vento do alvo, porque ela continua andando enquanto chove.",
+        ],
+        [
+            ("Como joga Chuva na Horta?", "Segure e arraste para mover a nuvem de chuva sobre os 6 canteiros da Dona Marta; solte para parar a chuva. Cada planta só cresce com a umidade dentro da faixa verde do medidor da plaquinha. Colha os 6 canteiros antes de o tempo acabar, nas 7 hortas da feira, com vento e evaporação crescentes."),
+            ("O que acontece se eu encharcar um canteiro?", "Planta encharcada murcha igual a planta seca. O canteiro avisa antes e dá um tempo de perdão para a umidade voltar à faixa. Até 2 murchas são toleradas por horta; na terceira, a partida acaba."),
+            ("Por que o canteiro de baixo molha junto?", "Os canteiros são caixotes empilhados em 3 colunas e a água escorre de cima para baixo. Regar a fileira de cima molha também a de baixo, então o planejamento é por coluna, não por canteiro isolado."),
+            ("Quem é a Dona Marta?", "É a feirante do Reino da Feira, o kit de lore sorteado para o jogo, que cuida da horta atrás das barracas com o Seu Zé do caldo de cana ao lado. A nuvem de chuva é a ferramenta e a vilã ao mesmo tempo, sem carinha de mascote."),
+            ("Chuva na Horta é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
