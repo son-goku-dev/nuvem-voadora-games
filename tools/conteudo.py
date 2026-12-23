@@ -553,6 +553,22 @@ GUIAS = {
             ("Cartas da Feira é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. E sem aposta: a mão é sempre visível, é jogo de ordem, não de sorte paga."),
         ],
     ),
+    "leilao-da-xepa": (
+        [
+            "Pista boa atrás de pista boa vale esperar: cheiro bom, brilho e pombo juntos indicam lote que revende muito acima do preço de abertura.",
+            "Mosca no cheiro é sinal de lote podre. Deixe o rival arrematar e fique com a banca intacta para o próximo caixote.",
+            "O pombo é a sua vantagem: Seu Zé lê cheiro e o fiscal lê brilho, mas nenhum dos dois lê pombo. Dois pombos pousados, arremate.",
+            "Plaquinha levantada é aviso de 0,65s: se o lote é bom, toque na hora; se é duvidoso, deixe o rival pagar caro por ele.",
+            "Sequência de lucros rende bônus, então lote comum barato e seguro às vezes vale mais que esperar o raro e quebrar a sequência.",
+        ],
+        [
+            ("Como joga Leilão da Xepa?", "Caixotes vão a leilão um a um e o preço sobe sozinho. As pistas se revelam com o tempo (cheiro, brilho aos 0,9s, pombo aos 1,8s) e um toque arremata pelo preço atual. São 6 ruas, de 11 a 15 lotes, com meta de lucro por rua."),
+            ("O que acontece se eu arrematar lote podre?", "Você paga o preço mais a taxa de descarte e a sequência de lucros quebra. Por isso arrematar no escuro, logo no começo, sai caro no conjunto da rua."),
+            ("Como funcionam os rivais?", "Seu Zé paga mais por lote de cheiro bom e o fiscal se impressiona com brilho. Quando o preço bate na avaliação deles, levantam a plaquinha uns 0,65s antes de arrematar: é o seu aviso para decidir."),
+            ("O que são os lotes raros?", "Itens como mel de jataí e queijo da serra premiado, que revendem alto e vão para o caderno da Marta. São 6 para colecionar nas ruas da feira."),
+            ("Leilão da Xepa é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. É leilão de mentirinha, sem dinheiro real e sem aposta."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
