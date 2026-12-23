@@ -505,6 +505,22 @@ GUIAS = {
             ("Catapulta de Quintal é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "constelacao-perdida": (
+        [
+            "Guarde o desenho como forma, não como lista: nomeie a figura na cabeça (anzol, seta, caranguejo) e memorize os cantos, que o meio se reconstrói sozinho.",
+            "Siga o Lume na apresentação: ele nada pelo caminho certo, então o movimento dele entrega a ordem melhor que as pérolas paradas.",
+            "Pérola falsa costuma morar perto do caminho de propósito. Se duas pérolas disputam o mesmo ponto do desenho, a certa é a que mantém o ângulo da figura.",
+            "Espiar custa 3 segundos e uma estrela, mas errar apaga o traço inteiro. Com o traço quase pronto e dúvida num ponto só, espiar sai mais barato que recomeçar.",
+            "Nas constelações grandes, divida a figura em duas metades e memorize a pérola do meio como ponto de conferência: se chegou nela, a primeira metade está certa.",
+        ],
+        [
+            ("Como joga Constelação Perdida?", "A constelação de pérolas brilha por um instante e apaga. Memorize o desenho e ligue as pérolas certas arrastando o dedo de uma a outra, na mesma ordem, antes que a luz da superfície desça. São 12 constelações, de 4 a 10 pérolas, com pérolas falsas misturadas."),
+            ("O que acontece se eu ligar a pérola errada?", "O traço inteiro apaga e você recomeça a ligação do zero, com o relógio da luz correndo. Por isso vale parar um segundo e conferir a forma antes de arrastar."),
+            ("Para que serve espiar de novo?", "Mostra a constelação outra vez, mas consome 3 segundos do tempo de luz e baixa a avaliação da fase: 3 estrelas só sem errar e sem espiar. É a troca entre confiar na memória e garantir o desenho."),
+            ("Quem são o Lume e a Teca?", "São do Porto Submerso, o kit de lore sorteado para o jogo: Lume é o peixe-lanterna que acende as pérolas para guiar quem volta ao porto, e a Teca, a tartaruga carteirinha, guarda cada constelação pronta no álbum de conchas."),
+            ("Constelação Perdida é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo

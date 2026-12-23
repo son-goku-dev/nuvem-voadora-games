@@ -281,6 +281,11 @@ JOGOS = [
      "No quintal da Floresta de Papel, a Rá, raposa de papel kraft, montou uma catapulta de colher para acertar as latinhas empilhadas no muro de papelão, com o Sapo Dobrado assistindo e a Garça de Papel pousada no galho. Arraste para trás para definir ângulo e força: a trajetória pontilhada mostra só o começo do voo, o resto é leitura sua. Derrube todas as latinhas com até 3 bolinhas de papel por página e ganhe estrelas conforme economizar. São 10 páginas, com vento a favor e contra sinalizado na bandeirinha, galho e tesoura enferrujada no caminho e lata de tinta pesada que só cai com impacto forte. Força máxima voa por cima do muro; tiro fraco só balança a lata.",
      "Arraste para trás para mirar: o arrasto define o ângulo e a força, com medidor em arco e trajetória pontilhada do começo do voo. Solte para lançar a bolinha de papel e derrubar todas as latinhas do muro com até 3 bolinhas por página.",
      "Catapulta de Quintal: a Rá mirando a catapulta de colher para as latinhas no muro de papelão", True),
+    ("constelacao-perdida", "Constelação Perdida", "Memória", "Puzzle",
+     "Memorize a constelação de pérolas e ligue as certas, na ordem, antes que a luz da superfície desça.",
+     "No fundo do mar do Porto Submerso, Lume, o peixe-lanterna, acende constelações de pérolas de luz para guiar quem volta ao porto, e a Teca guarda cada desenho pronto no álbum de conchas. A constelação brilha por um instante, com Lume nadando pelo caminho, e depois apaga: memorize a figura e ligue as pérolas certas arrastando o dedo de uma a outra, na mesma ordem, antes que a luz da superfície desça e clareie a água. Ligar a pérola errada apaga o traço inteiro, e espiar de novo custa 3 segundos de luz e baixa a avaliação, então confiar na memória ou pagar pela espiada é a decisão de cada fase. São 12 constelações, de 4 a 10 pérolas, com pérolas falsas cada vez mais numerosas e menos tempo de luz.",
+     "Observe a constelação enquanto ela brilha e memorize o desenho. Depois arraste o dedo ligando as pérolas certas na mesma ordem, ou toque uma por uma. Se esquecer, espiar de novo custa 3 segundos e baixa a avaliação.",
+     "Constelação Perdida: Lume, o peixe-lanterna, ligando pérolas de luz no fundo do mar do Porto Submerso", True),
 ]
 
 CATEGORIAS = []
