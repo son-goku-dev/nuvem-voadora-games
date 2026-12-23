@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Catapulta de Quintal — jogar grátis online | Nuvem Voadora Games</title>
+<meta name="description" content="Jogue Catapulta de Quintal grátis no navegador, sem instalar. Arraste para mirar a catapulta de colher e derrube as latinhas do muro com bolinhas de papel.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/jogo/catapulta-de-quintal/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Catapulta de Quintal — jogar grátis online | Nuvem Voadora Games">
+<meta property="og:description" content="Jogue Catapulta de Quintal grátis no navegador, sem instalar. Arraste para mirar a catapulta de colher e derrube as latinhas do muro com bolinhas de papel.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/jogo/catapulta-de-quintal/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/catapulta-de-quintal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Catapulta de Quintal — jogar grátis online | Nuvem Voadora Games">
+<meta name="twitter:description" content="Jogue Catapulta de Quintal grátis no navegador, sem instalar. Arraste para mirar a catapulta de colher e derrube as latinhas do muro com bolinhas de papel.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/catapulta-de-quintal.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Catapulta de Quintal",
+  "description": "No quintal da Floresta de Papel, a Rá, raposa de papel kraft, montou uma catapulta de colher para acertar as latinhas empilhadas no muro de papelão, com o Sapo Dobrado assistindo e a Garça de Papel pousada no galho. Arraste para trás para definir ângulo e força: a trajetória pontilhada mostra só o começo do voo, o resto é leitura sua. Derrube todas as latinhas com até 3 bolinhas de papel por página e ganhe estrelas conforme economizar. São 10 páginas, com vento a favor e contra sinalizado na bandeirinha, galho e tesoura enferrujada no caminho e lata de tinta pesada que só cai com impacto forte. Força máxima voa por cima do muro; tiro fraco só balança a lata.",
+  "genre": "Habilidade",
+  "gamePlatform": [
+    "Web",
+    "Android"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/jogo/catapulta-de-quintal/",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/catapulta-de-quintal.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nuvemvoadoragames.com.br/jogo/catapulta-de-quintal/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Jogos",
+      "item": "https://nuvemvoadoragames.com.br/jogos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jogos de habilidade",
+      "item": "https://nuvemvoadoragames.com.br/jogos/habilidade/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Catapulta de Quintal",
+      "item": "https://nuvemvoadoragames.com.br/jogo/catapulta-de-quintal/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como joga Catapulta de Quintal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arraste para trás para mirar a catapulta de colher da Rá: o arrasto define ângulo e força, com trajetória pontilhada mostrando o começo do voo. Solte para lançar a bolinha de papel e derrubar todas as latinhas do muro com até 3 bolinhas por página, nas 10 páginas do quintal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como ganho 3 estrelas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Derrubando todas as latinhas com 1 bolinha só. Com 2 bolinhas são 2 estrelas, com 3 é 1 estrela. Mirar na base da pilha faz a lata tombar e levar as vizinhas em corrente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que o vento faz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Empurra a bolinha de papel no voo, a favor ou contra. A bandeirinha no muro, a seta no topo da tela e as folhas voando mostram direção e intensidade antes do tiro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quem é a Rá?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É a raposa de papel kraft da Floresta de Papel, o kit de lore sorteado para o jogo, com o Sapo Dobrado assistindo e a Garça de Papel no galho. A tesoura enferrujada, vilã clássica do papel, vira obstáculo no caminho do tiro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Catapulta de Quintal é grátis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/habilidade/">Jogos de habilidade</a></li>
+      <li aria-current="page">Catapulta de Quintal</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">Habilidade</span>
+    <h1>Catapulta de Quintal</h1>
+    <p class="resumo">Arraste para mirar a catapulta de colher e derrube as latinhas do muro com bolinhas de papel.</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar Catapulta de Quintal">
+    <div class="moldura">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/catapulta-de-quintal/" data-jogo-titulo="Catapulta de Quintal — jogo jogável" data-jogo-slug="catapulta-de-quintal" data-jogo-nome="Catapulta de Quintal">
+        <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/catapulta-de-quintal.jpg" alt="Catapulta de Quintal: a Rá mirando a catapulta de colher para as latinhas no muro de papelão" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <div class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar Catapulta de Quintal agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar Catapulta de Quintal em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </div>
+      </div>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
+      <a class="botao claro" href="https://son-goku-dev.github.io/catapulta-de-quintal/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="catapulta-de-quintal" data-jogo-nome="Catapulta de Quintal" data-origem="nova-aba">Abrir em nova aba</a>
+    </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre Catapulta de Quintal</h2>
+    <p>No quintal da Floresta de Papel, a Rá, raposa de papel kraft, montou uma catapulta de colher para acertar as latinhas empilhadas no muro de papelão, com o Sapo Dobrado assistindo e a Garça de Papel pousada no galho. Arraste para trás para definir ângulo e força: a trajetória pontilhada mostra só o começo do voo, o resto é leitura sua. Derrube todas as latinhas com até 3 bolinhas de papel por página e ganhe estrelas conforme economizar. São 10 páginas, com vento a favor e contra sinalizado na bandeirinha, galho e tesoura enferrujada no caminho e lata de tinta pesada que só cai com impacto forte. Força máxima voa por cima do muro; tiro fraco só balança a lata.</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>Arraste para trás para mirar: o arrasto define o ângulo e a força, com medidor em arco e trajetória pontilhada do começo do voo. Solte para lançar a bolinha de papel e derrubar todas as latinhas do muro com até 3 bolinhas por página.</p>
+    </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+      <li>A trajetória pontilhada mostra só o começo do voo, de propósito: use-a para fixar o ângulo e julgue a força pelo medidor em arco, não tentando adivinhar o ponto de queda inteiro.</li>
+      <li>Força máxima quase nunca é a resposta: ela voa por cima do muro. As páginas pedem tiro médio bem colocado, mirando na base da pilha para a lata tombar e levar as vizinhas.</li>
+      <li>Leia a bandeirinha no muro antes de mirar: vento contra pede um pouco mais de força, vento a favor pede menos, e as folhas voando confirmam a direção.</li>
+      <li>Lata de tinta pesada só cai com impacto forte ou perdendo o apoio: derrube primeiro o que sustenta ela, ou reserve a bolinha mais forte para ela.</li>
+      <li>Lata que caiu de pé no muro continua de pé e pede outro golpe: mire nela direto com tiro curto, em vez de repetir o tiro que derrubou a pilha.</li>
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Como joga Catapulta de Quintal?</summary><p>Arraste para trás para mirar a catapulta de colher da Rá: o arrasto define ângulo e força, com trajetória pontilhada mostrando o começo do voo. Solte para lançar a bolinha de papel e derrubar todas as latinhas do muro com até 3 bolinhas por página, nas 10 páginas do quintal.</p></details>
+      <details><summary>Como ganho 3 estrelas?</summary><p>Derrubando todas as latinhas com 1 bolinha só. Com 2 bolinhas são 2 estrelas, com 3 é 1 estrela. Mirar na base da pilha faz a lata tombar e levar as vizinhas em corrente.</p></details>
+      <details><summary>O que o vento faz?</summary><p>Empurra a bolinha de papel no voo, a favor ou contra. A bandeirinha no muro, a seta no topo da tela e as folhas voando mostram direção e intensidade antes do tiro.</p></details>
+      <details><summary>Quem é a Rá?</summary><p>É a raposa de papel kraft da Floresta de Papel, o kit de lore sorteado para o jogo, com o Sapo Dobrado assistindo e a Garça de Papel no galho. A tesoura enferrujada, vilã clássica do papel, vira obstáculo no caminho do tiro.</p></details>
+      <details><summary>Catapulta de Quintal é grátis?</summary><p>Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro.</p></details>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>Catapulta de Quintal é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de habilidade e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+      <article class="card" data-nome="Torre Infinita" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="337">
+        <span class="genero">Empilhar · Um toque</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/torre-infinita/">Torre Infinita</a></h3>
+          <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
+          <a class="botao" href="../../jogo/torre-infinita/" aria-label="Jogar Torre Infinita" data-jogar-clique data-jogo-slug="torre-infinita" data-jogo-nome="Torre Infinita" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Cordas da Sucata" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/cordas-da-sucata.jpg" alt="Cordas da Sucata: torradeira balançando no ferro-velho" loading="lazy" width="540" height="337">
+        <span class="genero">Pêndulo</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/cordas-da-sucata/">Cordas da Sucata</a></h3>
+          <p>A Torra balança em correntes pelo ferro-velho. Solte na hora certa.</p>
+          <a class="botao" href="../../jogo/cordas-da-sucata/" aria-label="Jogar Cordas da Sucata" data-jogar-clique data-jogo-slug="cordas-da-sucata" data-jogo-nome="Cordas da Sucata" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Forno de Cerâmica" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/forno-de-ceramica.jpg" alt="Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira" loading="lazy" width="540" height="337">
+        <span class="genero">Forno</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/forno-de-ceramica/">Forno de Cerâmica</a></h3>
+          <p>Segure o fole, fique na faixa verde e encha a prateleira da feira.</p>
+          <a class="botao" href="../../jogo/forno-de-ceramica/" aria-label="Jogar Forno de Cerâmica" data-jogar-clique data-jogo-slug="forno-de-ceramica" data-jogo-nome="Forno de Cerâmica" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Elevador Lotado" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/elevador-lotado.jpg" alt="Elevador Lotado: cabine de concha do Lume no prédio de coral, com peixes esperando nos andares" loading="lazy" width="540" height="337">
+        <span class="genero">Elevador</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/elevador-lotado/">Elevador Lotado</a></h3>
+          <p>A cabine sobe e desce sozinha. Abra no andar certo e não deixe lotar.</p>
+          <a class="botao" href="../../jogo/elevador-lotado/" aria-label="Jogar Elevador Lotado" data-jogar-clique data-jogo-slug="elevador-lotado" data-jogo-nome="Elevador Lotado" data-origem="card">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>

@@ -489,6 +489,22 @@ GUIAS = {
             ("Chuva na Horta é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "catapulta-de-quintal": (
+        [
+            "A trajetória pontilhada mostra só o começo do voo, de propósito: use-a para fixar o ângulo e julgue a força pelo medidor em arco, não tentando adivinhar o ponto de queda inteiro.",
+            "Força máxima quase nunca é a resposta: ela voa por cima do muro. As páginas pedem tiro médio bem colocado, mirando na base da pilha para a lata tombar e levar as vizinhas.",
+            "Leia a bandeirinha no muro antes de mirar: vento contra pede um pouco mais de força, vento a favor pede menos, e as folhas voando confirmam a direção.",
+            "Lata de tinta pesada só cai com impacto forte ou perdendo o apoio: derrube primeiro o que sustenta ela, ou reserve a bolinha mais forte para ela.",
+            "Lata que caiu de pé no muro continua de pé e pede outro golpe: mire nela direto com tiro curto, em vez de repetir o tiro que derrubou a pilha.",
+        ],
+        [
+            ("Como joga Catapulta de Quintal?", "Arraste para trás para mirar a catapulta de colher da Rá: o arrasto define ângulo e força, com trajetória pontilhada mostrando o começo do voo. Solte para lançar a bolinha de papel e derrubar todas as latinhas do muro com até 3 bolinhas por página, nas 10 páginas do quintal."),
+            ("Como ganho 3 estrelas?", "Derrubando todas as latinhas com 1 bolinha só. Com 2 bolinhas são 2 estrelas, com 3 é 1 estrela. Mirar na base da pilha faz a lata tombar e levar as vizinhas em corrente."),
+            ("O que o vento faz?", "Empurra a bolinha de papel no voo, a favor ou contra. A bandeirinha no muro, a seta no topo da tela e as folhas voando mostram direção e intensidade antes do tiro."),
+            ("Quem é a Rá?", "É a raposa de papel kraft da Floresta de Papel, o kit de lore sorteado para o jogo, com o Sapo Dobrado assistindo e a Garça de Papel no galho. A tesoura enferrujada, vilã clássica do papel, vira obstáculo no caminho do tiro."),
+            ("Catapulta de Quintal é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
