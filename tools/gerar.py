@@ -291,6 +291,11 @@ JOGOS = [
      "Na praia de papel dobrado da Floresta de Papel, a onda é uma folha azul com vincos que sobe e desce em ciclos, deixando conchas de origami na areia molhada quando recua. Toque para coletar antes que a próxima onda leve tudo: concha na areia seca vale o preço cheio, na espuma vale o dobro e dentro da água o triplo, mas cada coleta molhada respinga no baldinho da Rá, e com 5 respingos numa onda o balde vira e a rodada acaba. A concha rara nasce perto da água e some primeiro, então a decisão de cada ciclo é até onde arriscar. São 8 praias em páginas de álbum, com ciclos cada vez mais curtos, onda dupla nas páginas finais e um álbum de 20 conchas para completar.",
      "Toque nas conchas para coletar enquanto a maré recua. Coletar na espuma vale x2 e dentro da água x3, mas respinga no balde: 5 respingos numa onda viram o balde e encerram a rodada. Complete a meta de cada praia e encha o álbum de 20 conchas.",
      "Maré de Conchas: praia de papel dobrado com conchas de origami, onda-folha azul e a Rá com baldinho", True),
+    ("cartas-da-feira", "Cartas da Feira", "Cartas · Atendimento", "Estratégia",
+     "Atenda os fregueses da banca com as cartas de fruta da mão: sem descarte livre, quem você atende primeiro decide o dia.",
+     "Na banca de frutos do cerrado sob o ipê amarelo, Guará, Tamá, Ara, tatu, ema e capivara pedem pequi, caju, mangaba, buriti, cajá e araticum, cada um com sua paciência correndo. Você tem uma mão de 5 cartas de fruta e não há descarte livre: toque num freguês e depois nas cartas do pedido dele. Carta que ninguém quer fica ocupando a mão e trava os próximos pedidos, então a decisão é a ordem de atendimento, quem está sem paciência, quem paga dobrado no pedido duplo e quem usa as cartas travadas. Carta errada quebra o combo e custa paciência; freguês que desiste leva as frutas já entregues, e três desistências fecham a banca. São 6 bancas na trilha, de 4 a 6 frutas, com álbum de fregueses atendidos.",
+     "Toque num freguês para atender e depois nas cartas de fruta do pedido dele. Complete o pedido antes da paciência acabar para ganhar moedas e manter o combo. Não há descarte: carta travada só sai atendendo quem pede aquela fruta.",
+     "Cartas da Feira: banca de frutos do cerrado sob o ipê amarelo, fregueses bichos e mão de cartas de fruta", True),
 ]
 
 CATEGORIAS = []

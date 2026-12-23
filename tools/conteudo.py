@@ -537,6 +537,22 @@ GUIAS = {
             ("Maré de Conchas é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "cartas-da-feira": (
+        [
+            "Olhe a mão inteira antes de atender: a carta que ninguém pede agora é o problema, então prefira o freguês que destrava a mão, não só o da frente da fila.",
+            "Paciência manda mais que combo: pedido perfeito rende bônus, mas freguês que desiste leva as frutas entregues e conta para fechar a banca.",
+            "Freguês especial de pedido duplo paga dobrado. Se a mão cobre os dois pedidos, ele passa na frente de todo mundo.",
+            "Carta errada custa 1,5s de paciência e quebra o combo. Confira o pedido na plaquinha antes de tocar, principalmente com frutas parecidas.",
+            "Nas bancas finais, com 6 frutas, segure uma carta de cada tipo quando der: mão variada atende qualquer pedido sem esperar reposição.",
+        ],
+        [
+            ("Como joga Cartas da Feira?", "Três fregueses esperam na banca, cada um pedindo frutas do cerrado. Toque num freguês e depois nas cartas da sua mão de 5 que completam o pedido dele, antes da paciência acabar. São 6 bancas, de 4 a 6 frutas."),
+            ("Por que não posso descartar carta?", "Porque a graça do jogo é a ordem: carta que ninguém quer ocupa a mão e trava os próximos pedidos. A saída é atender quem pede aquela fruta, então escolher quem atender primeiro é a estratégia."),
+            ("O que acontece se eu tocar na carta errada?", "Nada é entregue, o combo quebra e o freguês perde 1,5s de paciência. Pedido completado sem erro é perfeito e mantém o combo rendendo bônus em moedas."),
+            ("Quem são os fregueses?", "Bichos do cerrado do kit Guardiões do Cerrado, sorteado para o jogo: Guará, Tamá, Ara, tatu, ema e capivara pedindo pequi, caju, mangaba, buriti, cajá e araticum na banca sob o ipê amarelo."),
+            ("Cartas da Feira é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. E sem aposta: a mão é sempre visível, é jogo de ordem, não de sorte paga."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
