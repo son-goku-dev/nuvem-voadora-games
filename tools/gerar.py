@@ -286,6 +286,11 @@ JOGOS = [
      "No fundo do mar do Porto Submerso, Lume, o peixe-lanterna, acende constelações de pérolas de luz para guiar quem volta ao porto, e a Teca guarda cada desenho pronto no álbum de conchas. A constelação brilha por um instante, com Lume nadando pelo caminho, e depois apaga: memorize a figura e ligue as pérolas certas arrastando o dedo de uma a outra, na mesma ordem, antes que a luz da superfície desça e clareie a água. Ligar a pérola errada apaga o traço inteiro, e espiar de novo custa 3 segundos de luz e baixa a avaliação, então confiar na memória ou pagar pela espiada é a decisão de cada fase. São 12 constelações, de 4 a 10 pérolas, com pérolas falsas cada vez mais numerosas e menos tempo de luz.",
      "Observe a constelação enquanto ela brilha e memorize o desenho. Depois arraste o dedo ligando as pérolas certas na mesma ordem, ou toque uma por uma. Se esquecer, espiar de novo custa 3 segundos e baixa a avaliação.",
      "Constelação Perdida: Lume, o peixe-lanterna, ligando pérolas de luz no fundo do mar do Porto Submerso", True),
+    ("mare-de-conchas", "Maré de Conchas", "Coleção", "Coleção",
+     "Colete conchas de origami entre as ondas: na espuma vale o dobro, dentro da água o triplo, mas o balde não aguenta respingo demais.",
+     "Na praia de papel dobrado da Floresta de Papel, a onda é uma folha azul com vincos que sobe e desce em ciclos, deixando conchas de origami na areia molhada quando recua. Toque para coletar antes que a próxima onda leve tudo: concha na areia seca vale o preço cheio, na espuma vale o dobro e dentro da água o triplo, mas cada coleta molhada respinga no baldinho da Rá, e com 5 respingos numa onda o balde vira e a rodada acaba. A concha rara nasce perto da água e some primeiro, então a decisão de cada ciclo é até onde arriscar. São 8 praias em páginas de álbum, com ciclos cada vez mais curtos, onda dupla nas páginas finais e um álbum de 20 conchas para completar.",
+     "Toque nas conchas para coletar enquanto a maré recua. Coletar na espuma vale x2 e dentro da água x3, mas respinga no balde: 5 respingos numa onda viram o balde e encerram a rodada. Complete a meta de cada praia e encha o álbum de 20 conchas.",
+     "Maré de Conchas: praia de papel dobrado com conchas de origami, onda-folha azul e a Rá com baldinho", True),
 ]
 
 CATEGORIAS = []

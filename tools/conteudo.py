@@ -521,6 +521,22 @@ GUIAS = {
             ("Constelação Perdida é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "mare-de-conchas": (
+        [
+            "Leia a onda antes de descer: o ciclo tem ritmo fixo em cada praia, então conte o tempo da maré e já esteja com o dedo perto de onde a rara vai nascer.",
+            "Espuma é o ponto doce: x2 com 1 respingo rende mais por risco que o x3 dentro da água, que custa 2. Guarde o x3 para fechar a meta.",
+            "Concha rara some primeiro e nasce perto da água. Se for pegar, pegue ela antes das comuns da areia, que esperam.",
+            "Com 4 respingos no balde, pare de arriscar naquela onda: um respingo a mais vira o balde e encerra a rodada inteira, não só o ciclo.",
+            "Nas praias de onda dupla, a segunda onda chega logo atrás da primeira. Colete na recuada longa e saia da água antes do repique.",
+        ],
+        [
+            ("Como joga Maré de Conchas?", "A maré recua e deixa conchas de origami na areia molhada. Toque para coletar antes que a próxima onda leve tudo: na areia vale o preço cheio, na espuma o dobro e dentro da água o triplo. São 8 praias e um álbum de 20 conchas."),
+            ("O que acontece se o balde virar?", "Cada coleta na espuma ou na água respinga no baldinho. Com 5 respingos numa mesma onda o balde vira e a rodada acaba na hora, então o risco tem limite por ciclo."),
+            ("Vale a pena coletar dentro da água?", "Vale x3, mas custa 2 respingos. Compensa para fechar a meta ou pegar a concha rara; para encher o balde de pontos com segurança, a espuma rende mais por respingo."),
+            ("Por que a praia é de papel?", "É o kit Floresta de Papel, sorteado para o jogo: a onda é uma folha azul dobrada, as conchas são origami e a Rá, raposa de papel kraft, coleta com o baldinho ao lado do Sapo Dobrado e da Garça de Papel."),
+            ("Maré de Conchas é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
