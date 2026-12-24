@@ -46,10 +46,11 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Quebra-Fogo do Ipê](https://nuvemvoadoragames.com.br/jogo/quebra-fogo-do-ipe/): Defesa · Desenhar aceiros. Desenhe aceiros com o dedo para segurar a queimada até a chuva chegar, sem deixar o fogo tocar o ipê amarelo.
 - [Ímã do Ferro-Velho](https://nuvemvoadoragames.com.br/jogo/ima-do-ferro-velho/): Triagem · Ímã de guindaste. Arraste o ímã sobre a esteira de sucata, junte o cacho de metal e despeje na caçamba certa sem contaminar.
 - [Correntes do Porto](https://nuvemvoadoragames.com.br/jogo/correntes-do-porto/): Travessia · Correnteza. Troque a Teca de camada de correnteza e deixe a água levar a carta até a caixa de correio do outro lado do porto.
+- [Dobra Certa](https://nuvemvoadoragames.com.br/jogo/dobra-certa/): Origami · Reflexo. Deslize na direção de cada vinco e dobre o bicho de origami antes que o vento desdobre tudo.
 
 ## Categorias
 
-- [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata, Forno de Cerâmica, Elevador Lotado, Abelha da Manhã, Chuva na Horta, Catapulta de Quintal, Quebra-Fogo do Ipê, Ímã do Ferro-Velho, Correntes do Porto.
+- [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata, Forno de Cerâmica, Elevador Lotado, Abelha da Manhã, Chuva na Horta, Catapulta de Quintal, Quebra-Fogo do Ipê, Ímã do Ferro-Velho, Correntes do Porto, Dobra Certa.
 - [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro, Labirinto que Gira, Constelação Perdida.
 - [Jogos de ação](https://nuvemvoadoragames.com.br/jogos/acao/): Sobrevivente de Ondas, Cobra Arena.
 - [Jogos de estratégia](https://nuvemvoadoragames.com.br/jogos/estrategia/): Defesa Merge, Gambito de Bolso, Cartas da Feira, Leilão da Xepa.

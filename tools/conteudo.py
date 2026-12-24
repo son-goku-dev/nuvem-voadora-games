@@ -617,6 +617,22 @@ GUIAS = {
             ("Correntes do Porto é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "dobra-certa": (
+        [
+            "Siga o carimbo vermelho: ele marca a dobra da vez. Ler a sequência inteira antes de deslizar evita amassar o papel no meio do bicho.",
+            "Um swipe é uma dobra. Deslize curto e firme na direção da seta, sem arrastar o dedo pela tela inteira.",
+            "Dobra errada amassa o papel e rouba 2 segundos do vento. Quando o relógio apertar, vale mais ir um pouco mais devagar e não errar.",
+            "Bicho pronto devolve 3 segundos. Fechar o bicho atual antes da rajada chegar costuma salvar a página.",
+            "Da Página 5 em diante, vinco azul é espelhado: deslize ao contrário da seta. É a dobra que mais amassa papel de quem joga no automático.",
+        ],
+        [
+            ("Como joga Dobra Certa?", "Cada bicho de origami mostra a sequência de dobras com setas nos vincos e um carimbo vermelho na dobra da vez. Deslize nas quatro direções, na ordem certa, e complete a quota de bichos da página antes de o relógio do vento acabar. São 8 páginas, com sequências de 4 a 13 dobras."),
+            ("O que acontece se eu dobrar errado?", "O papel amassa, você perde 2 segundos do vento e fica travado por um instante, mas os acertos anteriores não se desfazem. Dá para continuar a sequência de onde parou."),
+            ("O que é o vinco azul?", "Nas páginas finais aparecem vincos azuis espelhados: a seta mostra um lado, mas o deslize certo é o contrário. É o teste de leitura do jogo, para ninguém fechar a página só no reflexo."),
+            ("Como ganho mais tempo?", "Cada bicho pronto voa para a prateleira e devolve 3 segundos. Rajadas de vento avisadas drenam o relógio mais rápido por alguns segundos, então fechar um bicho antes da rajada ajuda bastante."),
+            ("Dobra Certa é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
