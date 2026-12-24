@@ -633,6 +633,22 @@ GUIAS = {
             ("Dobra Certa é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "carrinho-ladeira-abaixo": (
+        [
+            "Freie antes da curva, não dentro dela. A placa amarela de CURVA e os chevrons no asfalto avisam com antecedência: solte a velocidade na reta e entre na curva já devagar.",
+            "Não segure o freio o tempo todo. Ele esquenta, perde a força por um tempo e o relógio da feira fecha antes da chegada de quem desce devagar demais.",
+            "O meio da rua não é refúgio: caixotes e carrinhos nascem também no centro, em pares que fecham a passagem. Leia a rua inteira e escolha o lado cedo.",
+            "Pombo levantando voo cruza a rua na sua frente. Mire onde ele vai estar quando você passar, não onde ele está agora.",
+            "Raspão em alta velocidade derruba laranja igual a batida leve. Perto de obstáculo, tirar um pouco o pé vale mais que passar raspando bonito.",
+        ],
+        [
+            ("Como joga Carrinho Ladeira Abaixo?", "A bicicleta cargueira desce a ladeira sozinha e ganha velocidade. Arraste para os lados para desviar de caixotes, pombos e carrinhos de feira, e segure o dedo parado para frear. Chegue ao fim da ladeira com as laranjas no caixote antes de o relógio da feira fechar. São 8 ladeiras, com curvas e obstáculos crescentes."),
+            ("Por que não posso frear o tempo todo?", "Porque o freio esquenta: o medidor embaixo da tela enche, o freio perde a força por um tempo e, descendo devagar demais, o relógio da feira fecha antes da chegada. O jogo pede freio curto e na hora certa, antes da curva."),
+            ("O que acontece se eu entrar rápido na curva?", "A cargueira balança e derruba laranja do caixote, que é ponto e estrela perdidos. Passando bem do limite de velocidade da curva, ela derrapa para a barraca e a descida acaba ali."),
+            ("Como ganho as estrelas de cada ladeira?", "Chegar ao fim rende a primeira. Chegar com a meta de laranjas no caixote rende a segunda, e chegar com quase todas as laranjas e tempo de sobra rende a terceira."),
+            ("Carrinho Ladeira Abaixo é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo

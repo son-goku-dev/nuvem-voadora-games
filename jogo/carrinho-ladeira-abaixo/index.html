@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Carrinho Ladeira Abaixo — jogar grátis online | Nuvem Voadora Games</title>
+<meta name="description" content="Jogue Carrinho Ladeira Abaixo grátis no navegador, sem instalar. Desça a ladeira da feira de cargueira: desvie dos caixotes, freie antes da curva e não derrube as laranjas.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/jogo/carrinho-ladeira-abaixo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Carrinho Ladeira Abaixo — jogar grátis online | Nuvem Voadora Games">
+<meta property="og:description" content="Jogue Carrinho Ladeira Abaixo grátis no navegador, sem instalar. Desça a ladeira da feira de cargueira: desvie dos caixotes, freie antes da curva e não derrube as laranjas.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/jogo/carrinho-ladeira-abaixo/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/carrinho-ladeira-abaixo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Carrinho Ladeira Abaixo — jogar grátis online | Nuvem Voadora Games">
+<meta name="twitter:description" content="Jogue Carrinho Ladeira Abaixo grátis no navegador, sem instalar. Desça a ladeira da feira de cargueira: desvie dos caixotes, freie antes da curva e não derrube as laranjas.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/carrinho-ladeira-abaixo.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Carrinho Ladeira Abaixo",
+  "description": "No Reino da Feira, Léo desce a ladeira de bicicleta cargueira com o caixote cheio de laranjas, e Dona Marta grita da barraca para ele não derrubar nenhuma. A bicicleta desce sozinha e ganha velocidade com a ladeira: arrastar para os lados desvia de caixotes, pombos que levantam voo cruzando a rua e carrinhos de feira descendo devagar, e segurar o dedo parado freia, com o mesmo dedo. As curvas fechadas são marcadas no asfalto com chevrons e placa de CURVA, e a rua entorta de verdade: entrar rápido demais derruba laranja do caixote e, passando bem do limite, a cargueira derrapa para a barraca. Frear sempre também não funciona, porque o freio esquenta, perde a força e o relógio da feira fecha antes da chegada de quem desce devagar demais. São 8 ladeiras, da Rua das Flores à Descida da Dona Marta, com meta de laranjas, estrelas e recorde de pontos.",
+  "genre": "Descida · Freio",
+  "gamePlatform": [
+    "Web",
+    "Android"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/jogo/carrinho-ladeira-abaixo/",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/carrinho-ladeira-abaixo.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nuvemvoadoragames.com.br/jogo/carrinho-ladeira-abaixo/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Jogos",
+      "item": "https://nuvemvoadoragames.com.br/jogos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jogos de corrida",
+      "item": "https://nuvemvoadoragames.com.br/jogos/corrida/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Carrinho Ladeira Abaixo",
+      "item": "https://nuvemvoadoragames.com.br/jogo/carrinho-ladeira-abaixo/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como joga Carrinho Ladeira Abaixo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A bicicleta cargueira desce a ladeira sozinha e ganha velocidade. Arraste para os lados para desviar de caixotes, pombos e carrinhos de feira, e segure o dedo parado para frear. Chegue ao fim da ladeira com as laranjas no caixote antes de o relógio da feira fechar. São 8 ladeiras, com curvas e obstáculos crescentes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que não posso frear o tempo todo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque o freio esquenta: o medidor embaixo da tela enche, o freio perde a força por um tempo e, descendo devagar demais, o relógio da feira fecha antes da chegada. O jogo pede freio curto e na hora certa, antes da curva."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece se eu entrar rápido na curva?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A cargueira balança e derruba laranja do caixote, que é ponto e estrela perdidos. Passando bem do limite de velocidade da curva, ela derrapa para a barraca e a descida acaba ali."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como ganho as estrelas de cada ladeira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chegar ao fim rende a primeira. Chegar com a meta de laranjas no caixote rende a segunda, e chegar com quase todas as laranjas e tempo de sobra rende a terceira."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Carrinho Ladeira Abaixo é grátis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/corrida/">Jogos de corrida</a></li>
+      <li aria-current="page">Carrinho Ladeira Abaixo</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">Descida · Freio</span>
+    <h1>Carrinho Ladeira Abaixo</h1>
+    <p class="resumo">Desça a ladeira da feira de cargueira: desvie dos caixotes, freie antes da curva e não derrube as laranjas.</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar Carrinho Ladeira Abaixo">
+    <div class="moldura">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/carrinho-ladeira-abaixo/" data-jogo-titulo="Carrinho Ladeira Abaixo — jogo jogável" data-jogo-slug="carrinho-ladeira-abaixo" data-jogo-nome="Carrinho Ladeira Abaixo">
+        <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/carrinho-ladeira-abaixo.jpg" alt="Carrinho Ladeira Abaixo: Léo descendo a ladeira da feira de bicicleta cargueira com o caixote de laranjas entre as barracas" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <div class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar Carrinho Ladeira Abaixo agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar Carrinho Ladeira Abaixo em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </div>
+      </div>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
+      <a class="botao claro" href="https://son-goku-dev.github.io/carrinho-ladeira-abaixo/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="carrinho-ladeira-abaixo" data-jogo-nome="Carrinho Ladeira Abaixo" data-origem="nova-aba">Abrir em nova aba</a>
+    </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre Carrinho Ladeira Abaixo</h2>
+    <p>No Reino da Feira, Léo desce a ladeira de bicicleta cargueira com o caixote cheio de laranjas, e Dona Marta grita da barraca para ele não derrubar nenhuma. A bicicleta desce sozinha e ganha velocidade com a ladeira: arrastar para os lados desvia de caixotes, pombos que levantam voo cruzando a rua e carrinhos de feira descendo devagar, e segurar o dedo parado freia, com o mesmo dedo. As curvas fechadas são marcadas no asfalto com chevrons e placa de CURVA, e a rua entorta de verdade: entrar rápido demais derruba laranja do caixote e, passando bem do limite, a cargueira derrapa para a barraca. Frear sempre também não funciona, porque o freio esquenta, perde a força e o relógio da feira fecha antes da chegada de quem desce devagar demais. São 8 ladeiras, da Rua das Flores à Descida da Dona Marta, com meta de laranjas, estrelas e recorde de pontos.</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>Arraste para os lados para desviar e segure o dedo parado para frear. Leia a placa de CURVA e freie antes da curva fechada, sem segurar o freio o tempo todo: ele esquenta e o relógio da feira não espera.</p>
+    </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+      <li>Freie antes da curva, não dentro dela. A placa amarela de CURVA e os chevrons no asfalto avisam com antecedência: solte a velocidade na reta e entre na curva já devagar.</li>
+      <li>Não segure o freio o tempo todo. Ele esquenta, perde a força por um tempo e o relógio da feira fecha antes da chegada de quem desce devagar demais.</li>
+      <li>O meio da rua não é refúgio: caixotes e carrinhos nascem também no centro, em pares que fecham a passagem. Leia a rua inteira e escolha o lado cedo.</li>
+      <li>Pombo levantando voo cruza a rua na sua frente. Mire onde ele vai estar quando você passar, não onde ele está agora.</li>
+      <li>Raspão em alta velocidade derruba laranja igual a batida leve. Perto de obstáculo, tirar um pouco o pé vale mais que passar raspando bonito.</li>
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Como joga Carrinho Ladeira Abaixo?</summary><p>A bicicleta cargueira desce a ladeira sozinha e ganha velocidade. Arraste para os lados para desviar de caixotes, pombos e carrinhos de feira, e segure o dedo parado para frear. Chegue ao fim da ladeira com as laranjas no caixote antes de o relógio da feira fechar. São 8 ladeiras, com curvas e obstáculos crescentes.</p></details>
+      <details><summary>Por que não posso frear o tempo todo?</summary><p>Porque o freio esquenta: o medidor embaixo da tela enche, o freio perde a força por um tempo e, descendo devagar demais, o relógio da feira fecha antes da chegada. O jogo pede freio curto e na hora certa, antes da curva.</p></details>
+      <details><summary>O que acontece se eu entrar rápido na curva?</summary><p>A cargueira balança e derruba laranja do caixote, que é ponto e estrela perdidos. Passando bem do limite de velocidade da curva, ela derrapa para a barraca e a descida acaba ali.</p></details>
+      <details><summary>Como ganho as estrelas de cada ladeira?</summary><p>Chegar ao fim rende a primeira. Chegar com a meta de laranjas no caixote rende a segunda, e chegar com quase todas as laranjas e tempo de sobra rende a terceira.</p></details>
+      <details><summary>Carrinho Ladeira Abaixo é grátis?</summary><p>Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro.</p></details>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>Carrinho Ladeira Abaixo é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de corrida e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+      <article class="card" data-nome="Corredor de Faixas" data-categoria="Corrida">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/corredor-de-faixas.jpg" alt="Corredor de Faixas: pista em perspectiva com três faixas e obstáculos" loading="lazy" width="540" height="337">
+        <span class="genero">Corrida · Desvio</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/corredor-de-faixas/">Corredor de Faixas</a></h3>
+          <p>Desvie, colete moedas e raspe nos obstáculos.</p>
+          <a class="botao" href="../../jogo/corredor-de-faixas/" aria-label="Jogar Corredor de Faixas" data-jogar-clique data-jogo-slug="corredor-de-faixas" data-jogo-nome="Corredor de Faixas" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Deriva de Um Botão" data-categoria="Corrida">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/deriva-de-um-botao.jpg" alt="Deriva de Um Botão: pista sinuosa flutuando no céu" loading="lazy" width="540" height="337">
+        <span class="genero">Deriva</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/deriva-de-um-botao/">Deriva de Um Botão</a></h3>
+          <p>Segurar vira pra direita, soltar vira pra esquerda. Não existe ir reto.</p>
+          <a class="botao" href="../../jogo/deriva-de-um-botao/" aria-label="Jogar Deriva de Um Botão" data-jogar-clique data-jogo-slug="deriva-de-um-botao" data-jogo-nome="Deriva de Um Botão" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Salto de Gravidade" data-categoria="Corrida">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/salto-de-gravidade.jpg" alt="Salto de Gravidade: nuvem correndo no teto" loading="lazy" width="540" height="337">
+        <span class="genero">Corrida</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/salto-de-gravidade/">Salto de Gravidade</a></h3>
+          <p>Toque inverte a gravidade. Espinhos no chão e no teto.</p>
+          <a class="botao" href="../../jogo/salto-de-gravidade/" aria-label="Jogar Salto de Gravidade" data-jogar-clique data-jogo-slug="salto-de-gravidade" data-jogo-nome="Salto de Gravidade" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Torre Infinita" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="337">
+        <span class="genero">Empilhar · Um toque</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/torre-infinita/">Torre Infinita</a></h3>
+          <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
+          <a class="botao" href="../../jogo/torre-infinita/" aria-label="Jogar Torre Infinita" data-jogar-clique data-jogo-slug="torre-infinita" data-jogo-nome="Torre Infinita" data-origem="card">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>
