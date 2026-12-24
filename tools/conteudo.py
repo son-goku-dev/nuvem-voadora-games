@@ -601,6 +601,22 @@ GUIAS = {
             ("Ímã do Ferro-Velho é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "correntes-do-porto": (
+        [
+            "Leia a água antes de trocar de camada: bolhas, setinhas turquesa a favor e coral contra, e algas inclinadas mostram direção e força de cada corrente.",
+            "Em cada trecho só 2 das 5 camadas empurram para a caixa de correio. Se a Teca está derivando para trás, troque de camada em vez de esperar a corrente mudar sozinha.",
+            "Atravessar a camada do meio é de graça; o pedágio só sai se você ficar nela na frente do polvo. Passe rápido ou desvie por cima e por baixo dele.",
+            "Rede abandonada custa uma pérola e empurra a Teca um trecho para trás, mas rasga no enrosco: o mesmo lugar não pune duas vezes.",
+            "Quando o sino da boia tocar, a maré vai inverter as correntes por 6 segundos. Se posicione numa camada contra, que vira a favor, e aproveite o empurrão.",
+        ],
+        [
+            ("Como joga Correntes do Porto?", "A Teca só se move levada pela correnteza. Deslize para cima ou para baixo para trocar de camada entre as 5 correntes do porto e chegue à caixa de correio antes de a maré fechar. São 8 travessias, de 10 a 72 metros, com estrelas e cartas raras para o álbum."),
+            ("Por que a Teca anda para trás?", "Porque 2 das 5 camadas de cada trecho empurram de volta para o cais. Olhe as setinhas: turquesa é corrente a favor, coral é contra. Troque de camada até achar uma que empurre para a caixa de correio."),
+            ("Como funciona o pedágio do polvo?", "O polvo cobrador espera na camada do meio. Só atravessar a camada não custa nada; ficar nela na frente dele custa uma das 3 pérolas da bolsa. Pagar três vezes, ou misturar com rede, esvazia a bolsa e a entrega volta para o cais."),
+            ("O que acontece quando a maré inverte?", "Nas travessias mais fundas, o sino da boia avisa e as correntes invertem por 6 segundos: camada a favor vira contra e vice-versa. Se posicione antes para usar a inversão como empurrão."),
+            ("Correntes do Porto é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
