@@ -649,6 +649,22 @@ GUIAS = {
             ("Carrinho Ladeira Abaixo é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "bolha-de-resgate": (
+        [
+            "Borda coral é aviso, não decoração: ela mostra que a bolha atual não cabe no vão acima. Murche um pouco antes de encostar na viga, não depois.",
+            "Vão apertado se atravessa no embalo: suba com vontade longe da viga, solte para murchar e deixe a peça atravessar o vão ainda subindo, já pequena.",
+            "Bolha grande pega mais maré. Quando as setinhas apontarem para a parede, murchar reduz o empurrão lateral e o Lume recentra a peça devagar.",
+            "Segurar sem parar estoura a bolha inflada em menos de dois segundos. O controle é de pulsinhos: infla, solta, infla, sempre perto do tamanho neutro da peça.",
+            "Pérola em concha vale estrela, mas fica fora da linha segura. Pegue na descida controlada, murchando até ela, em vez de desviar inflando.",
+        ],
+        [
+            ("Como joga Bolha de Resgate?", "Segure o dedo para inflar a bolha em volta da peça afundada e ela sobe; solte para murchar e descer. Leve a peça até a balsa do Caco sem estourar nas vigas do cais e nos ouriços, antes de a maré virar. São 8 poços, de 10 a 45 metros."),
+            ("Por que a bolha estourou?", "Ou ela encostou grande demais numa viga ou ouriço, ou você segurou até inflar no limite. A borda coral avisa quando o tamanho atual não cabe no vão: murche antes de chegar nele."),
+            ("Como atravesso vão apertado?", "Ganhe embalo subindo longe do vão, solte para a bolha murchar e atravesse ainda subindo, já pequena. Tentar passar inflando devagar dentro do vão apertado costuma estourar na viga."),
+            ("O que a maré faz?", "Empurra a bolha para os lados, e quanto maior a bolha, mais forte o empurrão. As setinhas na água mostram a direção; murchar pega menos correnteza e o Lume recentra a peça aos poucos."),
+            ("Bolha de Resgate é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
