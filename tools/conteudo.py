@@ -569,6 +569,38 @@ GUIAS = {
             ("Leilão da Xepa é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. É leilão de mentirinha, sem dinheiro real e sem aposta."),
         ],
     ),
+    "quebra-fogo-do-ipe": (
+        [
+            "Feche o anel inteiro ao redor do ipê: aceiro reto sem fechar só faz o fogo contornar a ponta e chegar pelo outro lado.",
+            "Deixe respiro entre o aceiro e o tronco. Fogo queimando colado murcha a copa pelo calor, mesmo sem tocar o ipê.",
+            "Olhe a seta da Ara: ela mostra o vento atual e pisca a próxima direção. Reforce o lado para onde o fogo vai ser empurrado.",
+            "Fagulha que pula o aceiro pousa fumegando com um anel encolhendo: cerque com um anelzinho antes de ela acender de vez.",
+            "Fôlego é recurso: traço longo demais de uma vez esgota o medidor. Desenhe o essencial, descanse o dedo e remende depois.",
+        ],
+        [
+            ("Como joga Quebra-Fogo do Ipê?", "A queimada avança pelo capim seco empurrada pelo vento. Arraste o dedo para desenhar aceiros de terra limpa que o fogo não atravessa e proteja o ipê amarelo até a chuva chegar. São 6 trilhas, de 45 a 90 segundos."),
+            ("Por que meu aceiro não segurou o fogo?", "Provavelmente ficou uma brecha ou ponta aberta: o fogo contorna ponta mal fechada. E se o anel ficou colado no tronco, o calor murcha a copa mesmo sem chama encostar."),
+            ("O que são as fagulhas?", "A partir da segunda trilha, fagulhas pulam o aceiro e pousam fumegando do outro lado, com um anel encolhendo que mostra o tempo para cercar. Se acenderem, viram foco novo dentro da sua defesa."),
+            ("Para que servem as mudas?", "Cada trilha tem de 3 a 6 mudas para salvar pelo caminho. Elas contam para as estrelas e as salvas viram um bosque no mapa de progresso."),
+            ("Quebra-Fogo do Ipê é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
+    "ima-do-ferro-velho": (
+        [
+            "Passe alto sobre a esteira para recolher só metal: ele voa de longe para o ímã, e o plástico só gruda se você encostar nele.",
+            "Plástico só pegue isolado, longe de metal vizinho. Descer no meio da mistura atrai o metal junto e contamina o cacho.",
+            "Cacho limpo de 3 ou mais peças rende bônus e sequência. Despejar de uma em uma desperdiça a recarga de 1,5 segundo do ímã.",
+            "Cacho misturado não é desastre: solte fora das caçambas e ele cai de volta na esteira. Custa tempo, mas salva a caçamba limpa.",
+            "Olhe o fim da esteira: peça escapando é erro garantido. Às vezes vale despejar um cacho menor para voltar a tempo de salvar a peça da ponta.",
+        ],
+        [
+            ("Como joga Ímã do Ferro-Velho?", "Peças de metal e plástico vêm misturadas pela esteira. Arraste o ímã para recolher, solte sobre a caçamba certa para despejar. São 6 setores do galpão, rodadas de 1 minuto, com meta de pontos e estrelas por setor."),
+            ("Por que o plástico grudou no meu ímã?", "Plástico não é atraído de longe, mas gruda se o ímã encostar nele. Para cacho só de metal, passe alto; para cacho só de plástico, desça apenas em peça isolada, sem metal por perto."),
+            ("O que acontece se eu despejar na caçamba errada?", "Cada peça errada contamina a caçamba, tira pontos e conta erro, e a sequência de caçambas limpas quebra. Se perceber o cacho misturado antes, solte fora das caçambas para derrubar tudo de volta na esteira."),
+            ("Qual o tamanho ideal do cacho?", "O teto é 9 peças, mas encher encostando em tudo contamina. Cacho limpo de 4 a 6 peças costuma render o bônus sem perder peça no fim da esteira nem ficar parado na recarga do ímã."),
+            ("Ímã do Ferro-Velho é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
