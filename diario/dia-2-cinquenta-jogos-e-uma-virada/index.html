@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Dia 2: cinquenta jogos e uma virada | Diário da Nuvem Voadora</title>
+<meta name="description" content="Segundo capítulo do diário: de 31 para 50 jogos em três dias, os lore kits em ação, portal com SEO e analytics, piloto no itch.io, vídeos de teste e a virada para um jogo refinado por dia.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/diario/dia-2-cinquenta-jogos-e-uma-virada/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dia 2: cinquenta jogos e uma virada | Diário da Nuvem Voadora">
+<meta property="og:description" content="Segundo capítulo do diário: de 31 para 50 jogos em três dias, os lore kits em ação, portal com SEO e analytics, piloto no itch.io, vídeos de teste e a virada para um jogo refinado por dia.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/diario/dia-2-cinquenta-jogos-e-uma-virada/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/balde-no-poco.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dia 2: cinquenta jogos e uma virada | Diário da Nuvem Voadora">
+<meta name="twitter:description" content="Segundo capítulo do diário: de 31 para 50 jogos em três dias, os lore kits em ação, portal com SEO e analytics, piloto no itch.io, vídeos de teste e a virada para um jogo refinado por dia.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/balde-no-poco.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Dia 2: cinquenta jogos e uma virada",
+  "description": "Segundo capítulo do diário: de 31 para 50 jogos em três dias, os lore kits em ação, portal com SEO e analytics, piloto no itch.io, vídeos de teste e a virada para um jogo refinado por dia.",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/balde-no-poco.jpg",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/diario/dia-2-cinquenta-jogos-e-uma-virada/",
+  "mainEntityOfPage": "https://nuvemvoadoragames.com.br/diario/dia-2-cinquenta-jogos-e-uma-virada/",
+  "author": {
+    "@type": "Person",
+    "name": "Vinícius Casarin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Diário",
+      "item": "https://nuvemvoadoragames.com.br/diario/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dia 2: cinquenta jogos e uma virada",
+      "item": "https://nuvemvoadoragames.com.br/diario/dia-2-cinquenta-jogos-e-uma-virada/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../diario/">Diário</a></li>
+      <li aria-current="page">Dia 2: cinquenta jogos e uma virada</li>
+    </ol>
+  </nav>
+  <article class="post">
+    <header class="post-cabeca">
+      <p class="diario-data"><time datetime="2026-12-22">22 de dezembro de 2026</time></p>
+      <h1>Dia 2: cinquenta jogos e uma virada</h1>
+      <p class="resumo">O catálogo cresceu rápido demais, e a operação mudou de ritmo</p>
+      <img class="post-foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/balde-no-poco.jpg" alt="Ilustração do post Dia 2: cinquenta jogos e uma virada" width="540" height="337">
+    </header>
+    <div class="post-texto">
+    <p>O Dia 1 terminou com 31 jogos no ar e uma promessa vaga de próximo capítulo. Três dias depois, o catálogo chegou a 50. Este post conta o que aconteceu entre 23 e 25 de dezembro, incluindo a parte em que eu percebi que crescer rápido também é um jeito de fazer slop, só que com planilha.</p>
+    <h2 id="a-pipe">A pipe a todo vapor</h2>
+    <p>A ordem era simples: executar o backlog, um jogo por vez, refinar, deixar gostoso de jogar, publicar e começar o próximo. E a máquina obedeceu. Chuva na Horta, Catapulta de Quintal, Constelação Perdida, Maré de Conchas, Cartas da Feira, Leilão da Xepa, Quebra-Fogo do Ipê, Ímã do Ferro-Velho e Correntes do Porto saíram no dia 23. Dobra Certa fechou a madrugada, e no dia 24 vieram Carrinho Ladeira Abaixo, Bolha de Resgate e Torra nas Prateleiras. Rio de Papel, Faro do Tamá, Relojoeiro da Torre, Correio de Balão, Balde no Poço e Biblioteca da Meia-Noite fecharam a conta na manhã de Natal.</p>
+    <p>Cada jogo passou pelo mesmo ritual: mecânica com decisão de verdade, teste automático provando que a estratégia óbvia perde, screenshots em tamanho de celular conferidas uma a uma, rodada anti-slop na interface e publicação com página própria no portal. O Leilão da Xepa, por exemplo, só ficou bom quando o preço do lote passou a subir sozinho e as pistas, cheiro, brilho e um pombo fofoqueiro, viraram a informação que você lê antes de arrematar. O Balde no Poço é um pêndulo de verdade: empurrar no ritmo alimenta o balanço, frear é empurrar contra.</p>
+    <h2 id="lore-kits-em-acao">Os lore kits trabalhando</h2>
+    <p>A pergunta do post anterior era se os lore kits iam funcionar no catálogo, e não só num jogo. Funcionaram. A feira voltou com a chuva na horta e o leilão da xepa, o porto submerso ganhou correntes e bolha de resgate, a oficina de sucata colocou a Torra para pular prateleira, a floresta de papel dobrou origami e desceu rio de barco, e os guardiões do cerrado protegeram o ipê do fogo e seguiram o faro do tamanduá. A nuvem voltou para a tela de carregamento, que é o lugar dela.</p>
+    <p>Nem tudo é kit: alguns jogos nascem com temática própria, como a biblioteca antiga da Biblioteca da Meia-Noite, onde a regra de arquivar muda a cada sino. Kit é ferramenta contra o genérico, não camisa de força.</p>
+    <h2 id="portal-e-medicao">Portal, busca e medição</h2>
+    <p>Jogo publicado sem ninguém achar é só arquivo ocupando servidor. O portal ganhou domínio próprio, página para cada jogo com dicas e perguntas frequentes de verdade, categorias, sitemap e estrutura pensada para buscador e para assistente de IA entender o que cada jogo é. O site foi registrado no Search Console, com propriedade de domínio verificada e sitemap processado. Indexação leva tempo, então por enquanto é fundação, não resultado, e eu não vou fingir o contrário.</p>
+    <p>Também entrou medição com consentimento: banner de cookies em português, nada carrega antes do aceite, e eventos de clique em jogar, categoria vista e, dentro dos jogos novos, início de partida, fase concluída e recorde quebrado. Sem número inventado aqui: os dados estão começando a existir agora, e o diário só conta o que der para sustentar.</p>
+    <h2 id="fora-de-casa">Fora de casa: itch.io e vídeo curto</h2>
+    <p>Um agente de playtest jogou o catálogo procurando perfil comercial e apontou três candidatos para o itch.io: Gambito de Bolso, Ponte de Papel e Sobrevivente de Ondas. Os três receberam correções de balanceamento e identidade, e ganharam material de página: prompts de arte, screenshots e clipes de gameplay guardados no projeto. Falta conta, versão em inglês e capas. É piloto, não lançamento, e está registrado como tal.</p>
+    <p>Na manhã de Natal saíram os três primeiros vídeos verticais de teste, gameplay real capturado do jogo rodando, gancho grande nos primeiros segundos e o endereço do portal no fim. Foram teste de formato, não estratégia: três gameplays parecidos no mesmo dia é exatamente o que a nova operação proíbe.</p>
+    <h2 id="a-virada">A virada: diretrizes v2.0</h2>
+    <p>Aí veio a conta que importa. Cinquenta jogos em três dias provam capacidade de produção, não provam que alguém vai jogar. E eu comecei a sentir os sintomas: todos os jogos soando iguais, porque o mesmo pacote de sons foi reaproveitado sem tratamento, e uma fila de ideias novas maior que qualquer chance de cuidar bem delas.</p>
+    <p>Então a operação mudou. Acabou a meta de volume. Agora é um jogo novo por dia, com nota mínima para publicar: média 8, nenhuma dimensão abaixo de 7, justificativa com evidência. Dois playtests diários de jogos que já existem, com melhoria implementada e regressão testada. Três vídeos por dia com intenção editorial diferente, descoberta, relacionamento e conversão, em vez de três gameplays iguais. E identidade sonora própria por jogo, porque feira, porto, sucata, papel e cerrado não podem soar do mesmo jeito.</p>
+    <p>O objetivo de longo prazo continua o mesmo do Dia 1: uma marca reconhecida de jogos web independentes, catálogo com qualidade crescente e comunidade ativa. Só ficou claro que o caminho não é fazer mais jogos mais rápido. É fazer um jogo bom por dia, cuidar dos que já existem e aprender, com número de verdade, o que faz alguém ficar. O próximo capítulo conta se a virada pegou.</p>
+    <p>Para ver na prática: <a href="../../jogo/balde-no-poco/">jogue o Balde no Poço</a> · <a href="../../jogo/leilao-da-xepa/">jogue o Leilão da Xepa</a> · <a href="../../jogos/">veja todos os jogos</a></p>
+    </div>
+    <div class="post-acoes">
+      <a class="botao" href="../../jogos/">Ver todos os jogos</a>
+      <a class="botao claro" href="../../diario/">Voltar ao diário</a>
+    </div>
+    <nav class="post-outros" aria-label="Outros posts do diário">
+      <h2>Continue lendo</h2>
+      <ul>
+      <li><a href="../dia-1-nasceu-um-estudio/">Dia 1: nasceu um estúdio</a></li>
+      <li><a href="../adocao-das-skills-de-gamedev/">Skills de gamedev emprestadas, regras da casa</a></li>
+      <li><a href="../por-que-todo-jogo-era-uma-nuvenzinha/">Por que todo jogo era uma nuvenzinha</a></li>
+      </ul>
+    </nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>
