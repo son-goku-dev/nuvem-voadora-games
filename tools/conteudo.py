@@ -665,6 +665,86 @@ GUIAS = {
             ("Bolha de Resgate é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "torra-nas-prateleiras": (
+        [
+            "A mira oscila sozinha e o aperto trava o rumo: aperte quando a mira apontar para a prateleira, não antes. Travar a mira errada e compensar na força quase nunca funciona.",
+            "Prateleira perto pede toque curto. Segurar até o fim estoura sozinho na força máxima, que passa das prateleiras estreitas e bate nas paredes do galpão.",
+            "Os pontinhos do arco aparecem enquanto a força carrega: use o fim do arco para julgar se o pulo alcança a prateleira ou passa dela, e solte um tiquinho antes do que parece certo.",
+            "Nas prateleiras que balançam nas correntes, mire onde ela vai estar quando a Torra pousar, não onde ela está na hora de soltar. Esperar um balanço inteiro para ler o ritmo vale mais que pular no susto.",
+            "As 3 prateleiras mais estreitas do setor rendem parafuso para a Vó Aspira e as torradas douradas ficam perto do arco de três pulos: desvio curto para coletar vale, desvio que muda o ritmo da subida costuma custar a queda.",
+        ],
+        [
+            ("Como joga Torra nas Prateleiras?", "A mira da Torra oscila sozinha. Aperte para travar a mira e carregar a força, solte para a torrada estourar e ela pular de prateleira em prateleira até o topo do galpão. Cair no chão de zinco encerra a subida. São 8 setores, do Setor dos Pneus à Prateleira de Cima."),
+            ("O que acontece se eu segurar até o fim?", "A Torra estoura sozinha na força máxima, que quase sempre passa do ponto: ela voa além das prateleiras estreitas e bate nas paredes. Força máxima só serve para vão bem longo, e mesmo assim soltando um pouco antes rende mais controle."),
+            ("Como ganho parafuso e torrada dourada?", "Pousar numa das 3 prateleiras mais estreitas do setor rende um parafuso, que a Vó Aspira recolhe no chão. As torradas douradas flutuam perto do arco dos pulos: passar por elas no voo coleta, e pegar 2 num setor rende estrela."),
+            ("Errei a prateleira por pouco. Acabou?", "Nem sempre: errando por pouco, a Torra agarra a borda da prateleira e se salva. Só o chão de zinco encerra a subida, então vale mirar com coragem nos vãos longos em vez de pular curto demais."),
+            ("Torra nas Prateleiras é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
+    "rio-de-papel": (
+        [
+            "A brecha nas fileiras de tinta anda de um lado para o outro: escolha onde passar olhando duas fileiras à frente, não só a que está chegando. Corrigir no último instante costuma manchar.",
+            "Folha colorida quase sempre flutua fora da brecha, perto da margem. Com o casco limpo, ignore: o desvio para pegar folha sem precisar é o que mais desdobra barco.",
+            "Com uma ou duas manchas o barco fica pesado e lento, então antecipe o arrastar. Remendar cedo, na primeira folha segura, vale mais que esperar a folha perfeita com duas manchas.",
+            "No redemoinho, arraste para o lado contrário do puxão antes de entrar nele. Quem tenta sair depois de capturado gira junto e sai direto na fileira de tinta.",
+            "Estrela de papel vale ponto e estrela de página, mas só desvie para ela quando não houver tinta perto. Três estrelas com o casco manchado rendem menos que chegar limpo e rápido.",
+        ],
+        [
+            ("Como joga Rio de Papel?", "O barquinho da Garça de Papel desce o rio azul sozinho e acelera; você arrasta para os lados para conduzir. Desvie das gotas de tinta nanquim, remende o casco passando sobre folhas coloridas e chegue à foz. São 8 páginas, da Margem Kraft à Foz de Papel."),
+            ("O que acontece quando a tinta encosta?", "Mancha o casco e deixa o barco mais pesado e lento. Na terceira mancha o barco desdobra e a descida acaba. Passar sobre uma folha colorida remenda uma mancha."),
+            ("Para que serve a folha colorida?", "Remenda uma mancha do casco. Com o casco limpo, ela guarda pontos. Como costuma flutuar fora da brecha, perto da margem, só vale o desvio quando você está manchado ou o caminho está livre."),
+            ("Como passo pelo redemoinho?", "Da Página 3 em diante os redemoinhos puxam o barco para o centro. Compense arrastando para o lado contrário já na entrada, sem lutar contra o giro no meio dele."),
+            ("Rio de Papel é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
+    "faro-do-tama": (
+        [
+            "Cor do cheiro manda: ondinhas douradas, grandes e rápidas são o pequi; ondinhas marrons e lentas são o cheiro terroso do cupinzeiro. Cavar no primeiro cheiro forte, sem olhar a cor, é cavar no cupinzeiro.",
+            "Do Campo 2 em diante o vento desloca o pico do cheiro para sotavento. Ache o ponto dourado mais forte e cave um pouco contra o vento a partir dele, lendo o capim inclinado e a seta do HUD.",
+            "A Ara circula uma região geral deslocada do pequi: use o voo dela para escolher o canto do campo, mas nunca cave embaixo dela. A pista é honesta, só é imprecisa de propósito.",
+            "Conforme escurece, os vaga-lumes juntam na região do fruto. Se o tempo apertar, fareje onde eles estão juntando, mas confirme no cheiro dourado antes de cavar.",
+            "Cavar errado custa 5 segundos, espanta os vaga-lumes e deixa o Tamá ocupado cavando. Vale varrer mais um pouco subindo o cheiro dourado do que chutar a cavada cedo.",
+        ],
+        [
+            ("Como joga Faro do Tamá?", "Arraste para mover o focinho do Tamá pelo campo e toque rápido para cavar no ponto. As ondinhas douradas mostram o cheiro do pequi escondido e ficam maiores e mais rápidas perto dele. Ache o pequi antes de o sol se pôr. São 8 campos, da Trilha do Pequi ao Último Ipê."),
+            ("Como diferencio pequi de cupinzeiro?", "Pela cor do cheiro: pequi cheira dourado, com ondinhas grandes e rápidas e medidor dourado; cupinzeiro cheira terroso, com ondinhas marrons e lentas, medidor marrom e o topo do monte aparecendo no capim. Os dois cheiram forte, só um vale a cavada."),
+            ("O vento muda onde cavar?", "Muda. Do Campo 2 em diante o vento desloca o pico do cheiro para sotavento, então o ponto mais forte fica um pouco depois do pequi. Cave um pouco contra o vento a partir do pico, guiado pelo capim inclinado, pelas ondinhas derivando e pela seta do HUD."),
+            ("Posso confiar na Ara e nos vaga-lumes?", "Como região, sim; como ponto exato, não. A Ara circula uma área geral deslocada do pequi e os vaga-lumes juntam na região do fruto conforme escurece. Os dois ajudam a escolher onde farejar, mas quem confirma a cavada é o cheiro dourado no focinho."),
+            ("Faro do Tamá é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
+    "relojoeiro-da-torre": (
+        [
+            "Leia a placa antes de tocar: ela mostra a velocidade atual em minutos por batida e quantos minutos faltam para a hora do bilhete. A velocidade certa é a que divide a distância, para os ponteiros pousarem exatamente na marca vermelha.",
+            "Passar por cima da hora sem pousar não trava nada. Se a velocidade não divide o que falta, troque o conjunto de engrenagens em vez de esperar os ponteiros darem a volta torcendo pelo pouso.",
+            "Toque conta em grupo: inverter uma engrenagem inverte todas as ligadas a ela pelas correias. Siga as correias com o olho e some os pesos com sinal, verde a favor e vermelho contra, antes de gastar o toque.",
+            "Estrela boa é toque perto do par, que fica entre 2 e 4 toques. Ache o subconjunto que resolve de uma vez em vez de corrigir batida a batida, e deixe o sino andar enquanto você soma.",
+            "Da Torre 3 em diante, a engrenagem com dente faltando não empurra na batida do pulo e o aviso diz quantas batidas faltam para ele. Conte o pulo na conta: ele muda a velocidade por uma batida, o que pode ser o ajuste que faltava.",
+        ],
+        [
+            ("Como joga Relojoeiro da Torre?", "Toque numa engrenagem para inverter o sentido dela e de todas as ligadas a ela pelas correias. A soma dos pesos com sinal é a velocidade dos ponteiros em minutos por batida. Faça os ponteiros pousarem exatamente na hora do bilhete, a marca vermelha no mostrador, antes de o sino acabar as batidas. São 8 torres, da Torre da Praça à Torre da Meia-Noite."),
+            ("Por que passar pela hora não conta?", "Porque a trava só fecha no pouso exato. Os ponteiros andam em passos discretos de dente a cada batida: se a velocidade não divide os minutos que faltam, eles pulam por cima da marca e seguem. Escolha uma velocidade que divida a distância."),
+            ("O que é o número no cubo da engrenagem?", "É o peso dela. Verde, girando a favor do relógio, soma; vermelho, contra, subtrai. A soma de todos os pesos com sinal é a velocidade dos ponteiros em minutos por batida, mostrada na placa de leitura."),
+            ("O que faz a engrenagem com dente faltando?", "Da Torre 3 em diante ela aparece em algumas torres: na batida do pulo, com aviso de quantas batidas faltam, ela não empurra e a velocidade muda por uma batida. Dá para contar com o pulo no cálculo ou esperar ele passar."),
+            ("Relojoeiro da Torre é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
+    "correio-de-balao": (
+        [
+            "Antecipe a inércia: o balão continua subindo um pouco depois de soltar e continua descendo depois de segurar. Comece a corrigir antes da casa marcada, não em cima dela.",
+            "A entrega é automática dentro da faixa dourada sobre a casa de bandeirinha vermelha. Mire passar baixo e nivelado pela faixa; passar alto demais não solta a encomenda e a casa fica para trás.",
+            "Leia o vento da altitude nos risquinhos correndo no céu e nos avisos do Fumaça. Vento a favor acelera e encurta o tempo de reação; vento contra dá tempo, mas alonga a rota.",
+            "Torre de igreja e bando de pássaros pedem desvio cedo: subir para passar da torre pode jogar o balão na nuvem gelada do teto, e descer do bando pode raspar no telhado. Escolha a altitude antes do obstáculo aparecer na tela.",
+            "Selo fica fora da rota segura, alto perto do teto ou baixo entre telhados. Só desvie para ele com a quota folgada: perder casa marcada por selo pode deixar a quota impossível e encerrar o voo.",
+        ],
+        [
+            ("Como joga Correio de Balão?", "O balão avança sozinho com o vento. Segure a tela para acender o queimador e subir, solte para descer devagar. Passe baixo dentro da faixa dourada sobre a casa de bandeirinha vermelha e a encomenda cai automaticamente. Entregue a quota da vila sem bater. São 8 vilas, da Vila do Amanhecer à Cidade do Sol Alto."),
+            ("Por que o balão não responde na hora?", "Porque ele tem inércia: acelera e desacelera aos poucos, como um balão de verdade. Segurar e soltar com antecedência, em toques curtos de queimador, mantém a altitude sob controle melhor do que segurar até o fim."),
+            ("O que encerra o voo?", "Bater em telhado, torre de igreja, bando de pássaros, no chão da encosta ou na nuvem gelada do teto. O voo também acaba se as casas marcadas que restam não fecharem mais a quota de entregas da vila."),
+            ("Para que servem os selos?", "Cada vila tem um selo colecionável fora da rota segura, alto perto do teto ou baixo entre telhados. Pegar o selo cola ele no álbum da Nina e ajuda na terceira estrela, mas o desvio cobra risco: vale só com a quota folgada."),
+            ("Correio de Balão é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo

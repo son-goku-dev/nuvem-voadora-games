@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Faro do Tamá — jogar grátis online | Nuvem Voadora Games</title>
+<meta name="description" content="Jogue Faro do Tamá grátis no navegador, sem instalar. Fareje o pequi maduro escondido no capim dourado e cave no ponto certo antes de o sol se pôr.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/jogo/faro-do-tama/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Faro do Tamá — jogar grátis online | Nuvem Voadora Games">
+<meta property="og:description" content="Jogue Faro do Tamá grátis no navegador, sem instalar. Fareje o pequi maduro escondido no capim dourado e cave no ponto certo antes de o sol se pôr.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/jogo/faro-do-tama/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/faro-do-tama.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Faro do Tamá — jogar grátis online | Nuvem Voadora Games">
+<meta name="twitter:description" content="Jogue Faro do Tamá grátis no navegador, sem instalar. Fareje o pequi maduro escondido no capim dourado e cave no ponto certo antes de o sol se pôr.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/faro-do-tama.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Faro do Tamá",
+  "description": "Nos Guardiões do Cerrado, Tamá, o tamanduá-bandeira, fareja o pequi maduro escondido no capim dourado, Ara, a arara-canindé, sobrevoa dando pista da região e Guará, o lobo-guará, guarda a cesta da estação. Arrastar move o focinho e o cheiro aparece em ondinhas saindo dele: ondinhas douradas, maiores e mais rápidas, são o pequi; ondinhas marrons e lentas são o cheiro terroso do cupinzeiro, que também cheira forte e engana quem cava no primeiro cheiro. Do Campo 2 em diante o vento desloca o pico do cheiro para sotavento, então cavar um pouco contra o vento a partir do ponto mais forte acerta. A Ara circula uma região geral deslocada do fruto, boa para escolher o canto do campo, mas cavar embaixo dela erra, e os vaga-lumes juntam na região do pequi conforme escurece. Toque rápido cava no ponto: cavar errado espanta os vaga-lumes, deixa o Tamá ocupado cavando e custa 5 segundos do relógio do pôr do sol. São 8 campos, da Trilha do Pequi ao Último Ipê, com campo maior, mais cupinzeiros, vento mais forte, menos tempo de sol e 2 pequis nos dois últimos, pequi dourado de vez em quando, estrelas e cesta da estação.",
+  "genre": "Faro · Quente e frio",
+  "gamePlatform": [
+    "Web",
+    "Android"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/jogo/faro-do-tama/",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/faro-do-tama.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nuvemvoadoragames.com.br/jogo/faro-do-tama/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Jogos",
+      "item": "https://nuvemvoadoragames.com.br/jogos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jogos de habilidade",
+      "item": "https://nuvemvoadoragames.com.br/jogos/habilidade/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Faro do Tamá",
+      "item": "https://nuvemvoadoragames.com.br/jogo/faro-do-tama/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como joga Faro do Tamá?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arraste para mover o focinho do Tamá pelo campo e toque rápido para cavar no ponto. As ondinhas douradas mostram o cheiro do pequi escondido e ficam maiores e mais rápidas perto dele. Ache o pequi antes de o sol se pôr. São 8 campos, da Trilha do Pequi ao Último Ipê."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como diferencio pequi de cupinzeiro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pela cor do cheiro: pequi cheira dourado, com ondinhas grandes e rápidas e medidor dourado; cupinzeiro cheira terroso, com ondinhas marrons e lentas, medidor marrom e o topo do monte aparecendo no capim. Os dois cheiram forte, só um vale a cavada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O vento muda onde cavar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Muda. Do Campo 2 em diante o vento desloca o pico do cheiro para sotavento, então o ponto mais forte fica um pouco depois do pequi. Cave um pouco contra o vento a partir do pico, guiado pelo capim inclinado, pelas ondinhas derivando e pela seta do HUD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso confiar na Ara e nos vaga-lumes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Como região, sim; como ponto exato, não. A Ara circula uma área geral deslocada do pequi e os vaga-lumes juntam na região do fruto conforme escurece. Os dois ajudam a escolher onde farejar, mas quem confirma a cavada é o cheiro dourado no focinho."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faro do Tamá é grátis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/habilidade/">Jogos de habilidade</a></li>
+      <li aria-current="page">Faro do Tamá</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">Faro · Quente e frio</span>
+    <h1>Faro do Tamá</h1>
+    <p class="resumo">Fareje o pequi maduro escondido no capim dourado e cave no ponto certo antes de o sol se pôr.</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar Faro do Tamá">
+    <div class="moldura">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/faro-do-tama/" data-jogo-titulo="Faro do Tamá — jogo jogável" data-jogo-slug="faro-do-tama" data-jogo-nome="Faro do Tamá">
+        <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/faro-do-tama.jpg" alt="Faro do Tamá: Tamá, o tamanduá-bandeira, farejando o capim dourado do cerrado ao pôr do sol, com Ara sobrevoando" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <div class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar Faro do Tamá agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar Faro do Tamá em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </div>
+      </div>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
+      <a class="botao claro" href="https://son-goku-dev.github.io/faro-do-tama/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="faro-do-tama" data-jogo-nome="Faro do Tamá" data-origem="nova-aba">Abrir em nova aba</a>
+    </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre Faro do Tamá</h2>
+    <p>Nos Guardiões do Cerrado, Tamá, o tamanduá-bandeira, fareja o pequi maduro escondido no capim dourado, Ara, a arara-canindé, sobrevoa dando pista da região e Guará, o lobo-guará, guarda a cesta da estação. Arrastar move o focinho e o cheiro aparece em ondinhas saindo dele: ondinhas douradas, maiores e mais rápidas, são o pequi; ondinhas marrons e lentas são o cheiro terroso do cupinzeiro, que também cheira forte e engana quem cava no primeiro cheiro. Do Campo 2 em diante o vento desloca o pico do cheiro para sotavento, então cavar um pouco contra o vento a partir do ponto mais forte acerta. A Ara circula uma região geral deslocada do fruto, boa para escolher o canto do campo, mas cavar embaixo dela erra, e os vaga-lumes juntam na região do pequi conforme escurece. Toque rápido cava no ponto: cavar errado espanta os vaga-lumes, deixa o Tamá ocupado cavando e custa 5 segundos do relógio do pôr do sol. São 8 campos, da Trilha do Pequi ao Último Ipê, com campo maior, mais cupinzeiros, vento mais forte, menos tempo de sol e 2 pequis nos dois últimos, pequi dourado de vez em quando, estrelas e cesta da estação.</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>Arraste para mover o focinho e toque rápido para cavar. Siga só as ondinhas douradas, ignore o cheiro terroso marrom do cupinzeiro, compense o vento cavando um pouco contra ele e use a Ara só para escolher a região, nunca para cavar embaixo dela.</p>
+    </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+      <li>Cor do cheiro manda: ondinhas douradas, grandes e rápidas são o pequi; ondinhas marrons e lentas são o cheiro terroso do cupinzeiro. Cavar no primeiro cheiro forte, sem olhar a cor, é cavar no cupinzeiro.</li>
+      <li>Do Campo 2 em diante o vento desloca o pico do cheiro para sotavento. Ache o ponto dourado mais forte e cave um pouco contra o vento a partir dele, lendo o capim inclinado e a seta do HUD.</li>
+      <li>A Ara circula uma região geral deslocada do pequi: use o voo dela para escolher o canto do campo, mas nunca cave embaixo dela. A pista é honesta, só é imprecisa de propósito.</li>
+      <li>Conforme escurece, os vaga-lumes juntam na região do fruto. Se o tempo apertar, fareje onde eles estão juntando, mas confirme no cheiro dourado antes de cavar.</li>
+      <li>Cavar errado custa 5 segundos, espanta os vaga-lumes e deixa o Tamá ocupado cavando. Vale varrer mais um pouco subindo o cheiro dourado do que chutar a cavada cedo.</li>
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Como joga Faro do Tamá?</summary><p>Arraste para mover o focinho do Tamá pelo campo e toque rápido para cavar no ponto. As ondinhas douradas mostram o cheiro do pequi escondido e ficam maiores e mais rápidas perto dele. Ache o pequi antes de o sol se pôr. São 8 campos, da Trilha do Pequi ao Último Ipê.</p></details>
+      <details><summary>Como diferencio pequi de cupinzeiro?</summary><p>Pela cor do cheiro: pequi cheira dourado, com ondinhas grandes e rápidas e medidor dourado; cupinzeiro cheira terroso, com ondinhas marrons e lentas, medidor marrom e o topo do monte aparecendo no capim. Os dois cheiram forte, só um vale a cavada.</p></details>
+      <details><summary>O vento muda onde cavar?</summary><p>Muda. Do Campo 2 em diante o vento desloca o pico do cheiro para sotavento, então o ponto mais forte fica um pouco depois do pequi. Cave um pouco contra o vento a partir do pico, guiado pelo capim inclinado, pelas ondinhas derivando e pela seta do HUD.</p></details>
+      <details><summary>Posso confiar na Ara e nos vaga-lumes?</summary><p>Como região, sim; como ponto exato, não. A Ara circula uma área geral deslocada do pequi e os vaga-lumes juntam na região do fruto conforme escurece. Os dois ajudam a escolher onde farejar, mas quem confirma a cavada é o cheiro dourado no focinho.</p></details>
+      <details><summary>Faro do Tamá é grátis?</summary><p>Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro.</p></details>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>Faro do Tamá é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de habilidade e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+      <article class="card" data-nome="Torre Infinita" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="337">
+        <span class="genero">Empilhar · Um toque</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/torre-infinita/">Torre Infinita</a></h3>
+          <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
+          <a class="botao" href="../../jogo/torre-infinita/" aria-label="Jogar Torre Infinita" data-jogar-clique data-jogo-slug="torre-infinita" data-jogo-nome="Torre Infinita" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Cordas da Sucata" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/cordas-da-sucata.jpg" alt="Cordas da Sucata: torradeira balançando no ferro-velho" loading="lazy" width="540" height="337">
+        <span class="genero">Pêndulo</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/cordas-da-sucata/">Cordas da Sucata</a></h3>
+          <p>A Torra balança em correntes pelo ferro-velho. Solte na hora certa.</p>
+          <a class="botao" href="../../jogo/cordas-da-sucata/" aria-label="Jogar Cordas da Sucata" data-jogar-clique data-jogo-slug="cordas-da-sucata" data-jogo-nome="Cordas da Sucata" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Forno de Cerâmica" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/forno-de-ceramica.jpg" alt="Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira" loading="lazy" width="540" height="337">
+        <span class="genero">Forno</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/forno-de-ceramica/">Forno de Cerâmica</a></h3>
+          <p>Segure o fole, fique na faixa verde e encha a prateleira da feira.</p>
+          <a class="botao" href="../../jogo/forno-de-ceramica/" aria-label="Jogar Forno de Cerâmica" data-jogar-clique data-jogo-slug="forno-de-ceramica" data-jogo-nome="Forno de Cerâmica" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Elevador Lotado" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/elevador-lotado.jpg" alt="Elevador Lotado: cabine de concha do Lume no prédio de coral, com peixes esperando nos andares" loading="lazy" width="540" height="337">
+        <span class="genero">Elevador</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/elevador-lotado/">Elevador Lotado</a></h3>
+          <p>A cabine sobe e desce sozinha. Abra no andar certo e não deixe lotar.</p>
+          <a class="botao" href="../../jogo/elevador-lotado/" aria-label="Jogar Elevador Lotado" data-jogar-clique data-jogo-slug="elevador-lotado" data-jogo-nome="Elevador Lotado" data-origem="card">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>

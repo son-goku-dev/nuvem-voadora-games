@@ -49,11 +49,16 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Dobra Certa](https://nuvemvoadoragames.com.br/jogo/dobra-certa/): Origami · Reflexo. Deslize na direção de cada vinco e dobre o bicho de origami antes que o vento desdobre tudo.
 - [Carrinho Ladeira Abaixo](https://nuvemvoadoragames.com.br/jogo/carrinho-ladeira-abaixo/): Descida · Freio. Desça a ladeira da feira de cargueira: desvie dos caixotes, freie antes da curva e não derrube as laranjas.
 - [Bolha de Resgate](https://nuvemvoadoragames.com.br/jogo/bolha-de-resgate/): Flutuação · Resgate. Infle a bolha em volta da peça afundada e suba até a balsa sem estourar nas vigas do cais e nos ouriços.
+- [Torra nas Prateleiras](https://nuvemvoadoragames.com.br/jogo/torra-nas-prateleiras/): Pulo · Força. Carregue o pulo da Torra e solte na força certa para subir as prateleiras do galpão sem cair no chão de zinco.
+- [Rio de Papel](https://nuvemvoadoragames.com.br/jogo/rio-de-papel/): Descida · Desvio. Desça o rio de papel azul no barquinho dobrado da Garça: desvie das gotas de tinta, remende o casco nas folhas e chegue à foz.
+- [Faro do Tamá](https://nuvemvoadoragames.com.br/jogo/faro-do-tama/): Faro · Quente e frio. Fareje o pequi maduro escondido no capim dourado e cave no ponto certo antes de o sol se pôr.
+- [Relojoeiro da Torre](https://nuvemvoadoragames.com.br/jogo/relojoeiro-da-torre/): Engrenagens · Hora exata. Inverta engrenagens de latão para os ponteiros da torre pousarem exatamente na hora do bilhete antes de o sino tocar.
+- [Correio de Balão](https://nuvemvoadoragames.com.br/jogo/correio-de-balao/): Balão · Entrega raspando. Segure para acender o queimador e subir, solte para descer: passe baixo sobre a casa marcada e a encomenda cai sozinha.
 
 ## Categorias
 
-- [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata, Forno de Cerâmica, Elevador Lotado, Abelha da Manhã, Chuva na Horta, Catapulta de Quintal, Quebra-Fogo do Ipê, Ímã do Ferro-Velho, Correntes do Porto, Dobra Certa, Bolha de Resgate.
-- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro, Labirinto que Gira, Constelação Perdida.
+- [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata, Forno de Cerâmica, Elevador Lotado, Abelha da Manhã, Chuva na Horta, Catapulta de Quintal, Quebra-Fogo do Ipê, Ímã do Ferro-Velho, Correntes do Porto, Dobra Certa, Bolha de Resgate, Torra nas Prateleiras, Rio de Papel, Faro do Tamá, Correio de Balão.
+- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro, Labirinto que Gira, Constelação Perdida, Relojoeiro da Torre.
 - [Jogos de ação](https://nuvemvoadoragames.com.br/jogos/acao/): Sobrevivente de Ondas, Cobra Arena.
 - [Jogos de estratégia](https://nuvemvoadoragames.com.br/jogos/estrategia/): Defesa Merge, Gambito de Bolso, Cartas da Feira, Leilão da Xepa.
 - [Jogos de corrida](https://nuvemvoadoragames.com.br/jogos/corrida/): Corredor de Faixas, Deriva de Um Botão, Salto de Gravidade, Carrinho Ladeira Abaixo.

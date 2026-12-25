@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Correio de Balão — jogar grátis online | Nuvem Voadora Games</title>
+<meta name="description" content="Jogue Correio de Balão grátis no navegador, sem instalar. Segure para acender o queimador e subir, solte para descer: passe baixo sobre a casa marcada e a encomenda cai sozinha.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/jogo/correio-de-balao/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Correio de Balão — jogar grátis online | Nuvem Voadora Games">
+<meta property="og:description" content="Jogue Correio de Balão grátis no navegador, sem instalar. Segure para acender o queimador e subir, solte para descer: passe baixo sobre a casa marcada e a encomenda cai sozinha.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/jogo/correio-de-balao/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/correio-de-balao.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Correio de Balão — jogar grátis online | Nuvem Voadora Games">
+<meta name="twitter:description" content="Jogue Correio de Balão grátis no navegador, sem instalar. Segure para acender o queimador e subir, solte para descer: passe baixo sobre a casa marcada e a encomenda cai sozinha.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/correio-de-balao.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Correio de Balão",
+  "description": "Nas vilas de montanha ao amanhecer, a pilota Nina e o cachorro Fumaça, que fareja o vento, entregam encomendas de balão de ar quente. O balão avança sozinho com o vento: segurar a tela acende o queimador e ele sobe, soltar e ele desce devagar, sempre com inércia, então quem joga antecipa em vez de reagir. A casa que espera encomenda tem bandeirinha vermelha, morador acenando do telhado e uma faixa dourada acima dele: passar baixo dentro da faixa solta a encomenda automaticamente, sem mirar nem apertar outro botão. Bater em telhados, torres de igreja, bandos de pássaros, no chão da encosta ou na nuvem gelada do teto encerra o voo, e se as casas marcadas restantes não fecham mais a quota, o voo também acaba. As faixas de altitude têm ventos que aceleram ou freiam o avanço, desenhados como risquinhos correndo no céu e anunciados pelo Fumaça: voar alto pode ser rápido, mas tem pássaro e nuvem gelada; voar baixo entrega, mas raspa nos telhados. Selos colecionáveis ficam fora da rota segura, alto perto do teto ou baixo entre telhados, e colam no álbum da Nina. São 8 vilas, da Vila do Amanhecer à Cidade do Sol Alto, com quota de 3 a 7 entregas, rotas mais longas e rápidas, mais torres e bandos e ventos mais fortes, com estrelas e recorde de pontos.",
+  "genre": "Balão · Entrega raspando",
+  "gamePlatform": [
+    "Web",
+    "Android"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/jogo/correio-de-balao/",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/correio-de-balao.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nuvemvoadoragames.com.br/jogo/correio-de-balao/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Jogos",
+      "item": "https://nuvemvoadoragames.com.br/jogos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jogos de habilidade",
+      "item": "https://nuvemvoadoragames.com.br/jogos/habilidade/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Correio de Balão",
+      "item": "https://nuvemvoadoragames.com.br/jogo/correio-de-balao/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como joga Correio de Balão?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O balão avança sozinho com o vento. Segure a tela para acender o queimador e subir, solte para descer devagar. Passe baixo dentro da faixa dourada sobre a casa de bandeirinha vermelha e a encomenda cai automaticamente. Entregue a quota da vila sem bater. São 8 vilas, da Vila do Amanhecer à Cidade do Sol Alto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que o balão não responde na hora?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque ele tem inércia: acelera e desacelera aos poucos, como um balão de verdade. Segurar e soltar com antecedência, em toques curtos de queimador, mantém a altitude sob controle melhor do que segurar até o fim."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que encerra o voo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bater em telhado, torre de igreja, bando de pássaros, no chão da encosta ou na nuvem gelada do teto. O voo também acaba se as casas marcadas que restam não fecharem mais a quota de entregas da vila."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Para que servem os selos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada vila tem um selo colecionável fora da rota segura, alto perto do teto ou baixo entre telhados. Pegar o selo cola ele no álbum da Nina e ajuda na terceira estrela, mas o desvio cobra risco: vale só com a quota folgada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Correio de Balão é grátis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/habilidade/">Jogos de habilidade</a></li>
+      <li aria-current="page">Correio de Balão</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">Balão · Entrega raspando</span>
+    <h1>Correio de Balão</h1>
+    <p class="resumo">Segure para acender o queimador e subir, solte para descer: passe baixo sobre a casa marcada e a encomenda cai sozinha.</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar Correio de Balão">
+    <div class="moldura">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/correio-de-balao/" data-jogo-titulo="Correio de Balão — jogo jogável" data-jogo-slug="correio-de-balao" data-jogo-nome="Correio de Balão">
+        <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/correio-de-balao.jpg" alt="Correio de Balão: Nina e o cachorro Fumaça no cesto do balão de ar quente sobre as vilas de montanha ao amanhecer" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <div class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar Correio de Balão agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar Correio de Balão em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </div>
+      </div>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
+      <a class="botao claro" href="https://son-goku-dev.github.io/correio-de-balao/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="correio-de-balao" data-jogo-nome="Correio de Balão" data-origem="nova-aba">Abrir em nova aba</a>
+    </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre Correio de Balão</h2>
+    <p>Nas vilas de montanha ao amanhecer, a pilota Nina e o cachorro Fumaça, que fareja o vento, entregam encomendas de balão de ar quente. O balão avança sozinho com o vento: segurar a tela acende o queimador e ele sobe, soltar e ele desce devagar, sempre com inércia, então quem joga antecipa em vez de reagir. A casa que espera encomenda tem bandeirinha vermelha, morador acenando do telhado e uma faixa dourada acima dele: passar baixo dentro da faixa solta a encomenda automaticamente, sem mirar nem apertar outro botão. Bater em telhados, torres de igreja, bandos de pássaros, no chão da encosta ou na nuvem gelada do teto encerra o voo, e se as casas marcadas restantes não fecham mais a quota, o voo também acaba. As faixas de altitude têm ventos que aceleram ou freiam o avanço, desenhados como risquinhos correndo no céu e anunciados pelo Fumaça: voar alto pode ser rápido, mas tem pássaro e nuvem gelada; voar baixo entrega, mas raspa nos telhados. Selos colecionáveis ficam fora da rota segura, alto perto do teto ou baixo entre telhados, e colam no álbum da Nina. São 8 vilas, da Vila do Amanhecer à Cidade do Sol Alto, com quota de 3 a 7 entregas, rotas mais longas e rápidas, mais torres e bandos e ventos mais fortes, com estrelas e recorde de pontos.</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>Segure para subir e solte para descer, antecipando a inércia do balão. Mire a faixa dourada sobre a casa de bandeirinha vermelha, leia o vento da altitude nos risquinhos e nos avisos do Fumaça, e só desvie para o selo quando a quota estiver folgada.</p>
+    </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+      <li>Antecipe a inércia: o balão continua subindo um pouco depois de soltar e continua descendo depois de segurar. Comece a corrigir antes da casa marcada, não em cima dela.</li>
+      <li>A entrega é automática dentro da faixa dourada sobre a casa de bandeirinha vermelha. Mire passar baixo e nivelado pela faixa; passar alto demais não solta a encomenda e a casa fica para trás.</li>
+      <li>Leia o vento da altitude nos risquinhos correndo no céu e nos avisos do Fumaça. Vento a favor acelera e encurta o tempo de reação; vento contra dá tempo, mas alonga a rota.</li>
+      <li>Torre de igreja e bando de pássaros pedem desvio cedo: subir para passar da torre pode jogar o balão na nuvem gelada do teto, e descer do bando pode raspar no telhado. Escolha a altitude antes do obstáculo aparecer na tela.</li>
+      <li>Selo fica fora da rota segura, alto perto do teto ou baixo entre telhados. Só desvie para ele com a quota folgada: perder casa marcada por selo pode deixar a quota impossível e encerrar o voo.</li>
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Como joga Correio de Balão?</summary><p>O balão avança sozinho com o vento. Segure a tela para acender o queimador e subir, solte para descer devagar. Passe baixo dentro da faixa dourada sobre a casa de bandeirinha vermelha e a encomenda cai automaticamente. Entregue a quota da vila sem bater. São 8 vilas, da Vila do Amanhecer à Cidade do Sol Alto.</p></details>
+      <details><summary>Por que o balão não responde na hora?</summary><p>Porque ele tem inércia: acelera e desacelera aos poucos, como um balão de verdade. Segurar e soltar com antecedência, em toques curtos de queimador, mantém a altitude sob controle melhor do que segurar até o fim.</p></details>
+      <details><summary>O que encerra o voo?</summary><p>Bater em telhado, torre de igreja, bando de pássaros, no chão da encosta ou na nuvem gelada do teto. O voo também acaba se as casas marcadas que restam não fecharem mais a quota de entregas da vila.</p></details>
+      <details><summary>Para que servem os selos?</summary><p>Cada vila tem um selo colecionável fora da rota segura, alto perto do teto ou baixo entre telhados. Pegar o selo cola ele no álbum da Nina e ajuda na terceira estrela, mas o desvio cobra risco: vale só com a quota folgada.</p></details>
+      <details><summary>Correio de Balão é grátis?</summary><p>Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro.</p></details>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>Correio de Balão é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de habilidade e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+      <article class="card" data-nome="Torre Infinita" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="337">
+        <span class="genero">Empilhar · Um toque</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/torre-infinita/">Torre Infinita</a></h3>
+          <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
+          <a class="botao" href="../../jogo/torre-infinita/" aria-label="Jogar Torre Infinita" data-jogar-clique data-jogo-slug="torre-infinita" data-jogo-nome="Torre Infinita" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Cordas da Sucata" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/cordas-da-sucata.jpg" alt="Cordas da Sucata: torradeira balançando no ferro-velho" loading="lazy" width="540" height="337">
+        <span class="genero">Pêndulo</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/cordas-da-sucata/">Cordas da Sucata</a></h3>
+          <p>A Torra balança em correntes pelo ferro-velho. Solte na hora certa.</p>
+          <a class="botao" href="../../jogo/cordas-da-sucata/" aria-label="Jogar Cordas da Sucata" data-jogar-clique data-jogo-slug="cordas-da-sucata" data-jogo-nome="Cordas da Sucata" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Forno de Cerâmica" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/forno-de-ceramica.jpg" alt="Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira" loading="lazy" width="540" height="337">
+        <span class="genero">Forno</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/forno-de-ceramica/">Forno de Cerâmica</a></h3>
+          <p>Segure o fole, fique na faixa verde e encha a prateleira da feira.</p>
+          <a class="botao" href="../../jogo/forno-de-ceramica/" aria-label="Jogar Forno de Cerâmica" data-jogar-clique data-jogo-slug="forno-de-ceramica" data-jogo-nome="Forno de Cerâmica" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Elevador Lotado" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/elevador-lotado.jpg" alt="Elevador Lotado: cabine de concha do Lume no prédio de coral, com peixes esperando nos andares" loading="lazy" width="540" height="337">
+        <span class="genero">Elevador</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/elevador-lotado/">Elevador Lotado</a></h3>
+          <p>A cabine sobe e desce sozinha. Abra no andar certo e não deixe lotar.</p>
+          <a class="botao" href="../../jogo/elevador-lotado/" aria-label="Jogar Elevador Lotado" data-jogar-clique data-jogo-slug="elevador-lotado" data-jogo-nome="Elevador Lotado" data-origem="card">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>
