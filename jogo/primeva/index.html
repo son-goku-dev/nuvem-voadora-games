@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>PRIMEVA — Caçador de Essências — jogar grátis online | Nuvem Voadora Games</title>
+<meta name="description" content="Jogue PRIMEVA — Caçador de Essências grátis no navegador, sem instalar. Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/jogo/primeva/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="PRIMEVA — Caçador de Essências — jogar grátis online | Nuvem Voadora Games">
+<meta property="og:description" content="Jogue PRIMEVA — Caçador de Essências grátis no navegador, sem instalar. Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/jogo/primeva/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/primeva.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PRIMEVA — Caçador de Essências — jogar grátis online | Nuvem Voadora Games">
+<meta name="twitter:description" content="Jogue PRIMEVA — Caçador de Essências grátis no navegador, sem instalar. Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/primeva.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "PRIMEVA — Caçador de Essências",
+  "description": "Você é Naiá, caçadora de essências em Auré. Entre em hunts na Floresta Ancestral de Virel, nas Cavernas de Oco Fundo e nas Ruínas Corrompidas de Sarrath, lure grupos de Primevas, enfraqueça cada criatura até a exaustão e sele a essência dela com a orbe de captura, sem parar o combate. Capturar desbloqueia a forma da fera: ataque próprio, três habilidades e um jeito diferente de lutar, com até três formas equipadas para alternar na hunt. São 18 Primevas colecionáveis em cinco raridades, elites, um chefe corrompido pela Cinza por região, bestiário com habitat e habilidades, e progresso salvo entre sessões. Jogue deitado, com joystick e botões de habilidade, ou no computador com WASD e teclas 1, 2 e 3.",
+  "genre": "Action RPG · Captura e transformação",
+  "gamePlatform": [
+    "Web",
+    "Android"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/jogo/primeva/",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/primeva.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nuvemvoadoragames.com.br/jogo/primeva/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Jogos",
+      "item": "https://nuvemvoadoragames.com.br/jogos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jogos de ação",
+      "item": "https://nuvemvoadoragames.com.br/jogos/acao/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "PRIMEVA — Caçador de Essências",
+      "item": "https://nuvemvoadoragames.com.br/jogo/primeva/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como joga PRIMEVA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É um action RPG de caçada em tela deitada. Mova Naiá com o joystick virtual ou WASD, o ataque é automático no inimigo próximo, e as três habilidades ficam nos botões à direita ou nas teclas 1, 2 e 3. Enfraqueça as Primevas até a exaustão para a orbe selar a essência, e vista a forma capturada em combate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona a captura?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Primeva exausta recebe a orbe automaticamente (dá para desligar e capturar na mão com E ou no botão CAPTURAR). A orbe voa, pulsa três vezes e revela: sucesso desbloqueia a forma, escape devolve a criatura ao combate. As chances vão de 20% nas comuns a 0,5% nas lendárias, com proteção contra azar longo por espécie, visível no bestiário."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que ganho capturando repetida?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fragmento e estrela daquela forma, de 1 a 5, mais essência bruta para a progressão. A coleção continua valendo depois de completar o bestiário."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quantas regiões e criaturas tem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Três regiões, Floresta Ancestral de Virel, Cavernas de Oco Fundo e Ruínas Corrompidas de Sarrath, com 18 Primevas colecionáveis, elites e um chefe corrompido pela Cinza em cada região. Purificar o chefe é garantido, sem rolagem de captura."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PRIMEVA é grátis e salva o progresso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, grátis no navegador, sem instalar e sem cadastro. O progresso, coleção, nível e bestiário ficam salvos no navegador entre sessões."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/acao/">Jogos de ação</a></li>
+      <li aria-current="page">PRIMEVA — Caçador de Essências</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">Action RPG · Captura e transformação</span>
+    <h1>PRIMEVA — Caçador de Essências</h1>
+    <p class="resumo">Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar PRIMEVA — Caçador de Essências">
+    <div class="moldura">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/primeva/" data-jogo-titulo="PRIMEVA — Caçador de Essências — jogo jogável" data-jogo-slug="primeva" data-jogo-nome="PRIMEVA — Caçador de Essências">
+        <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/primeva.jpg" alt="PRIMEVA: Naiá caçando Primevas na Floresta Ancestral de Virel, orbe de captura no ar" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <div class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar PRIMEVA — Caçador de Essências agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar PRIMEVA — Caçador de Essências em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </div>
+      </div>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
+      <a class="botao claro" href="https://son-goku-dev.github.io/primeva/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="primeva" data-jogo-nome="PRIMEVA — Caçador de Essências" data-origem="nova-aba">Abrir em nova aba</a>
+    </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre PRIMEVA — Caçador de Essências</h2>
+    <p>Você é Naiá, caçadora de essências em Auré. Entre em hunts na Floresta Ancestral de Virel, nas Cavernas de Oco Fundo e nas Ruínas Corrompidas de Sarrath, lure grupos de Primevas, enfraqueça cada criatura até a exaustão e sele a essência dela com a orbe de captura, sem parar o combate. Capturar desbloqueia a forma da fera: ataque próprio, três habilidades e um jeito diferente de lutar, com até três formas equipadas para alternar na hunt. São 18 Primevas colecionáveis em cinco raridades, elites, um chefe corrompido pela Cinza por região, bestiário com habitat e habilidades, e progresso salvo entre sessões. Jogue deitado, com joystick e botões de habilidade, ou no computador com WASD e teclas 1, 2 e 3.</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>Mova com o joystick virtual ou WASD; o ataque é automático no inimigo próximo. Use as três habilidades nos botões à direita ou nas teclas 1, 2 e 3, troque de forma nos retratos ou com Q, e deixe a captura automática selar as Primevas exaustas, ou capture na mão com E.</p>
+    </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+      <li>Lure antes de bater: passe correndo por dois ou três grupos e junte todo mundo num canto aberto. Habilidade em área rende o dobro com a manada agrupada, e o risco é o preço da eficiência.</li>
+      <li>Primeva exausta é Primeva capturável. Não gaste habilidade forte em quem já está cambaleando: deixe o ataque automático terminar e guarde o burst para o próximo grupo.</li>
+      <li>Trocar de forma não cura: a fração de vida vai junto. Troque pela habilidade que a situação pede, não como botão de emergência, e respeite a recarga de 2,5 segundos.</li>
+      <li>De olho na fúria: causar e receber dano enche a barra, e se ela estourar você volta à forma humana exausta por 6 segundos no meio da manada. Recue um passo antes de estourar.</li>
+      <li>Duplicada não é desperdício: vira fragmento, estrela da forma e essência bruta. Caçar a mesma espécie fortalece a forma que você já usa.</li>
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Como joga PRIMEVA?</summary><p>É um action RPG de caçada em tela deitada. Mova Naiá com o joystick virtual ou WASD, o ataque é automático no inimigo próximo, e as três habilidades ficam nos botões à direita ou nas teclas 1, 2 e 3. Enfraqueça as Primevas até a exaustão para a orbe selar a essência, e vista a forma capturada em combate.</p></details>
+      <details><summary>Como funciona a captura?</summary><p>Primeva exausta recebe a orbe automaticamente (dá para desligar e capturar na mão com E ou no botão CAPTURAR). A orbe voa, pulsa três vezes e revela: sucesso desbloqueia a forma, escape devolve a criatura ao combate. As chances vão de 20% nas comuns a 0,5% nas lendárias, com proteção contra azar longo por espécie, visível no bestiário.</p></details>
+      <details><summary>O que ganho capturando repetida?</summary><p>Fragmento e estrela daquela forma, de 1 a 5, mais essência bruta para a progressão. A coleção continua valendo depois de completar o bestiário.</p></details>
+      <details><summary>Quantas regiões e criaturas tem?</summary><p>Três regiões, Floresta Ancestral de Virel, Cavernas de Oco Fundo e Ruínas Corrompidas de Sarrath, com 18 Primevas colecionáveis, elites e um chefe corrompido pela Cinza em cada região. Purificar o chefe é garantido, sem rolagem de captura.</p></details>
+      <details><summary>PRIMEVA é grátis e salva o progresso?</summary><p>Sim, grátis no navegador, sem instalar e sem cadastro. O progresso, coleção, nível e bestiário ficam salvos no navegador entre sessões.</p></details>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>PRIMEVA — Caçador de Essências é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de ação e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+      <article class="card" data-nome="Sobrevivente de Ondas" data-categoria="Ação">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/sobrevivente-de-ondas.jpg" alt="Sobrevivente de Ondas: Rá, a raposa de papel kraft, cercada por formigas de papelão numa folha pautada" loading="lazy" width="540" height="337">
+        <span class="genero">Sobrevivência · Ondas</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/sobrevivente-de-ondas/">Sobrevivente de Ondas</a></h3>
+          <p>A Rá lança aviões de papel contra formigas de papelão e tesouras. Sobreviva às páginas e monte sua build.</p>
+          <a class="botao" href="../../jogo/sobrevivente-de-ondas/" aria-label="Jogar Sobrevivente de Ondas" data-jogar-clique data-jogo-slug="sobrevivente-de-ondas" data-jogo-nome="Sobrevivente de Ondas" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Cobra Arena" data-categoria="Ação">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/cobra-arena.jpg" alt="Cobra Arena: cobras disputando orbes numa ilha flutuante" loading="lazy" width="540" height="337">
+        <span class="genero">Arena</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/cobra-arena/">Cobra Arena</a></h3>
+          <p>Coma orbes, cresça e corte as rivais. Se bater a cabeça, vira comida.</p>
+          <a class="botao" href="../../jogo/cobra-arena/" aria-label="Jogar Cobra Arena" data-jogar-clique data-jogo-slug="cobra-arena" data-jogo-nome="Cobra Arena" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Torre Infinita" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="337">
+        <span class="genero">Empilhar · Um toque</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/torre-infinita/">Torre Infinita</a></h3>
+          <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
+          <a class="botao" href="../../jogo/torre-infinita/" aria-label="Jogar Torre Infinita" data-jogar-clique data-jogo-slug="torre-infinita" data-jogo-nome="Torre Infinita" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Merge de Frutas" data-categoria="Puzzle">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/merge-de-frutas.jpg" alt="Merge de Frutas: frutas fofas empilhadas dentro de uma caixa" loading="lazy" width="540" height="337">
+        <span class="genero">Fusão · Física</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/merge-de-frutas/">Merge de Frutas</a></h3>
+          <p>Funda frutas iguais até formar a melancia gigante.</p>
+          <a class="botao" href="../../jogo/merge-de-frutas/" aria-label="Jogar Merge de Frutas" data-jogar-clique data-jogo-slug="merge-de-frutas" data-jogo-nome="Merge de Frutas" data-origem="card">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>

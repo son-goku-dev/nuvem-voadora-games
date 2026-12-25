@@ -791,8 +791,23 @@ GUIAS = {
             ("Nascente do Ipê é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "primeva": (
+        [
+            "Lure antes de bater: passe correndo por dois ou três grupos e junte todo mundo num canto aberto. Habilidade em área rende o dobro com a manada agrupada, e o risco é o preço da eficiência.",
+            "Primeva exausta é Primeva capturável. Não gaste habilidade forte em quem já está cambaleando: deixe o ataque automático terminar e guarde o burst para o próximo grupo.",
+            "Trocar de forma não cura: a fração de vida vai junto. Troque pela habilidade que a situação pede, não como botão de emergência, e respeite a recarga de 2,5 segundos.",
+            "De olho na fúria: causar e receber dano enche a barra, e se ela estourar você volta à forma humana exausta por 6 segundos no meio da manada. Recue um passo antes de estourar.",
+            "Duplicada não é desperdício: vira fragmento, estrela da forma e essência bruta. Caçar a mesma espécie fortalece a forma que você já usa.",
+        ],
+        [
+            ("Como joga PRIMEVA?", "É um action RPG de caçada em tela deitada. Mova Naiá com o joystick virtual ou WASD, o ataque é automático no inimigo próximo, e as três habilidades ficam nos botões à direita ou nas teclas 1, 2 e 3. Enfraqueça as Primevas até a exaustão para a orbe selar a essência, e vista a forma capturada em combate."),
+            ("Como funciona a captura?", "Primeva exausta recebe a orbe automaticamente (dá para desligar e capturar na mão com E ou no botão CAPTURAR). A orbe voa, pulsa três vezes e revela: sucesso desbloqueia a forma, escape devolve a criatura ao combate. As chances vão de 20% nas comuns a 0,5% nas lendárias, com proteção contra azar longo por espécie, visível no bestiário."),
+            ("O que ganho capturando repetida?", "Fragmento e estrela daquela forma, de 1 a 5, mais essência bruta para a progressão. A coleção continua valendo depois de completar o bestiário."),
+            ("Quantas regiões e criaturas tem?", "Três regiões, Floresta Ancestral de Virel, Cavernas de Oco Fundo e Ruínas Corrompidas de Sarrath, com 18 Primevas colecionáveis, elites e um chefe corrompido pela Cinza em cada região. Purificar o chefe é garantido, sem rolagem de captura."),
+            ("PRIMEVA é grátis e salva o progresso?", "Sim, grátis no navegador, sem instalar e sem cadastro. O progresso, coleção, nível e bestiário ficam salvos no navegador entre sessões."),
+        ],
+    ),
 }
-
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
 # cuja thumb ilustra o post), corpo em blocos (h2, p), (h2, p, âncora) ou (p,)
 # URLs antigas de posts fundidos: slug antigo -> (âncora no post novo, título antigo)
