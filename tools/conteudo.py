@@ -761,6 +761,22 @@ GUIAS = {
             ("Balde no Poço é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "biblioteca-da-meia-noite": (
+        [
+            "Leia a placa, não o livro: a regra da vez é quem decide o lado. Cor, altura ou faixa dourada, só um atributo importa por vez e os outros são distração.",
+            "Quando o sino tocar, pare um instante e confira a regra nova antes do próximo deslize. O erro clássico é arquivar o primeiro livro depois do sino ainda pela regra antiga.",
+            "Pilha alta pede velocidade, pilha baixa pede precisão. Com 6 ou 7 livros, arquive rápido mesmo arriscando; com a pilha baixa, use o tempo para não errar, porque erro acelera a chegada.",
+            "Da quarta sala em diante entra a faixa dourada. Treine olhar a faixa primeiro quando a regra for ela, porque livro com e sem faixa têm a mesma cor e altura de propósito.",
+            "Errar não é só perder tempo: o livro volta para o fim da pilha e os próximos chegam mais rápido. Dois erros seguidos numa sala apertada pedem ritmo calmo até a pilha baixar.",
+        ],
+        [
+            ("Como joga Biblioteca da Meia-Noite?", "Livros devolvidos chegam um a um no carrinho da Dona Iolanda. Deslize para a esquerda ou para a direita para mandar o livro do topo da pilha para a estante daquele lado, seguindo a regra mostrada na placa: por cor de lombada, por altura ou pela faixa dourada. São 8 salas, da Sala de Leitura, com 18 livros, à Biblioteca Inteira, com 34."),
+            ("O que o sino da meia-noite faz?", "A cada tantos livros arquivados o sino toca e troca a regra de arquivamento. Quem continua deslizando pela regra anterior erra logo depois do sino, então confira a placa a cada badalada."),
+            ("O que acontece se arquivar na estante errada?", "O livro volta para o fim da pilha, você perde tempo e a chegada dos próximos livros acelera. Errar em sequência enche a pilha rápido."),
+            ("Quando a rodada acaba?", "Se a pilha passar de 7 livros, ela tomba, acorda o gato Arquivo e a rodada termina. Arquivar a quota da sala antes disso vence e rende o carimbo da sala para a caderneta, com 1 a 3 estrelas conforme os erros."),
+            ("Biblioteca da Meia-Noite é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo

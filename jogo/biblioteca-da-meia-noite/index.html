@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Biblioteca da Meia-Noite — jogar grátis online | Nuvem Voadora Games</title>
+<meta name="description" content="Jogue Biblioteca da Meia-Noite grátis no navegador, sem instalar. Deslize cada livro devolvido para a estante certa antes que a pilha tombe, e ouça o sino: a cada badalada a regra de arquivamento muda.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/jogo/biblioteca-da-meia-noite/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Biblioteca da Meia-Noite — jogar grátis online | Nuvem Voadora Games">
+<meta property="og:description" content="Jogue Biblioteca da Meia-Noite grátis no navegador, sem instalar. Deslize cada livro devolvido para a estante certa antes que a pilha tombe, e ouça o sino: a cada badalada a regra de arquivamento muda.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/jogo/biblioteca-da-meia-noite/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/biblioteca-da-meia-noite.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Biblioteca da Meia-Noite — jogar grátis online | Nuvem Voadora Games">
+<meta name="twitter:description" content="Jogue Biblioteca da Meia-Noite grátis no navegador, sem instalar. Deslize cada livro devolvido para a estante certa antes que a pilha tombe, e ouça o sino: a cada badalada a regra de arquivamento muda.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/biblioteca-da-meia-noite.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Biblioteca da Meia-Noite",
+  "description": "Depois do fechamento, a bibliotecária Dona Iolanda arquiva os devolvidos com o carrinho entre estantes até o teto e luminárias verdes, enquanto o gato Arquivo dorme sobre a pilha. Os livros chegam um a um, cada um com cor de lombada, altura e, mais adiante, faixa dourada. Deslizar para a esquerda ou para a direita manda o livro do topo para a estante daquele lado, e a placa mostra a regra da vez: por cor, por altura ou pela faixa. O truque é o sino da meia-noite: a cada tantos livros arquivados ele toca e troca a regra, então quem desliza no automático, seguindo a regra anterior, erra logo depois do sino. Livro na estante errada volta para o fim da pilha, custa tempo e acelera a chegada dos próximos. Se a pilha passar de 7 livros, ela tomba, acorda o Arquivo e a rodada acaba. Arquivar a quota da sala antes de tombar rende o carimbo da sala para a caderneta. São 8 salas, da Sala de Leitura, com 18 livros, à Biblioteca Inteira, com 34, com chegada cada vez mais rápida, sino mais frequente e a regra da faixa entrando da quarta sala em diante, estrelas por sala e recorde de pontos.",
+  "genre": "Triagem · Regra que muda",
+  "gamePlatform": [
+    "Web",
+    "Android"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/jogo/biblioteca-da-meia-noite/",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/biblioteca-da-meia-noite.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nuvemvoadoragames.com.br/jogo/biblioteca-da-meia-noite/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Jogos",
+      "item": "https://nuvemvoadoragames.com.br/jogos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jogos de habilidade",
+      "item": "https://nuvemvoadoragames.com.br/jogos/habilidade/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Biblioteca da Meia-Noite",
+      "item": "https://nuvemvoadoragames.com.br/jogo/biblioteca-da-meia-noite/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como joga Biblioteca da Meia-Noite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Livros devolvidos chegam um a um no carrinho da Dona Iolanda. Deslize para a esquerda ou para a direita para mandar o livro do topo da pilha para a estante daquele lado, seguindo a regra mostrada na placa: por cor de lombada, por altura ou pela faixa dourada. São 8 salas, da Sala de Leitura, com 18 livros, à Biblioteca Inteira, com 34."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que o sino da meia-noite faz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A cada tantos livros arquivados o sino toca e troca a regra de arquivamento. Quem continua deslizando pela regra anterior erra logo depois do sino, então confira a placa a cada badalada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece se arquivar na estante errada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O livro volta para o fim da pilha, você perde tempo e a chegada dos próximos livros acelera. Errar em sequência enche a pilha rápido."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quando a rodada acaba?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se a pilha passar de 7 livros, ela tomba, acorda o gato Arquivo e a rodada termina. Arquivar a quota da sala antes disso vence e rende o carimbo da sala para a caderneta, com 1 a 3 estrelas conforme os erros."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Biblioteca da Meia-Noite é grátis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/habilidade/">Jogos de habilidade</a></li>
+      <li aria-current="page">Biblioteca da Meia-Noite</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">Triagem · Regra que muda</span>
+    <h1>Biblioteca da Meia-Noite</h1>
+    <p class="resumo">Deslize cada livro devolvido para a estante certa antes que a pilha tombe, e ouça o sino: a cada badalada a regra de arquivamento muda.</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar Biblioteca da Meia-Noite">
+    <div class="moldura">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/biblioteca-da-meia-noite/" data-jogo-titulo="Biblioteca da Meia-Noite — jogo jogável" data-jogo-slug="biblioteca-da-meia-noite" data-jogo-nome="Biblioteca da Meia-Noite">
+        <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/biblioteca-da-meia-noite.jpg" alt="Biblioteca da Meia-Noite: Dona Iolanda arquivando livros devolvidos entre estantes altas e luminárias verdes, o gato Arquivo dormindo na pilha" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <div class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar Biblioteca da Meia-Noite agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar Biblioteca da Meia-Noite em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </div>
+      </div>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
+      <a class="botao claro" href="https://son-goku-dev.github.io/biblioteca-da-meia-noite/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="biblioteca-da-meia-noite" data-jogo-nome="Biblioteca da Meia-Noite" data-origem="nova-aba">Abrir em nova aba</a>
+    </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre Biblioteca da Meia-Noite</h2>
+    <p>Depois do fechamento, a bibliotecária Dona Iolanda arquiva os devolvidos com o carrinho entre estantes até o teto e luminárias verdes, enquanto o gato Arquivo dorme sobre a pilha. Os livros chegam um a um, cada um com cor de lombada, altura e, mais adiante, faixa dourada. Deslizar para a esquerda ou para a direita manda o livro do topo para a estante daquele lado, e a placa mostra a regra da vez: por cor, por altura ou pela faixa. O truque é o sino da meia-noite: a cada tantos livros arquivados ele toca e troca a regra, então quem desliza no automático, seguindo a regra anterior, erra logo depois do sino. Livro na estante errada volta para o fim da pilha, custa tempo e acelera a chegada dos próximos. Se a pilha passar de 7 livros, ela tomba, acorda o Arquivo e a rodada acaba. Arquivar a quota da sala antes de tombar rende o carimbo da sala para a caderneta. São 8 salas, da Sala de Leitura, com 18 livros, à Biblioteca Inteira, com 34, com chegada cada vez mais rápida, sino mais frequente e a regra da faixa entrando da quarta sala em diante, estrelas por sala e recorde de pontos.</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>Deslize para a esquerda ou para a direita para arquivar o livro do topo na estante certa, lendo a placa da regra antes de cada sino. Depois que o sino tocar, confira a regra nova antes de deslizar: o erro clássico é continuar na regra antiga. Não deixe a pilha passar de 7 livros.</p>
+    </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+      <li>Leia a placa, não o livro: a regra da vez é quem decide o lado. Cor, altura ou faixa dourada, só um atributo importa por vez e os outros são distração.</li>
+      <li>Quando o sino tocar, pare um instante e confira a regra nova antes do próximo deslize. O erro clássico é arquivar o primeiro livro depois do sino ainda pela regra antiga.</li>
+      <li>Pilha alta pede velocidade, pilha baixa pede precisão. Com 6 ou 7 livros, arquive rápido mesmo arriscando; com a pilha baixa, use o tempo para não errar, porque erro acelera a chegada.</li>
+      <li>Da quarta sala em diante entra a faixa dourada. Treine olhar a faixa primeiro quando a regra for ela, porque livro com e sem faixa têm a mesma cor e altura de propósito.</li>
+      <li>Errar não é só perder tempo: o livro volta para o fim da pilha e os próximos chegam mais rápido. Dois erros seguidos numa sala apertada pedem ritmo calmo até a pilha baixar.</li>
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Como joga Biblioteca da Meia-Noite?</summary><p>Livros devolvidos chegam um a um no carrinho da Dona Iolanda. Deslize para a esquerda ou para a direita para mandar o livro do topo da pilha para a estante daquele lado, seguindo a regra mostrada na placa: por cor de lombada, por altura ou pela faixa dourada. São 8 salas, da Sala de Leitura, com 18 livros, à Biblioteca Inteira, com 34.</p></details>
+      <details><summary>O que o sino da meia-noite faz?</summary><p>A cada tantos livros arquivados o sino toca e troca a regra de arquivamento. Quem continua deslizando pela regra anterior erra logo depois do sino, então confira a placa a cada badalada.</p></details>
+      <details><summary>O que acontece se arquivar na estante errada?</summary><p>O livro volta para o fim da pilha, você perde tempo e a chegada dos próximos livros acelera. Errar em sequência enche a pilha rápido.</p></details>
+      <details><summary>Quando a rodada acaba?</summary><p>Se a pilha passar de 7 livros, ela tomba, acorda o gato Arquivo e a rodada termina. Arquivar a quota da sala antes disso vence e rende o carimbo da sala para a caderneta, com 1 a 3 estrelas conforme os erros.</p></details>
+      <details><summary>Biblioteca da Meia-Noite é grátis?</summary><p>Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro.</p></details>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>Biblioteca da Meia-Noite é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de habilidade e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+      <article class="card" data-nome="Torre Infinita" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="337">
+        <span class="genero">Empilhar · Um toque</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/torre-infinita/">Torre Infinita</a></h3>
+          <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
+          <a class="botao" href="../../jogo/torre-infinita/" aria-label="Jogar Torre Infinita" data-jogar-clique data-jogo-slug="torre-infinita" data-jogo-nome="Torre Infinita" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Cordas da Sucata" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/cordas-da-sucata.jpg" alt="Cordas da Sucata: torradeira balançando no ferro-velho" loading="lazy" width="540" height="337">
+        <span class="genero">Pêndulo</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/cordas-da-sucata/">Cordas da Sucata</a></h3>
+          <p>A Torra balança em correntes pelo ferro-velho. Solte na hora certa.</p>
+          <a class="botao" href="../../jogo/cordas-da-sucata/" aria-label="Jogar Cordas da Sucata" data-jogar-clique data-jogo-slug="cordas-da-sucata" data-jogo-nome="Cordas da Sucata" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Forno de Cerâmica" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/forno-de-ceramica.jpg" alt="Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira" loading="lazy" width="540" height="337">
+        <span class="genero">Forno</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/forno-de-ceramica/">Forno de Cerâmica</a></h3>
+          <p>Segure o fole, fique na faixa verde e encha a prateleira da feira.</p>
+          <a class="botao" href="../../jogo/forno-de-ceramica/" aria-label="Jogar Forno de Cerâmica" data-jogar-clique data-jogo-slug="forno-de-ceramica" data-jogo-nome="Forno de Cerâmica" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Elevador Lotado" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/elevador-lotado.jpg" alt="Elevador Lotado: cabine de concha do Lume no prédio de coral, com peixes esperando nos andares" loading="lazy" width="540" height="337">
+        <span class="genero">Elevador</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/elevador-lotado/">Elevador Lotado</a></h3>
+          <p>A cabine sobe e desce sozinha. Abra no andar certo e não deixe lotar.</p>
+          <a class="botao" href="../../jogo/elevador-lotado/" aria-label="Jogar Elevador Lotado" data-jogar-clique data-jogo-slug="elevador-lotado" data-jogo-nome="Elevador Lotado" data-origem="card">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>
