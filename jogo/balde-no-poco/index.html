@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Balde no Poço — jogar grátis online | Nuvem Voadora Games</title>
+<meta name="description" content="Jogue Balde no Poço grátis no navegador, sem instalar. Desça o balde balançando na corda do poço de pedra: freie o pêndulo na medida, desvie das pedras e chegue à água sem entornar.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/jogo/balde-no-poco/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Balde no Poço — jogar grátis online | Nuvem Voadora Games">
+<meta property="og:description" content="Jogue Balde no Poço grátis no navegador, sem instalar. Desça o balde balançando na corda do poço de pedra: freie o pêndulo na medida, desvie das pedras e chegue à água sem entornar.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/jogo/balde-no-poco/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/balde-no-poco.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Balde no Poço — jogar grátis online | Nuvem Voadora Games">
+<meta name="twitter:description" content="Jogue Balde no Poço grátis no navegador, sem instalar. Desça o balde balançando na corda do poço de pedra: freie o pêndulo na medida, desvie das pedras e chegue à água sem entornar.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/balde-no-poco.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Balde no Poço",
+  "description": "No poço de pedra do sítio antigo, Dona Cida desce o balde na corda da roldana para buscar a aliança que caiu, e os sapos moradores do poço comentam da parede enquanto ele balança. O balde desce sozinho pendurado, balançando como pêndulo: deslizar para os lados empurra o balanço. O truque é que o pêndulo se alimenta sem querer, empurrar no ritmo do balanço aumenta a amplitude até bater na parede, então o certo é empurrar contra o movimento para frear, só o tanto que precisa para desviar das pedras salientes que saem das paredes. A corda cresce com a profundidade e o balanço fica mais lento e amplo lá embaixo, e a corda torcendo com o rangido da roldana nunca deixa o balanço morrer sozinho: quem não toca, bate. Batida leve arranha e entorna um pouco, três arranhões e o balde entorna de vez; batida forte entorna na hora. As moedas antigas ficam grudadas na parede logo acima das pedras, então moeda boa pede raspar na pedra e recuar a tempo. Do terceiro poço em diante, faixas de musgo deixam tudo escorregadio: o balanço quase não perde força e o empurrão rende mais. Chegar à água no fundo rende o objeto achado daquele poço, para a coleção. São 8 poços, do Poço da Cida, de 20 metros, ao Poço Fundo da Vó, de 40, com pedras mais salientes e próximas, estrelas e recorde de pontos.",
+  "genre": "Pêndulo · Descida",
+  "gamePlatform": [
+    "Web",
+    "Android"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/jogo/balde-no-poco/",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/balde-no-poco.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nuvemvoadoragames.com.br/jogo/balde-no-poco/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Jogos",
+      "item": "https://nuvemvoadoragames.com.br/jogos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jogos de habilidade",
+      "item": "https://nuvemvoadoragames.com.br/jogos/habilidade/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Balde no Poço",
+      "item": "https://nuvemvoadoragames.com.br/jogo/balde-no-poco/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como joga Balde no Poço?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O balde desce sozinho pendurado na corda, balançando como pêndulo. Deslize para os lados para empurrar o balanço e desviar das pedras salientes das paredes. Chegar à água no fundo rende o objeto achado do poço. São 8 poços, do Poço da Cida, de 20 metros, ao Poço Fundo da Vó, de 40."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que o balanço só aumenta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque empurrar no ritmo do pêndulo alimenta a amplitude, e a corda torcendo com o rangido da roldana nunca deixa o balanço morrer sozinho. Para acalmar o balde, empurre contra o movimento, em deslizes curtos, até ele descer quase reto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece quando o balde bate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Batida leve arranha e entorna um pouco: três arranhões e ele entorna de vez, com as gotinhas do topo da tela mostrando quanto resta. Batida forte, com o balanço muito amplo, entorna na hora e encerra a descida."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Para que servem as moedas e o musgo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As moedas antigas grudadas na parede, logo acima das pedras, valem pontos e ajudam na estrela de coletar metade delas. O musgo, do terceiro poço em diante, deixa o balanço escorregadio: ele quase não perde força e o seu empurrão rende mais, então freie com metade da força."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Balde no Poço é grátis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/habilidade/">Jogos de habilidade</a></li>
+      <li aria-current="page">Balde no Poço</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">Pêndulo · Descida</span>
+    <h1>Balde no Poço</h1>
+    <p class="resumo">Desça o balde balançando na corda do poço de pedra: freie o pêndulo na medida, desvie das pedras e chegue à água sem entornar.</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar Balde no Poço">
+    <div class="moldura">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/balde-no-poco/" data-jogo-titulo="Balde no Poço — jogo jogável" data-jogo-slug="balde-no-poco" data-jogo-nome="Balde no Poço">
+        <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/balde-no-poco.jpg" alt="Balde no Poço: o balde balançando na corda dentro do poço de pedra do sítio, entre pedras salientes e moedas antigas grudadas na parede" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <div class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar Balde no Poço agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar Balde no Poço em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </div>
+      </div>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
+      <a class="botao claro" href="https://son-goku-dev.github.io/balde-no-poco/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="balde-no-poco" data-jogo-nome="Balde no Poço" data-origem="nova-aba">Abrir em nova aba</a>
+    </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre Balde no Poço</h2>
+    <p>No poço de pedra do sítio antigo, Dona Cida desce o balde na corda da roldana para buscar a aliança que caiu, e os sapos moradores do poço comentam da parede enquanto ele balança. O balde desce sozinho pendurado, balançando como pêndulo: deslizar para os lados empurra o balanço. O truque é que o pêndulo se alimenta sem querer, empurrar no ritmo do balanço aumenta a amplitude até bater na parede, então o certo é empurrar contra o movimento para frear, só o tanto que precisa para desviar das pedras salientes que saem das paredes. A corda cresce com a profundidade e o balanço fica mais lento e amplo lá embaixo, e a corda torcendo com o rangido da roldana nunca deixa o balanço morrer sozinho: quem não toca, bate. Batida leve arranha e entorna um pouco, três arranhões e o balde entorna de vez; batida forte entorna na hora. As moedas antigas ficam grudadas na parede logo acima das pedras, então moeda boa pede raspar na pedra e recuar a tempo. Do terceiro poço em diante, faixas de musgo deixam tudo escorregadio: o balanço quase não perde força e o empurrão rende mais. Chegar à água no fundo rende o objeto achado daquele poço, para a coleção. São 8 poços, do Poço da Cida, de 20 metros, ao Poço Fundo da Vó, de 40, com pedras mais salientes e próximas, estrelas e recorde de pontos.</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>Deslize para os lados para empurrar o balanço, sempre contra o movimento para frear o pêndulo. Desvie das pedras salientes, só raspe na parede pela moeda quando der para recuar, e no musgo empurre metade do que empurraria na pedra seca.</p>
+    </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+      <li>Freie, não empurre: deslizar no ritmo do balanço aumenta a amplitude até bater na parede. O empurrão certo é contra o movimento, curto, só para tirar o balde da rota da pedra.</li>
+      <li>Olhe duas pedras à frente. Desviar da primeira jogando o balde para o lado da segunda é o erro clássico: escolha a posição que já serve para as duas, mesmo que sobre balanço no meio.</li>
+      <li>Moeda antiga fica grudada logo acima da pedra. Raspe para pegar e recue na hora, empurrando contra o balanço; quem fica encostado na parede esperando a moeda passar arranha o balde.</li>
+      <li>Nas faixas de musgo, do terceiro poço em diante, tudo escorrega: o balanço quase não perde força e o empurrão rende mais. Empurre metade do que empurraria na pedra seca e comece a frear antes de entrar na faixa.</li>
+      <li>Arranhão não é derrota, mas três entornam o balde. Com dois arranhões, esqueça as moedas e desça pelo meio: chegar à água e pegar o objeto do fundo vale mais que moeda avulsa.</li>
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Como joga Balde no Poço?</summary><p>O balde desce sozinho pendurado na corda, balançando como pêndulo. Deslize para os lados para empurrar o balanço e desviar das pedras salientes das paredes. Chegar à água no fundo rende o objeto achado do poço. São 8 poços, do Poço da Cida, de 20 metros, ao Poço Fundo da Vó, de 40.</p></details>
+      <details><summary>Por que o balanço só aumenta?</summary><p>Porque empurrar no ritmo do pêndulo alimenta a amplitude, e a corda torcendo com o rangido da roldana nunca deixa o balanço morrer sozinho. Para acalmar o balde, empurre contra o movimento, em deslizes curtos, até ele descer quase reto.</p></details>
+      <details><summary>O que acontece quando o balde bate?</summary><p>Batida leve arranha e entorna um pouco: três arranhões e ele entorna de vez, com as gotinhas do topo da tela mostrando quanto resta. Batida forte, com o balanço muito amplo, entorna na hora e encerra a descida.</p></details>
+      <details><summary>Para que servem as moedas e o musgo?</summary><p>As moedas antigas grudadas na parede, logo acima das pedras, valem pontos e ajudam na estrela de coletar metade delas. O musgo, do terceiro poço em diante, deixa o balanço escorregadio: ele quase não perde força e o seu empurrão rende mais, então freie com metade da força.</p></details>
+      <details><summary>Balde no Poço é grátis?</summary><p>Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro.</p></details>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>Balde no Poço é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de habilidade e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+      <article class="card" data-nome="Torre Infinita" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/torre-infinita.jpg" alt="Torre Infinita: blocos coloridos empilhados contra o céu" loading="lazy" width="540" height="337">
+        <span class="genero">Empilhar · Um toque</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/torre-infinita/">Torre Infinita</a></h3>
+          <p>Empilhe blocos com um toque e suba até a noite estrelada.</p>
+          <a class="botao" href="../../jogo/torre-infinita/" aria-label="Jogar Torre Infinita" data-jogar-clique data-jogo-slug="torre-infinita" data-jogo-nome="Torre Infinita" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Cordas da Sucata" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/cordas-da-sucata.jpg" alt="Cordas da Sucata: torradeira balançando no ferro-velho" loading="lazy" width="540" height="337">
+        <span class="genero">Pêndulo</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/cordas-da-sucata/">Cordas da Sucata</a></h3>
+          <p>A Torra balança em correntes pelo ferro-velho. Solte na hora certa.</p>
+          <a class="botao" href="../../jogo/cordas-da-sucata/" aria-label="Jogar Cordas da Sucata" data-jogar-clique data-jogo-slug="cordas-da-sucata" data-jogo-nome="Cordas da Sucata" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Forno de Cerâmica" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/forno-de-ceramica.jpg" alt="Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira" loading="lazy" width="540" height="337">
+        <span class="genero">Forno</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/forno-de-ceramica/">Forno de Cerâmica</a></h3>
+          <p>Segure o fole, fique na faixa verde e encha a prateleira da feira.</p>
+          <a class="botao" href="../../jogo/forno-de-ceramica/" aria-label="Jogar Forno de Cerâmica" data-jogar-clique data-jogo-slug="forno-de-ceramica" data-jogo-nome="Forno de Cerâmica" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Elevador Lotado" data-categoria="Habilidade">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/elevador-lotado.jpg" alt="Elevador Lotado: cabine de concha do Lume no prédio de coral, com peixes esperando nos andares" loading="lazy" width="540" height="337">
+        <span class="genero">Elevador</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/elevador-lotado/">Elevador Lotado</a></h3>
+          <p>A cabine sobe e desce sozinha. Abra no andar certo e não deixe lotar.</p>
+          <a class="botao" href="../../jogo/elevador-lotado/" aria-label="Jogar Elevador Lotado" data-jogar-clique data-jogo-slug="elevador-lotado" data-jogo-nome="Elevador Lotado" data-origem="card">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>

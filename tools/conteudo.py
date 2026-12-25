@@ -745,6 +745,22 @@ GUIAS = {
             ("Correio de Balão é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "balde-no-poco": (
+        [
+            "Freie, não empurre: deslizar no ritmo do balanço aumenta a amplitude até bater na parede. O empurrão certo é contra o movimento, curto, só para tirar o balde da rota da pedra.",
+            "Olhe duas pedras à frente. Desviar da primeira jogando o balde para o lado da segunda é o erro clássico: escolha a posição que já serve para as duas, mesmo que sobre balanço no meio.",
+            "Moeda antiga fica grudada logo acima da pedra. Raspe para pegar e recue na hora, empurrando contra o balanço; quem fica encostado na parede esperando a moeda passar arranha o balde.",
+            "Nas faixas de musgo, do terceiro poço em diante, tudo escorrega: o balanço quase não perde força e o empurrão rende mais. Empurre metade do que empurraria na pedra seca e comece a frear antes de entrar na faixa.",
+            "Arranhão não é derrota, mas três entornam o balde. Com dois arranhões, esqueça as moedas e desça pelo meio: chegar à água e pegar o objeto do fundo vale mais que moeda avulsa.",
+        ],
+        [
+            ("Como joga Balde no Poço?", "O balde desce sozinho pendurado na corda, balançando como pêndulo. Deslize para os lados para empurrar o balanço e desviar das pedras salientes das paredes. Chegar à água no fundo rende o objeto achado do poço. São 8 poços, do Poço da Cida, de 20 metros, ao Poço Fundo da Vó, de 40."),
+            ("Por que o balanço só aumenta?", "Porque empurrar no ritmo do pêndulo alimenta a amplitude, e a corda torcendo com o rangido da roldana nunca deixa o balanço morrer sozinho. Para acalmar o balde, empurre contra o movimento, em deslizes curtos, até ele descer quase reto."),
+            ("O que acontece quando o balde bate?", "Batida leve arranha e entorna um pouco: três arranhões e ele entorna de vez, com as gotinhas do topo da tela mostrando quanto resta. Batida forte, com o balanço muito amplo, entorna na hora e encerra a descida."),
+            ("Para que servem as moedas e o musgo?", "As moedas antigas grudadas na parede, logo acima das pedras, valem pontos e ajudam na estrela de coletar metade delas. O musgo, do terceiro poço em diante, deixa o balanço escorregadio: ele quase não perde força e o seu empurrão rende mais, então freie com metade da força."),
+            ("Balde no Poço é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo

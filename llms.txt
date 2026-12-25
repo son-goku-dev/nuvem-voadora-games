@@ -54,10 +54,11 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Faro do Tamá](https://nuvemvoadoragames.com.br/jogo/faro-do-tama/): Faro · Quente e frio. Fareje o pequi maduro escondido no capim dourado e cave no ponto certo antes de o sol se pôr.
 - [Relojoeiro da Torre](https://nuvemvoadoragames.com.br/jogo/relojoeiro-da-torre/): Engrenagens · Hora exata. Inverta engrenagens de latão para os ponteiros da torre pousarem exatamente na hora do bilhete antes de o sino tocar.
 - [Correio de Balão](https://nuvemvoadoragames.com.br/jogo/correio-de-balao/): Balão · Entrega raspando. Segure para acender o queimador e subir, solte para descer: passe baixo sobre a casa marcada e a encomenda cai sozinha.
+- [Balde no Poço](https://nuvemvoadoragames.com.br/jogo/balde-no-poco/): Pêndulo · Descida. Desça o balde balançando na corda do poço de pedra: freie o pêndulo na medida, desvie das pedras e chegue à água sem entornar.
 
 ## Categorias
 
-- [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata, Forno de Cerâmica, Elevador Lotado, Abelha da Manhã, Chuva na Horta, Catapulta de Quintal, Quebra-Fogo do Ipê, Ímã do Ferro-Velho, Correntes do Porto, Dobra Certa, Bolha de Resgate, Torra nas Prateleiras, Rio de Papel, Faro do Tamá, Correio de Balão.
+- [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata, Forno de Cerâmica, Elevador Lotado, Abelha da Manhã, Chuva na Horta, Catapulta de Quintal, Quebra-Fogo do Ipê, Ímã do Ferro-Velho, Correntes do Porto, Dobra Certa, Bolha de Resgate, Torra nas Prateleiras, Rio de Papel, Faro do Tamá, Correio de Balão, Balde no Poço.
 - [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro, Labirinto que Gira, Constelação Perdida, Relojoeiro da Torre.
 - [Jogos de ação](https://nuvemvoadoragames.com.br/jogos/acao/): Sobrevivente de Ondas, Cobra Arena.
 - [Jogos de estratégia](https://nuvemvoadoragames.com.br/jogos/estrategia/): Defesa Merge, Gambito de Bolso, Cartas da Feira, Leilão da Xepa.
