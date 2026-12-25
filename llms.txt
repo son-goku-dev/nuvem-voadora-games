@@ -56,11 +56,12 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Correio de Balão](https://nuvemvoadoragames.com.br/jogo/correio-de-balao/): Balão · Entrega raspando. Segure para acender o queimador e subir, solte para descer: passe baixo sobre a casa marcada e a encomenda cai sozinha.
 - [Balde no Poço](https://nuvemvoadoragames.com.br/jogo/balde-no-poco/): Pêndulo · Descida. Desça o balde balançando na corda do poço de pedra: freie o pêndulo na medida, desvie das pedras e chegue à água sem entornar.
 - [Biblioteca da Meia-Noite](https://nuvemvoadoragames.com.br/jogo/biblioteca-da-meia-noite/): Triagem · Regra que muda. Deslize cada livro devolvido para a estante certa antes que a pilha tombe, e ouça o sino: a cada badalada a regra de arquivamento muda.
+- [Nascente do Ipê](https://nuvemvoadoragames.com.br/jogo/nascente-do-ipe/): Canaletas · Água. Gire os trechos de canaleta de argila e leve a água da nascente até a raiz do ipê antes que o sol seque tudo.
 
 ## Categorias
 
 - [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata, Forno de Cerâmica, Elevador Lotado, Abelha da Manhã, Chuva na Horta, Catapulta de Quintal, Quebra-Fogo do Ipê, Ímã do Ferro-Velho, Correntes do Porto, Dobra Certa, Bolha de Resgate, Torra nas Prateleiras, Rio de Papel, Faro do Tamá, Correio de Balão, Balde no Poço, Biblioteca da Meia-Noite.
-- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro, Labirinto que Gira, Constelação Perdida, Relojoeiro da Torre.
+- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro, Labirinto que Gira, Constelação Perdida, Relojoeiro da Torre, Nascente do Ipê.
 - [Jogos de ação](https://nuvemvoadoragames.com.br/jogos/acao/): Sobrevivente de Ondas, Cobra Arena.
 - [Jogos de estratégia](https://nuvemvoadoragames.com.br/jogos/estrategia/): Defesa Merge, Gambito de Bolso, Cartas da Feira, Leilão da Xepa.
 - [Jogos de corrida](https://nuvemvoadoragames.com.br/jogos/corrida/): Corredor de Faixas, Deriva de Um Botão, Salto de Gravidade, Carrinho Ladeira Abaixo.
