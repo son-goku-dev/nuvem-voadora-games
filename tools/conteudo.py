@@ -777,6 +777,20 @@ GUIAS = {
             ("Biblioteca da Meia-Noite é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "nascente-do-ipe": (
+        [
+            "Siga o azul: a água mostra até onde o caminho está ligado. O trecho que importa é sempre o primeiro depois de onde o azul para.",
+            "Gire pensando na saída, não na entrada: cada canaleta precisa apontar para a próxima, e trecho reto virado errado parece certo até a água chegar nele.",
+            "Mudinha é estrela, mas desvio em T custa giros e tempo de sol. Nas trilhas finais, feche primeiro o caminho principal e só desvie se o sol estiver alto.",
+            "Quando fechar a ligação, não toque em mais nada: a água precisa de um instante de caminho estável para chegar à raiz e florescer o ipê.",
+        ],
+        [
+            ("Como joga Nascente do Ipê?", "Toque num trecho de canaleta de argila para girá-lo 90 graus. A água avança em azul pelos trechos ligados à nascente; ligue o caminho até a raiz do ipê e segure a ligação por um instante para ele florescer. São 8 trilhas, com caminho novo a cada rodada."),
+            ("Para que servem os desvios em T?", "Eles regam mudinhas pelo caminho e rendem estrela na trilha, mas pedem giros a mais enquanto o sol desce. É o risco opcional de cada trilha."),
+            ("O que acontece quando o sol acaba?", "Se o tempo da trilha terminar antes de a água chegar à raiz, a rodada acaba e você tenta de novo em um toque, com um caminho novo gerado."),
+            ("Nascente do Ipê é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
 }
 
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
