@@ -791,6 +791,20 @@ GUIAS = {
             ("Nascente do Ipê é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+    "mancha-de-tinta": (
+        [
+            "Leia a fronteira, não a página: a cor certa é a que mais encosta na mancha agora, mesmo que outra cor seja a mais comum da folha.",
+            "Carimbada que engole pouco não é desperdício se ela abre caminho: às vezes a cor ponte vale mais que o ganho imediato.",
+            "De olho nas carimbadas restantes e no par: se o par é 14 e restam 5 com metade da página tingida, troque de plano e feche o lado maior primeiro.",
+            "Furo da tesoura é parede: a mancha não atravessa casa cortada, então planeje a volta antes de gastar carimbadas do outro lado.",
+        ],
+        [
+            ("Como joga Mancha de Tinta?", "Toque num pote de tinta (ou numa casa) para carimbar aquela cor: a mancha troca de cor e engole os vizinhos que já eram da cor nova, em cadeia. Tinja a página inteira antes de acabarem as carimbadas. São 8 páginas, com página nova a cada rodada."),
+            ("O que é o par da página?", "É a referência de carimbadas de um jogador guloso que sempre carimba a cor que mais engole. Vencer até par+1 rende 3 estrelas; o limite da rodada é o par mais uma folga, então toda página é vencível."),
+            ("Para que servem as folhas douradas e os furos?", "Folha dourada vale 60 pontos quando a mancha a alcança. Furo da tesoura é casa cortada da folha: a mancha não entra nem atravessa, o que muda o caminho da tinta."),
+            ("Mancha de Tinta é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
+        ],
+    ),
     "primeva": (
         [
             "Lure antes de bater: passe correndo por dois ou três grupos e junte todo mundo num canto aberto. Habilidade em área rende o dobro com a manada agrupada, e o risco é o preço da eficiência.",
