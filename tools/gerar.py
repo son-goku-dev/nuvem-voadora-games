@@ -120,262 +120,329 @@ JOGOS = [
      "Empilhe blocos com um toque e suba até a noite estrelada.",
      "Um bloco desliza de um lado para o outro e você decide a hora de soltar. O pedaço que sobra cai, a torre vai afinando e o céu muda do dia para o pôr do sol e para a noite estrelada conforme você sobe. Acertos perfeitos em sequência devolvem largura ao bloco, então a partida é uma negociação constante entre pressa e precisão.",
      "Toque, clique ou aperte Espaço para soltar o bloco. Quanto mais alinhado com o de baixo, melhor: acerto perfeito rende combo e recupera largura.",
-     "Torre Infinita: blocos coloridos empilhados contra o céu", True),
+     "Torre Infinita: blocos coloridos empilhados contra o céu", False),
+
     ("merge-de-frutas", "Merge de Frutas", "Fusão · Física", "Puzzle",
      "Funda frutas iguais até formar a melancia gigante.",
      "Você solta frutas dentro de uma caixa e duas iguais se fundem na próxima da evolução: cereja vira morango, morango vira uva, e assim por diante até a melancia. A física faz a pilha rolar e se acomodar de jeitos imprevisíveis, e se a caixa transbordar por tempo demais, a partida acaba.",
      "Arraste para mirar e solte para deixar a fruta cair. Junte duas frutas iguais para fundir e tente não passar da linha de perigo.",
-     "Merge de Frutas: frutas fofas empilhadas dentro de uma caixa", True),
+     "Merge de Frutas: frutas fofas empilhadas dentro de uma caixa", False),
+
     ("blocos-de-encaixe", "Blocos de Encaixe", "Puzzle · Grade 8x8", "Puzzle",
      "Complete linhas e colunas na grade 8x8.",
      "Três peças por vez, uma grade de 8 por 8 e nenhuma peça gira: o desafio é achar lugar para tudo antes de travar. Completar linhas e colunas limpa espaço e rende pontos, com bônus para quem limpa várias de uma vez ou volta a pontuar depois de uma sequência seca.",
      "Arraste cada peça da bandeja para a grade. Complete linhas ou colunas inteiras para limpá-las e abrir espaço.",
      "Blocos de Encaixe: grade 8 por 8 com peças coloridas", False),
+
     ("sobrevivente-de-ondas", "Sobrevivente de Ondas", "Sobrevivência · Ondas", "Ação",
      "A Rá lança aviões de papel contra formigas de papelão e tesouras. Sobreviva às páginas e monte sua build.",
      "Na folha pautada da Floresta de Papel, formigas de papelão, tesouras enferrujadas, gotas de tinta e caixas FRÁGIL vêm de todos os lados em páginas de 30 segundos, e a Rá, a raposa de papel kraft, lança aviões de papel sozinha no alvo mais próximo: seu trabalho é se posicionar, coletar as estrelas de papel e escolher os upgrades a cada nível. A cada cinco páginas aparece a Tesoura-Mestra, e a build que você monta decide até onde a partida vai.",
      "Arraste o dedo para mover com o joystick virtual. Os aviões de papel voam sozinhos; ao subir de nível, escolha um de três upgrades.",
      "Sobrevivente de Ondas: Rá, a raposa de papel kraft, cercada por formigas de papelão numa folha pautada", True),
+
     ("defesa-merge", "Defesa Merge", "Defesa · Fusão de torres", "Estratégia",
      "Funda torres iguais e proteja o castelo.",
      "Inimigos seguem o caminho até o castelo e você compra torres de flecha, canhão e gelo para barrar o avanço. Duas torres iguais se fundem numa mais forte, e você escolhe onde cada torre nova entra, inclusive fundindo direto na compra. As ondas apertam, os chefões chegam a cada cinco, e o castelo tem dez pontos de vida.",
      "Toque em comprar, escolha a base livre no tabuleiro e confirme. Arraste torres iguais uma sobre a outra para fundir e subir de nível.",
      "Defesa Merge: torres defendendo um castelo de ondas de inimigos", False),
+
     ("corredor-de-faixas", "Corredor de Faixas", "Corrida · Desvio", "Corrida",
      "Desvie, colete moedas e raspe nos obstáculos.",
      "Uma corrida infinita em três faixas sobre uma pista flutuante nas nuvens. Cones, barreiras e caixas sempre deixam uma faixa livre, as moedas marcam o caminho seguro e passar raspando num obstáculo rende bônus de combo. Ímã, escudo e turbo aparecem pelo caminho para salvar ou acelerar a corrida.",
      "Deslize o dedo para os lados ou toque nas laterais da tela para trocar de faixa. Um deslize muda uma faixa só.",
      "Corredor de Faixas: pista em perspectiva com três faixas e obstáculos", False),
+
     ("cliqueiro-idle", "Cliqueiro Idle", "Idle · Negócio", "Idle",
      "Da barraquinha ao império gastronômico, um toque por vez.",
      "Você começa com uma barraquinha de lanches e cada toque vende um pedido. Com as moedas, compra carrinhos, food trucks, restaurantes e franquias que vendem sozinhos, desbloqueia melhorias e metas, e pode reiniciar com estrelas de prestígio que aceleram tudo para sempre. O negócio continua rendendo mesmo com o jogo fechado.",
      "Toque na loja para vender e gaste as moedas em geradores e melhorias. Volte depois para coletar o que rendeu offline.",
      "Cliqueiro Idle: lojinha de comida com geradores e moedas", False),
+
     ("ritmo-de-toque", "Ritmo de Toque", "Ritmo", "Ritmo",
      "A melodia que você ouve é o chart: toque na faixa quando a nota pousar.",
      "Três músicas sintetizadas pelo próprio jogo, da brisa da manhã à tempestade de verão, com notas caindo em quatro faixas no tempo da melodia. Cada nota que você ouve é uma nota para tocar: acertos perfeitos mantêm o combo e a energia, e no fim vem a nota da performance, de D a S.",
      "Toque na faixa quando a nota chegar na zona de acerto. No teclado, use as teclas D, F, J e K.",
-     "Ritmo de Toque: notas caindo em quatro faixas no tempo da música", True),
+     "Ritmo de Toque: notas caindo em quatro faixas no tempo da música", False),
+
     ("cobra-arena", "Cobra Arena", "Arena", "Ação",
      "Coma orbes, cresça e corte as rivais. Se bater a cabeça, vira comida.",
      "Você é uma cobra-nuvem numa ilha flutuante disputando orbes com catorze rivais controladas pelo jogo. Crescer é comer, mas também é virar alvo: cortar o caminho de uma rival faz ela bater em você e virar orbes, e bater a cabeça em qualquer corpo ou na borda encerra sua partida. O turbo acelera gastando o próprio tamanho.",
      "Arraste para guiar a cobra com o joystick virtual e segure o botão de turbo para acelerar gastando tamanho.",
-     "Cobra Arena: cobras disputando orbes numa ilha flutuante", True),
+     "Cobra Arena: cobras disputando orbes numa ilha flutuante", False),
+
     ("pesca-de-colecao", "Pesca de Coleção", "Coleção", "Coleção",
      "16 espécies num lago no céu. Alguns só aparecem à noite ou na chuva.",
      "Um lago no céu com dezesseis espécies para colecionar, do peixe comum ao lendário que só aparece na chuva. O céu muda de manhã para noite, algumas espécies só mordem em condições específicas, e cada captura entra no álbum com peso e recorde. As moedas da venda melhoram a vara e a isca.",
      "Toque para lançar a isca, espere a fisgada e pare o marcador na zona verde da barra para fisgar. Acerto no centro rende bônus.",
      "Pesca de Coleção: lago no céu com a mascote pescando", False),
+
     ("deriva-de-um-botao", "Deriva de Um Botão", "Deriva", "Corrida",
      "Segurar vira pra direita, soltar vira pra esquerda. Não existe ir reto.",
      "Uma pista sinuosa flutuando no céu e um carro que nunca anda em linha reta: segurar vira para a direita, soltar vira para a esquerda, e a derrapagem faz o resto. A pista estreita e acelera com a distância, estrelas rendem pontos e sair da pista por tempo demais é queda livre.",
      "Segure o dedo na tela para virar à direita e solte para virar à esquerda. Também funciona com mouse e Espaço.",
      "Deriva de Um Botão: pista sinuosa flutuando no céu", False),
+
     ("xeque-na-nuvem", "Gambito de Bolso", "Xadrez roguelike", "Estratégia",
      "Xadrez em tabuleiro pequeno, com loja, reservas e truques que quebram as regras.",
      "Partidas de xadrez em tabuleiros que crescem de 4 por 4 até 8 por 8, contra uma inteligência que fica mais esperta a cada rodada. Entre as rodadas, uma loja vende peças de reserva, casas especiais e truques que mudam as regras, como peão que anda para trás ou cavalo que captura em área. A cada cinco rodadas, um rei tempestade com escudo espera por você.",
      "Toque numa peça para ver os movimentos e toque na casa de destino. Capture todas as peças inimigas para vencer a rodada e gaste as moedas na loja.",
      "Gambito de Bolso: tabuleiro de xadrez pequeno com peças e truques", True),
+
     ("corte-relampago", "Corte Relâmpago", "Corte", "Reflexo",
      "Deslize e corte as frutas. Combo vale mais, bomba tira vida.",
      "Frutas são lançadas de baixo para cima em arcos e você corta com o deslize do dedo, vendo as metades voarem com polpa e suco. Cortar várias em sequência fecha combo com bônus, a fruta dourada vale muito mais, e a bomba de pavio aceso custa uma das três vidas se for cortada. Fruta que cai sem corte também custa vida.",
      "Deslize o dedo ou o mouse sobre as frutas para cortar. Evite as bombas e não deixe fruta cair.",
      "Corte Relâmpago: frutas voando no céu", False),
+
     ("escavacao-idle", "Escavação Idle", "Idle", "Idle",
      "Cave cada vez mais fundo atrás de minérios raros, mesmo offline.",
      "Um poço de mina que desce metro a metro: cada fileira de blocos quebrada leva mais fundo, atravessando camadas de terra, pedra, cristal e magma. Minérios raros aparecem conforme a profundidade, a equipe de nuvenzinhas cava sozinha e rende offline, e a partir de certa profundidade dá para abrir uma mina nova com cristais permanentes.",
      "Toque nos blocos da fileira da frente para quebrar. Gaste as moedas em picareta, equipe, sorte e dinamite na loja da mina.",
      "Escavação Idle: poço de mina com minérios", False),
+
     ("bichinho-evolutivo", "Bichinho Evolutivo", "Bichinho", "Coleção",
      "Cuide da nuvenzinha e veja ela evoluir pelo seu jeito de cuidar.",
      "Uma nuvenzinha mora numa ilha no céu e pede comida, brincadeira, banho e sono. Cada cuidado rende experiência e empurra a evolução por cinco estágios, e a forma final depende do cuidado dominante: quem alimenta mais ganha uma gulosa, quem brinca mais, uma esportista. Tem álbum de evoluções, acessórios desbloqueáveis e um minijogo de estourar bolhas.",
      "Use os botões de alimentar, brincar, limpar e dormir conforme as barrinhas pedirem. Toque nela para fazer carinho.",
      "Bichinho Evolutivo: nuvenzinha na ilha no céu", False),
+
     ("memoria-em-sequencia", "Memória em Sequência", "Memória", "Puzzle",
      "Observe, ouça e repita. A sequência cresce a cada rodada.",
      "Quatro nuvens coloridas, cada uma com seu ícone e sua nota musical, acendem numa sequência que cresce a cada rodada e acelera com o tempo. A cada cinco rodadas vem a rodada relâmpago, mais rápida e valendo bônus, e você tem uma segunda chance por partida antes de a sequência te vencer.",
      "Assista à sequência e repita tocando nas nuvens na mesma ordem. No teclado, use Q, W, A e S.",
      "Memória em Sequência: nuvens coloridas acendendo", False),
+
     ("penalti-de-timing", "Pênalti de Timing", "Timing", "Reflexo",
      "Dois toques no tempo certo. O goleiro aprende a ler você.",
      "A mira varre o gol na horizontal e depois na vertical: dois toques travam canto e altura do chute. Canto vale mais, ângulo vale muito mais, e perto demais da trave é madeira ou bola para fora. O goleiro lê o chute com probabilidade crescente a cada rodada, então repetir o mesmo canto vira convite para a defesa.",
      "Toque uma vez para travar o canto e outra para travar a altura e chutar. Toque de novo para pular a espera do próximo chute.",
      "Pênalti de Timing: goleiro nuvem no gol", False),
+
     ("estacionamento-puzzle", "Estacionamento Puzzle", "Puzzle", "Puzzle",
      "60 fases deslizando carros pra liberar a saída da nuvem.",
      "Um pátio de 6 por 6 lotado de carros e caminhões que só deslizam no próprio eixo. São sessenta fases geradas e validadas por um resolvedor, com estrelas pela economia de movimentos, desfazer ilimitado e uma dica que mostra o próximo movimento da solução ótima quando você travar.",
      "Arraste cada veículo no sentido dele para abrir caminho. Tire o carro laranja pela saída indicada pela seta verde.",
      "Estacionamento Puzzle: carros coloridos no pátio", False),
+
     ("cozinha-em-correria", "Cozinha em Correria", "Cozinha", "Reflexo",
      "Monte os pedidos na ordem certa antes de a paciência acabar.",
      "Clientes chegam com pedidos de sanduíche e uma barra de paciência que não espera. Você monta cada pedido tocando nos ingredientes na ordem certa, com o prato crescendo em camadas na tela, e entrega rápido para ganhar gorjeta e combo. Ingrediente errado quebra o combo e cliente sem paciência custa um coração.",
      "Toque num cliente para selecionar o pedido e toque nos ingredientes na ordem mostrada. O próximo ingrediente fica destacado.",
      "Cozinha em Correria: clientes e pedidos", False),
+
     ("salto-de-gravidade", "Salto de Gravidade", "Corrida", "Corrida",
      "Toque inverte a gravidade. Espinhos no chão e no teto.",
      "Um corredor infinito entre o chão e o teto de nuvens, com espinhos e blocos de olhos vermelhos dos dois lados. Cada toque inverte a gravidade e a mascote passa a correr de cabeça para baixo, inclusive virando no meio do voo quando os obstáculos vêm desencontrados. Estrelas em arco premiam quem arrisca o lado oposto.",
      "Toque em qualquer lugar para inverter a gravidade. Dá para virar de novo no meio do voo.",
      "Salto de Gravidade: nuvem correndo no teto", False),
+
     ("mira-e-reflexo", "Mira e Reflexo", "Reflexo", "Reflexo",
      "Alvos surgem e somem. Acerte o centro, fuja da tempestade.",
      "Alvos surgem com um anel de tempo fechando e somem rápido: deixar um escapar custa um coração. O alvo dourado é menor, mais rápido e vale mais, e a nuvem de tempestade é a armadilha que você deve deixar expirar. Acerto no centro e acerto rápido rendem bônus, e o combo sobe o tom de cada toque.",
      "Toque nos alvos antes de o anel fechar, mirando no centro. Não toque na nuvem de tempestade.",
      "Mira e Reflexo: alvos e nuvem de tempestade", False),
+
     ("cordas-da-sucata", "Cordas da Sucata", "Pêndulo", "Habilidade",
      "A Torra balança em correntes pelo ferro-velho. Solte na hora certa.",
      "A Torra, a torradeira rápida da Oficina de Sucata, quer atravessar o ferro-velho balançando em correntes entre guindastes e pilhas de pneus. Segurar prende no gancho mais próximo e o balanço ganha altura; soltar no instante certo lança a Torra para a próxima corrente. Parafusos e engrenagens no arco valem pontos, e cair nas pilhas encerra a partida com curto-circuito.",
      "Segure para prender na corrente e ganhar altura no balanço. Solte na hora certa para voar até a próxima.",
-     "Cordas da Sucata: torradeira balançando no ferro-velho", True),
+     "Cordas da Sucata: torradeira balançando no ferro-velho", False),
+
     ("trem-de-um-desvio", "Trem de Um Desvio", "Desvio", "Reflexo",
      "Um toque vira o desvio. Leve o vagão à estação certa do cerrado.",
      "O trenzinho dos Guardiões do Cerrado avança sozinho e os trilhos se bifurcam: de um lado o Ipê Amarelo, do outro o Rio Seco ou a Trilha do Pequi. Cada vagão leva o Guará, o Tamá ou a Ara para a estação dele, e um toque em qualquer lugar vira a alavanca do próximo desvio. O ramo certo acende na cor do destino, a velocidade sobe a cada entrega e um desvio errado encerra a sequência na estação errada.",
      "Toque em qualquer lugar para virar o desvio da próxima bifurcação. Confira o letreiro do vagão e deixe o ramo da estação dele aceso.",
-     "Trem de Um Desvio: trenzinho do cerrado numa bifurcação", True),
+     "Trem de Um Desvio: trenzinho do cerrado numa bifurcação", False),
+
     ("ponte-de-papel", "Ponte de Papel", "Desenho", "Puzzle",
      "Desenhe a ponte entre as barracas. Arco aguenta, reta racha.",
      "Na feira do Reino da Feira, o carrinho do Léo, cheio de laranjas, precisa atravessar o vão entre duas barracas para chegar à Dona Marta. Quem constrói a travessia é você: desenhe a ponte de papel com o dedo, com papel limitado, e ao soltar o carrinho testa o traço na hora. Ponte reta em vão grande entorta e racha; arco bem desenhado aguenta. São 12 ruas da feira, com vãos cada vez maiores, ladeiras e vento balançando o papel, e estrelas para quem economiza no desenho.",
      "Desenhe do anel da barraca da esquerda até a da direita e solte o dedo: o carrinho atravessa testando a ponte. Arco aguenta, reta comprida racha.",
      "Ponte de Papel: ponte desenhada em arco entre barracas de feira", True),
+
     ("farol-no-breu", "Farol no Breu", "Farol", "Reflexo",
      "Gire o feixe do Lume. Barco iluminado desvia, no escuro encalha.",
      "À noite, os barquinhos do Porto Submerso entram na baía sem enxergar as pedras, e quem acende o caminho é o Lume, o peixe-lanterna faroleiro. Arraste o dedo para girar o feixe do farol de coral: barco iluminado enxerga e desvia das pedras, mas no escuro ele segue reto e encalha. São 8 baías por profundidade, com correnteza empurrando os barcos de lado, neblina encurtando o feixe e a Teca, a tartaruga carteirinha, esperando todo mundo no cais. O recorde é o total de barcos salvos numa noite só.",
      "Arraste o dedo para mirar o feixe do farol. Mantenha os barcos na luz perto das pedras: iluminado desvia, no escuro segue reto.",
-     "Farol no Breu: feixe de luz guiando barquinhos entre pedras", True),
+     "Farol no Breu: feixe de luz guiando barquinhos entre pedras", False),
+
     ("rota-do-carteiro", "Rota do Carteiro", "Desenho", "Puzzle",
      "Desenhe a rota num traço só. A Rá executa, a tinta é curta.",
      "Na Floresta de Papel, quem entrega as cartas é a Rá, raposa de papel kraft de bicicleta. Você desenha a rota dela com um traço só, sem levantar o dedo, e ao soltar a bicicleta executa o desenho casa a casa, na ordem que você escolher. O problema é que a tinta é curta e os guardas da rua moram bem nas linhas retas: tesoura enferrujada, gota de tinta nanquim e formiga de papelão encerram a entrega se o traço cruzar. São 8 ruas de origami, de 3 a 7 casas, com até 3 selos por rua (entrega, economia de tinta e a estrela de papel dourada, que fica fora da rota segura).",
      "Comece o traço na Rá, no correio de papel, e desenhe sem levantar o dedo passando por todas as casas. Soltou, a bicicleta executa. Desvie dos guardas e fique de olho no medidor de tinta.",
-     "Rota do Carteiro: raposa de papel de bicicleta seguindo a rota desenhada entre casas de origami", True),
+     "Rota do Carteiro: raposa de papel de bicicleta seguindo a rota desenhada entre casas de origami", False),
+
     ("forno-de-ceramica", "Forno de Cerâmica", "Forno", "Habilidade",
      "Segure o fole, fique na faixa verde e encha a prateleira da feira.",
      "Na barraca de cerâmica do Reino da Feira, o Léo sopra o fole do forno de tijolo enquanto a Dona Marta espera a encomenda. Segurar esquenta, soltar esfria, e a peça só ganha forma dentro da faixa verde do termômetro: quente demais racha, frio demais desmancha. A faixa passeia e estreita a cada peça, o forno tem inércia própria e a feira atrapalha com vento, lenha seca e até pombo na chaminé. São 8 peças para a prateleira, da caneca do Seu Zé ao vaso da promoção, e a partir de certo ponto você escolhe: tirar do forno com esmalte simples ou arriscar até o fim pelo esmalte raro.",
      "Segure o dedo para soprar o fole e esquentar; solte para esfriar. Mantenha a agulha na faixa verde do termômetro até a peça ficar pronta, ou tire do forno antes pelo esmalte simples.",
-     "Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira", True),
+     "Forno de Cerâmica: jarra no torno em frente ao forno de tijolo da barraca da feira", False),
+
     ("elevador-lotado", "Elevador Lotado", "Elevador", "Habilidade",
      "A cabine sobe e desce sozinha. Abra no andar certo e não deixe lotar.",
      "No prédio de coral do Porto Submerso, quem opera o elevador é o Lume, o peixe-lanterna, numa cabine de concha que sobe e desce sozinha entre os andares. Você só decide onde ela para: um toque abre a porta no andar, outro fecha e segue. Quem vai na direção da cabine entra primeiro, mas quem vai ao contrário também entra se a porta ficar aberta, e aí a cabine lota, a paciência de todo mundo cai rápido e a reputação do prédio afunda. A Teca, tartaruga carteirinha, ocupa dois lugares mas espera sem reclamar; o Caco, caranguejo entregador, tem pressa e vale mais. São 8 prédios do porto, de 5 a 9 andares, com meta de entregas por turno e estrelas pela reputação que sobrar.",
      "Toque quando a cabine passar no andar de quem espera para abrir a porta, e toque de novo para fechar e seguir. Feche antes de quem vai ao contrário entrar e lotar a cabine.",
      "Elevador Lotado: cabine de concha do Lume no prédio de coral, com peixes esperando nos andares", True),
+
     ("labirinto-que-gira", "Labirinto que Gira", "Labirinto", "Puzzle",
      "Incline o tabuleiro de caixotes e leve a laranja ao caixote da Marta.",
      "Uma laranja escapou do caixote na feira e agora rola pelo labirinto de caixotes da barraca. Deslizar o dedo inclina o tabuleiro inteiro e a gravidade faz o resto: leve a laranja ao caixote verde da Dona Marta sem cair nos bueiros e antes de o tempo acabar. São 8 labirintos da feira, do Beco do Pastel à Última Laranja, com moedas de feira fora do caminho seguro. Inclinar tudo de uma vez é rápido e descontrolado; inclinar pouco é seguro e lento demais para o relógio. Pegar todas as moedas vale estrela, mas o desvio arrisca a queda.",
      "Deslize o dedo na direção que quer inclinar o tabuleiro: a laranja rola para onde a gravidade apontar. Solte para nivelar e frear. Desvie dos bueiros pretos e chegue ao caixote verde com estrela.",
-     "Labirinto que Gira: laranja rolando entre caixotes da feira, desviando dos bueiros", True),
+     "Labirinto que Gira: laranja rolando entre caixotes da feira, desviando dos bueiros", False),
+
     ("abelha-da-manha", "Abelha da Manhã", "Coleta", "Habilidade",
      "Colete néctar no cerrado e volte ao ipê antes de escurecer.",
      "A Jata, abelha jataí dos Guardiões do Cerrado, sai da colmeia no tronco do ipê amarelo com o dia inteiro pela frente e uma bolsa pequena. Arraste para voar pelo cerrado de terra vermelha e capim dourado, paire sobre as flores para coletar néctar e volte para depositar antes de escurecer. Flor perto vale pouco; flor longe e rara vale muito, mas a bolsa cheia pesa, deixa a Jata lenta e consome o fôlego, e as vespas patrulham justamente as flores mais ricas. O Guará guarda a colmeia, a Ara avisa quando a luz está acabando, e a partir de certo jardim o vento empurra e a fumaça cansa. São 8 jardins, da Trilha do Pequi à Última Flor, com álbum de flores raras e colmeia que cresce com o néctar acumulado.",
      "Arraste o dedo em qualquer lugar da tela para voar com o joystick virtual. Paire sobre a flor para coletar e volte à colmeia no ipê para depositar e recuperar o fôlego antes de escurecer.",
      "Abelha da Manhã: a Jata voando entre flores do cerrado, fugindo da vespa", True),
+
     ("sino-da-vila", "Sino da Vila", "Ritmo", "Ritmo",
      "Empurre o sino no ritmo. Cada aparelho pede badalada leve ou forte.",
      "No ferro-velho da Oficina de Sucata, o dia começa com a badalada do sino de sucata pendurado na torre de andaime. A Torra, a torradeira rápida, segura a corda, e você empurra tocando no ritmo do balanço: toque no fundo do arco para ganhar força, toque no extremo para segurar a corda e frear. Cada badalada acorda o próximo eletrodoméstico nas casinhas do pátio, mas cada um pede uma intensidade: os leves se assustam com badalada forte e um vizinho volta a dormir, os pesados, como o Gelão, só acordam com badalada forte. São 6 setores do ferro-velho, do Setor dos Pneus ao Amanhecer com quinze aparelhos, com vento que empurra o sino sem pedir licença e o gato do ferro-velho dormindo na corda e amortecendo tudo. Empurrar sempre enrola a corda; nunca empurrar deixa a vila dormindo.",
      "Toque quando o sino passar pelo fundo do balanço para empurrar a favor do movimento. Toque no extremo, quando ele quase para, para segurar a corda e frear. Acorde todos os aparelhos do setor antes de o tempo acabar, respeitando a etiqueta LEVE ou FORTE de cada um.",
-     "Sino da Vila: sino de sucata balançando na torre do ferro-velho ao amanhecer, com aparelhos acordando nas casinhas", True),
+     "Sino da Vila: sino de sucata balançando na torre do ferro-velho ao amanhecer, com aparelhos acordando nas casinhas", False),
+
     ("chuva-na-horta", "Chuva na Horta", "Habilidade", "Habilidade",
      "Arraste a nuvem de chuva sobre os canteiros da Dona Marta e colha no ponto certo, sem encharcar nem deixar secar.",
      "Atrás das barracas da feira fica a horta da Dona Marta, de lenço vermelho e escumadeira na mão, com o Seu Zé do caldo de cana de olho e pombos ladrões sobrevoando. Você segura e arrasta a nuvem de chuva de verão sobre os 6 canteiros de caixotes, e a água escorre da fileira de cima para a de baixo. Cada planta, da alface delicada à abóbora sedenta, só cresce com a umidade dentro da faixa verde do medidor da plaquinha: secou demais, murcha; encharcou, murcha também, com aviso e um tempo de perdão antes de perder o canteiro. São 7 hortas, da Rua das Flores ao Amanhecer na Feira, com vento lateral empurrando a nuvem e evaporação cada vez mais rápida. Colha os 6 canteiros antes de o tempo acabar; até 2 murchas são toleradas, na terceira a feira fecha.",
      "Segure e arraste para mover a nuvem chovendo sobre os canteiros. Solte para parar a chuva e viajar até a coluna que precisa de água. Mantenha a umidade de cada canteiro dentro da faixa verde do medidor até a planta ficar pronta para colher.",
-     "Chuva na Horta: nuvem de chuva sobre os canteiros da Dona Marta, com hortaliças crescendo atrás das barracas da feira", True),
+     "Chuva na Horta: nuvem de chuva sobre os canteiros da Dona Marta, com hortaliças crescendo atrás das barracas da feira", False),
+
     ("catapulta-de-quintal", "Catapulta de Quintal", "Habilidade", "Habilidade",
      "Arraste para mirar a catapulta de colher e derrube as latinhas do muro com bolinhas de papel.",
      "No quintal da Floresta de Papel, a Rá, raposa de papel kraft, montou uma catapulta de colher para acertar as latinhas empilhadas no muro de papelão, com o Sapo Dobrado assistindo e a Garça de Papel pousada no galho. Arraste para trás para definir ângulo e força: a trajetória pontilhada mostra só o começo do voo, o resto é leitura sua. Derrube todas as latinhas com até 3 bolinhas de papel por página e ganhe estrelas conforme economizar. São 10 páginas, com vento a favor e contra sinalizado na bandeirinha, galho e tesoura enferrujada no caminho e lata de tinta pesada que só cai com impacto forte. Força máxima voa por cima do muro; tiro fraco só balança a lata.",
      "Arraste para trás para mirar: o arrasto define o ângulo e a força, com medidor em arco e trajetória pontilhada do começo do voo. Solte para lançar a bolinha de papel e derrubar todas as latinhas do muro com até 3 bolinhas por página.",
-     "Catapulta de Quintal: a Rá mirando a catapulta de colher para as latinhas no muro de papelão", True),
+     "Catapulta de Quintal: a Rá mirando a catapulta de colher para as latinhas no muro de papelão", False),
+
     ("constelacao-perdida", "Constelação Perdida", "Memória", "Puzzle",
      "Memorize a constelação de pérolas e ligue as certas, na ordem, antes que a luz da superfície desça.",
      "No fundo do mar do Porto Submerso, Lume, o peixe-lanterna, acende constelações de pérolas de luz para guiar quem volta ao porto, e a Teca guarda cada desenho pronto no álbum de conchas. A constelação brilha por um instante, com Lume nadando pelo caminho, e depois apaga: memorize a figura e ligue as pérolas certas arrastando o dedo de uma a outra, na mesma ordem, antes que a luz da superfície desça e clareie a água. Ligar a pérola errada apaga o traço inteiro, e espiar de novo custa 3 segundos de luz e baixa a avaliação, então confiar na memória ou pagar pela espiada é a decisão de cada fase. São 12 constelações, de 4 a 10 pérolas, com pérolas falsas cada vez mais numerosas e menos tempo de luz.",
      "Observe a constelação enquanto ela brilha e memorize o desenho. Depois arraste o dedo ligando as pérolas certas na mesma ordem, ou toque uma por uma. Se esquecer, espiar de novo custa 3 segundos e baixa a avaliação.",
-     "Constelação Perdida: Lume, o peixe-lanterna, ligando pérolas de luz no fundo do mar do Porto Submerso", True),
+     "Constelação Perdida: Lume, o peixe-lanterna, ligando pérolas de luz no fundo do mar do Porto Submerso", False),
+
     ("mare-de-conchas", "Maré de Conchas", "Coleção", "Coleção",
      "Colete conchas de origami entre as ondas: na espuma vale o dobro, dentro da água o triplo, mas o balde não aguenta respingo demais.",
      "Na praia de papel dobrado da Floresta de Papel, a onda é uma folha azul com vincos que sobe e desce em ciclos, deixando conchas de origami na areia molhada quando recua. Toque para coletar antes que a próxima onda leve tudo: concha na areia seca vale o preço cheio, na espuma vale o dobro e dentro da água o triplo, mas cada coleta molhada respinga no baldinho da Rá, e com 5 respingos numa onda o balde vira e a rodada acaba. A concha rara nasce perto da água e some primeiro, então a decisão de cada ciclo é até onde arriscar. São 8 praias em páginas de álbum, com ciclos cada vez mais curtos, onda dupla nas páginas finais e um álbum de 20 conchas para completar.",
      "Toque nas conchas para coletar enquanto a maré recua. Coletar na espuma vale x2 e dentro da água x3, mas respinga no balde: 5 respingos numa onda viram o balde e encerram a rodada. Complete a meta de cada praia e encha o álbum de 20 conchas.",
-     "Maré de Conchas: praia de papel dobrado com conchas de origami, onda-folha azul e a Rá com baldinho", True),
+     "Maré de Conchas: praia de papel dobrado com conchas de origami, onda-folha azul e a Rá com baldinho", False),
+
     ("cartas-da-feira", "Cartas da Feira", "Cartas · Atendimento", "Estratégia",
      "Atenda os fregueses da banca com as cartas de fruta da mão: sem descarte livre, quem você atende primeiro decide o dia.",
      "Na banca de frutos do cerrado sob o ipê amarelo, Guará, Tamá, Ara, tatu, ema e capivara pedem pequi, caju, mangaba, buriti, cajá e araticum, cada um com sua paciência correndo. Você tem uma mão de 5 cartas de fruta e não há descarte livre: toque num freguês e depois nas cartas do pedido dele. Carta que ninguém quer fica ocupando a mão e trava os próximos pedidos, então a decisão é a ordem de atendimento, quem está sem paciência, quem paga dobrado no pedido duplo e quem usa as cartas travadas. Carta errada quebra o combo e custa paciência; freguês que desiste leva as frutas já entregues, e três desistências fecham a banca. São 6 bancas na trilha, de 4 a 6 frutas, com álbum de fregueses atendidos.",
      "Toque num freguês para atender e depois nas cartas de fruta do pedido dele. Complete o pedido antes da paciência acabar para ganhar moedas e manter o combo. Não há descarte: carta travada só sai atendendo quem pede aquela fruta.",
-     "Cartas da Feira: banca de frutos do cerrado sob o ipê amarelo, fregueses bichos e mão de cartas de fruta", True),
+     "Cartas da Feira: banca de frutos do cerrado sob o ipê amarelo, fregueses bichos e mão de cartas de fruta", False),
+
     ("leilao-da-xepa", "Leilão da Xepa", "Leilão · Leitura de pistas", "Estratégia",
      "O preço do caixote sobe sozinho no fim da feira: leia cheiro, brilho e pombo e arremate antes do rival.",
      "Fim de feira no Reino da Feira: Dona Marta arremata caixotes da xepa para a barraca de pastel, disputando com Seu Zé do caldo de cana e o fiscal de prancheta. O preço de cada lote sobe sozinho, rápido, e as pistas se revelam com o tempo: o cheiro aparece no começo, o brilho aos 0,9s e o pombo aos 1,8s. Um toque arremata pelo preço atual. Arrematar cedo é barato, mas é no escuro, e lote podre custa a taxa de descarte e quebra a sequência de lucros; esperar lê melhor, mas o rival arremata quando o preço bate na avaliação dele, levantando a plaquinha uns 0,65s antes como aviso. Seu Zé fareja cheiro bom, o fiscal se impressiona com brilho, e nenhum dos dois lê pombo: essa pista é vantagem sua. São 6 ruas, de 11 a 15 lotes, com meta de lucro, estrelas e caderno de lotes raros da Marta.",
      "Espere as pistas do caixote aparecerem (cheiro, brilho e pombo) e toque para arrematar antes que o preço suba demais ou o rival levante a plaquinha. Bata a meta de lucro da rua e colecione os lotes raros no caderno.",
      "Leilão da Xepa: Dona Marta arrematando caixotes no fim da feira, com Seu Zé, o fiscal e pombos sobre os lotes bons", True),
+
     ("quebra-fogo-do-ipe", "Quebra-Fogo do Ipê", "Defesa · Desenhar aceiros", "Habilidade",
      "Desenhe aceiros com o dedo para segurar a queimada até a chuva chegar, sem deixar o fogo tocar o ipê amarelo.",
      "Na estação seca do cerrado, a queimada avança pelo capim seco empurrada pelo vento, e o ipê amarelo florido no centro do campo não pode queimar. Guará corre com o balde atrás do seu dedo, Tamá fareja focos novos e Ara avisa do alto quando o vento vai virar. Desenhe aceiros, faixas de terra limpa que o fogo não atravessa, gastando o medidor de fôlego que volta quando o dedo descansa. O fogo contorna ponta mal fechada, murcha a copa pelo calor se o anel ficar colado no tronco e, nas trilhas seguintes, fagulhas pulam o aceiro e pousam fumegando para você cercar a tempo. Sobreviva até a chuva em 6 trilhas, salvando mudas pelo caminho que viram um bosque no mapa de progresso.",
      "Arraste o dedo para desenhar aceiros de terra limpa ao redor do ipê, com respiro para o calor não murchar a copa. Feche o anel sem brechas, remende fagulhas que pularem e segure até a chuva chegar.",
-     "Quebra-Fogo do Ipê: queimada avançando pelo capim seco do cerrado rumo ao ipê amarelo, com Guará de balde", True),
+     "Quebra-Fogo do Ipê: queimada avançando pelo capim seco do cerrado rumo ao ipê amarelo, com Guará de balde", False),
+
     ("ima-do-ferro-velho", "Ímã do Ferro-Velho", "Triagem · Ímã de guindaste", "Habilidade",
      "Arraste o ímã sobre a esteira de sucata, junte o cacho de metal e despeje na caçamba certa sem contaminar.",
      "No ferro-velho da Oficina de Sucata, Gelão segura o ímã gigante de guindaste e Torra separa as peças na bancada, enquanto o gato dorme em cima da caixa errada. A esteira traz metal e plástico misturados: parafuso, engrenagem e porca voam de longe para o ímã, mas tampinha e garrafinha só grudam se o ímã encostar. Passar alto recolhe metal sem tocar no plástico; descer só no plástico isolado recolhe plástico sem atrair o metal vizinho. Solte sobre a caçamba certa para despejar, com teto de 9 peças no cacho: peça certa vale pontos, peça errada contamina e peça que escapa pelo fim da esteira é erro. Cacho limpo de 3 ou mais rende bônus de sequência, mas depois de despejar o ímã recarrega por 1,5 segundo, então despejar de uma em uma sai caro e encher até o teto encostando em tudo contamina. São 6 setores do galpão, rodadas de 1 minuto, com estrelas e recorde de caçambas limpas seguidas.",
      "Arraste o ímã para recolher as peças da esteira: metal gruda de longe, plástico só no encosto. Solte sobre a caçamba certa para despejar o cacho. Junte cachos limpos para bônus e não deixe peça escapar pelo fim da esteira.",
-     "Ímã do Ferro-Velho: Gelão com o ímã de guindaste recolhendo cacho de metal da esteira de sucata", True),
+     "Ímã do Ferro-Velho: Gelão com o ímã de guindaste recolhendo cacho de metal da esteira de sucata", False),
+
     ("correntes-do-porto", "Correntes do Porto", "Travessia · Correnteza", "Habilidade",
      "Troque a Teca de camada de correnteza e deixe a água levar a carta até a caixa de correio do outro lado do porto.",
      "No Porto Submerso, Teca, a tartaruga carteirinha de bolsa de conchas, entrega cartas atravessando o porto, e ela não nada: quem move é a correnteza. A água é dividida em 5 camadas, cada uma fluindo numa direção e velocidade, e deslizar para cima ou para baixo troca a Teca de camada. Em cada trecho, 2 camadas empurram para a caixa de correio, 1 é lenta e 2 empurram de volta para o cais, e dá para ler a direção e a força nas bolhas, nas setinhas e nas algas inclinadas antes de mergulhar. A bolsa tem 3 pérolas: ficar na camada do meio na frente do polvo cobrador de pedágio custa uma, e rede de pesca abandonada enrosca, derruba outra e empurra a Teca um trecho para trás. O relógio é a maré, que nas profundidades maiores inverte as correntes por 6 segundos com aviso do sino da boia. São 8 travessias, de 10 a 72 metros, com estrelas e cartas raras fora da rota boa para o álbum da Teca.",
      "Deslize para cima ou para baixo para trocar a Teca de camada de correnteza. Leia bolhas, setinhas e algas para achar as correntes a favor, fuja da rede e do pedágio do polvo e chegue à caixa de correio antes de a maré fechar.",
-     "Correntes do Porto: Teca, a tartaruga carteirinha, atravessando as camadas de correnteza do porto com a bolsa de conchas", True),
+     "Correntes do Porto: Teca, a tartaruga carteirinha, atravessando as camadas de correnteza do porto com a bolsa de conchas", False),
+
     ("dobra-certa", "Dobra Certa", "Origami · Reflexo", "Habilidade",
      "Deslize na direção de cada vinco e dobre o bicho de origami antes que o vento desdobre tudo.",
      "Na Floresta de Papel, Rá, a raposa de papel kraft, ensina os filhotes a se dobrar enquanto a tesoura enferrujada ronda a clareira. Cada bicho de origami aparece desdobrado com a sequência de dobras indicada por setas nos vincos e um carimbo vermelho na dobra da vez: deslize nas quatro direções, um swipe por dobra, na ordem certa. Dobra errada amassa o papel e rouba tempo do relógio do vento; bicho pronto voa para a prateleira da Rá e devolve segundos. Rajadas avisadas drenam o relógio mais rápido e, nas páginas finais, vincos azuis espelhados pedem o deslize ao contrário da seta. São 8 páginas, da Clareira Kraft à Prateleira da Rá, com quotas de 3 a 5 bichos, sequências de 4 a 13 dobras, estrelas e coleção de origamis.",
      "Deslize na direção da seta de cada vinco, na ordem do carimbo vermelho. Complete a quota de bichos da página antes de o vento acabar e fique de olho nos vincos azuis, que pedem o deslize ao contrário.",
-     "Dobra Certa: Rá, a raposa de papel kraft, dobrando bichos de origami na clareira da Floresta de Papel", True),
+     "Dobra Certa: Rá, a raposa de papel kraft, dobrando bichos de origami na clareira da Floresta de Papel", False),
+
     ("carrinho-ladeira-abaixo", "Carrinho Ladeira Abaixo", "Descida · Freio", "Corrida",
      "Desça a ladeira da feira de cargueira: desvie dos caixotes, freie antes da curva e não derrube as laranjas.",
      "No Reino da Feira, Léo desce a ladeira de bicicleta cargueira com o caixote cheio de laranjas, e Dona Marta grita da barraca para ele não derrubar nenhuma. A bicicleta desce sozinha e ganha velocidade com a ladeira: arrastar para os lados desvia de caixotes, pombos que levantam voo cruzando a rua e carrinhos de feira descendo devagar, e segurar o dedo parado freia, com o mesmo dedo. As curvas fechadas são marcadas no asfalto com chevrons e placa de CURVA, e a rua entorta de verdade: entrar rápido demais derruba laranja do caixote e, passando bem do limite, a cargueira derrapa para a barraca. Frear sempre também não funciona, porque o freio esquenta, perde a força e o relógio da feira fecha antes da chegada de quem desce devagar demais. São 8 ladeiras, da Rua das Flores à Descida da Dona Marta, com meta de laranjas, estrelas e recorde de pontos.",
      "Arraste para os lados para desviar e segure o dedo parado para frear. Leia a placa de CURVA e freie antes da curva fechada, sem segurar o freio o tempo todo: ele esquenta e o relógio da feira não espera.",
      "Carrinho Ladeira Abaixo: Léo descendo a ladeira da feira de bicicleta cargueira com o caixote de laranjas entre as barracas", True),
+
     ("bolha-de-resgate", "Bolha de Resgate", "Flutuação · Resgate", "Habilidade",
      "Infle a bolha em volta da peça afundada e suba até a balsa sem estourar nas vigas do cais e nos ouriços.",
      "No Porto Submerso, peças pesadas afundaram no fundo do porto e Caco, o caranguejo ferreiro, espera na balsa, enquanto Lume, o peixe-lanterna, ilumina o caminho. Segurar o dedo infla uma bolha em volta da peça e ela sobe; soltar murcha e ela desce. Bolha grande demais estoura nas vigas do cais e nos ouriços das paredes, e inflar até o limite também estoura, então subir segurando sem parar dura menos de dois segundos. A borda da bolha fica coral e avisa quando o vão não aceita o tamanho atual: vão largo pede subir devagar cabendo, vão apertado pede ganhar embalo longe, murchar perto e atravessar no embalo. A maré empurra a bolha para os lados, e quanto maior a bolha, mais ela pega a correnteza, com setinhas na água mostrando a direção. São 8 poços, do Cais Velho de 10 metros ao Fundo do Porto de 45, com peças mais pesadas, vãos mais apertados e maré mais forte, pérolas em conchas pelo caminho e estrelas por chegar rápido e coletando.",
      "Segure para inflar a bolha e subir, solte para murchar e descer. Fique de olho na borda coral que avisa que a bolha não cabe no vão, murche para pegar menos maré e chegue à balsa antes de a maré virar.",
-     "Bolha de Resgate: Lume, o peixe-lanterna, iluminando a peça pesada subindo dentro da bolha entre as vigas do cais do Porto Submerso", True),
+     "Bolha de Resgate: Lume, o peixe-lanterna, iluminando a peça pesada subindo dentro da bolha entre as vigas do cais do Porto Submerso", False),
+
     ("torra-nas-prateleiras", "Torra nas Prateleiras", "Pulo · Força", "Habilidade",
      "Carregue o pulo da Torra e solte na força certa para subir as prateleiras do galpão sem cair no chão de zinco.",
      "Na Oficina de Sucata, Torra, a torradeira rápida, quer alcançar a prateleira de cima do galpão, e a Vó Aspira desliza pelo chão de zinco recolhendo os parafusos das prateleiras estreitas. A mira oscila sozinha: apertar trava a mira e carrega a força, com a Torra achatando e tremendo enquanto o medidor enche e os pontinhos do arco aparecem; soltar lança, a torrada estoura e ela pula. Segurar até o fim estoura sozinho na força máxima, que quase sempre passa do ponto e bate nas paredes. Prateleira perto pede força pouca, longe pede força muita, e dos setores altos em diante algumas prateleiras balançam nas correntes, então o pouso tem que ser previsto, não só mirado. Pousar numa das 3 prateleiras mais estreitas do setor rende parafuso para a Vó Aspira, torradas douradas flutuam perto do arco de três pulos e errar por pouco ainda salva: a Torra agarra a borda da prateleira. Cair no chão de zinco encerra. São 8 setores, do Setor dos Pneus à Prateleira de Cima, com mais prateleiras, vãos maiores, prateleiras mais estreitas, balanço mais forte, mira mais rápida e carga mais curta, com estrelas e recorde de pontos.",
      "Aperte para travar a mira e carregar a força, solte para a Torra pular. Leia a distância até a próxima prateleira: perto pede toque curto, longe pede carga longa, e nunca segure até estourar sozinho. Nas prateleiras que balançam, mire onde ela vai estar no pouso.",
-     "Torra nas Prateleiras: Torra, a torradeira rápida, pulando entre prateleiras do galpão de zinco da Oficina de Sucata, com a Vó Aspira recolhendo parafusos no chão", True),
+     "Torra nas Prateleiras: Torra, a torradeira rápida, pulando entre prateleiras do galpão de zinco da Oficina de Sucata, com a Vó Aspira recolhendo parafusos no chão", False),
+
     ("rio-de-papel", "Rio de Papel", "Descida · Desvio", "Habilidade",
      "Desça o rio de papel azul no barquinho dobrado da Garça: desvie das gotas de tinta, remende o casco nas folhas e chegue à foz.",
      "Na Floresta de Papel, a Garça de Papel navega um barquinho dobrado rio abaixo, enquanto formigas de papelão carregam pedaços da margem. O barco desce sozinho e acelera: arrastar para os lados conduz. As gotas de tinta nanquim descem em fileiras com uma brecha que anda de um lado para o outro; encostar mancha o casco, deixa o barco mais pesado e lento, e três manchas desdobram o barco. As folhas coloridas flutuam quase sempre fora da brecha, perto da margem: passar sobre uma remenda uma mancha, ou guarda pontos com o casco limpo. Estrelas de papel valem pontos e estrela de página. Da Página 3 em diante, redemoinhos de papel puxam o barco para o centro deles e pedem compensação no arrastar. Chegar à foz, marcada por bandeirinhas de papel atravessando o rio, fecha a página. São 8 páginas, da Margem Kraft à Foz de Papel, com rio mais longo, descida mais rápida, fileiras mais juntas, brecha mais estreita e redemoinho mais forte, com estrelas e recorde de pontos.",
      "Arraste para os lados para conduzir o barquinho. Leia as fileiras de tinta e escolha a brecha cedo; só desvie para a folha colorida quando o casco estiver manchado, e compense o puxão do redemoinho arrastando para o lado contrário.",
-     "Rio de Papel: a Garça de Papel no barquinho dobrado descendo o rio azul entre margens de origami da Floresta de Papel", True),
+     "Rio de Papel: a Garça de Papel no barquinho dobrado descendo o rio azul entre margens de origami da Floresta de Papel", False),
+
     ("faro-do-tama", "Faro do Tamá", "Faro · Quente e frio", "Habilidade",
      "Fareje o pequi maduro escondido no capim dourado e cave no ponto certo antes de o sol se pôr.",
      "Nos Guardiões do Cerrado, Tamá, o tamanduá-bandeira, fareja o pequi maduro escondido no capim dourado, Ara, a arara-canindé, sobrevoa dando pista da região e Guará, o lobo-guará, guarda a cesta da estação. Arrastar move o focinho e o cheiro aparece em ondinhas saindo dele: ondinhas douradas, maiores e mais rápidas, são o pequi; ondinhas marrons e lentas são o cheiro terroso do cupinzeiro, que também cheira forte e engana quem cava no primeiro cheiro. Do Campo 2 em diante o vento desloca o pico do cheiro para sotavento, então cavar um pouco contra o vento a partir do ponto mais forte acerta. A Ara circula uma região geral deslocada do fruto, boa para escolher o canto do campo, mas cavar embaixo dela erra, e os vaga-lumes juntam na região do pequi conforme escurece. Toque rápido cava no ponto: cavar errado espanta os vaga-lumes, deixa o Tamá ocupado cavando e custa 5 segundos do relógio do pôr do sol. São 8 campos, da Trilha do Pequi ao Último Ipê, com campo maior, mais cupinzeiros, vento mais forte, menos tempo de sol e 2 pequis nos dois últimos, pequi dourado de vez em quando, estrelas e cesta da estação.",
      "Arraste para mover o focinho e toque rápido para cavar. Siga só as ondinhas douradas, ignore o cheiro terroso marrom do cupinzeiro, compense o vento cavando um pouco contra ele e use a Ara só para escolher a região, nunca para cavar embaixo dela.",
-     "Faro do Tamá: Tamá, o tamanduá-bandeira, farejando o capim dourado do cerrado ao pôr do sol, com Ara sobrevoando", True),
+     "Faro do Tamá: Tamá, o tamanduá-bandeira, farejando o capim dourado do cerrado ao pôr do sol, com Ara sobrevoando", False),
+
     ("relojoeiro-da-torre", "Relojoeiro da Torre", "Engrenagens · Hora exata", "Puzzle",
      "Inverta engrenagens de latão para os ponteiros da torre pousarem exatamente na hora do bilhete antes de o sino tocar.",
      "Na oficina da torre de uma cidade pequena, Seu Amaro, relojoeiro de lupa na testa, e a neta Bia, segurando a lamparina, precisam acertar o relógio para a hora marcada no bilhete do cliente, a marca vermelha no mostrador. Tocar numa engrenagem inverte o sentido dela e de todas as ligadas a ela pelas correias. Cada engrenagem tem um peso, o número no cubo: a soma dos pesos com sinal, verde girando a favor do relógio e vermelho contra, é a velocidade dos ponteiros em minutos por batida, mostrada na placa de leitura junto com quantos minutos faltam. A cada batida os ponteiros andam essa velocidade em passos discretos de dente e só travam se pousarem exatamente na hora do bilhete: passar por cima sem pousar não conta, então é preciso escolher a velocidade que divide a distância. O sino é o limite de batidas. Da Torre 3 em diante, algumas torres têm uma engrenagem com dente faltando, que não empurra na batida do pulo, com aviso de quantas batidas faltam para ele. São 8 torres, da Torre da Praça à Torre da Meia-Noite, com 5 a 7 engrenagens, pesos maiores, grafo mais ligado, distância maior e sino mais curto, estrelas por acertar com poucos toques e caderno de horas acertadas.",
      "Toque nas engrenagens para inverter o giro delas e das ligadas. Some os pesos com sinal na placa de leitura e escolha a velocidade que divide os minutos que faltam: pousar exatamente na hora do bilhete trava, passar por cima não conta.",
-     "Relojoeiro da Torre: Seu Amaro e a neta Bia na oficina de engrenagens de latão da torre, com o mostrador grande e o bilhete do cliente", True),
+     "Relojoeiro da Torre: Seu Amaro e a neta Bia na oficina de engrenagens de latão da torre, com o mostrador grande e o bilhete do cliente", False),
+
     ("correio-de-balao", "Correio de Balão", "Balão · Entrega raspando", "Habilidade",
      "Segure para acender o queimador e subir, solte para descer: passe baixo sobre a casa marcada e a encomenda cai sozinha.",
      "Nas vilas de montanha ao amanhecer, a pilota Nina e o cachorro Fumaça, que fareja o vento, entregam encomendas de balão de ar quente. O balão avança sozinho com o vento: segurar a tela acende o queimador e ele sobe, soltar e ele desce devagar, sempre com inércia, então quem joga antecipa em vez de reagir. A casa que espera encomenda tem bandeirinha vermelha, morador acenando do telhado e uma faixa dourada acima dele: passar baixo dentro da faixa solta a encomenda automaticamente, sem mirar nem apertar outro botão. Bater em telhados, torres de igreja, bandos de pássaros, no chão da encosta ou na nuvem gelada do teto encerra o voo, e se as casas marcadas restantes não fecham mais a quota, o voo também acaba. As faixas de altitude têm ventos que aceleram ou freiam o avanço, desenhados como risquinhos correndo no céu e anunciados pelo Fumaça: voar alto pode ser rápido, mas tem pássaro e nuvem gelada; voar baixo entrega, mas raspa nos telhados. Selos colecionáveis ficam fora da rota segura, alto perto do teto ou baixo entre telhados, e colam no álbum da Nina. São 8 vilas, da Vila do Amanhecer à Cidade do Sol Alto, com quota de 3 a 7 entregas, rotas mais longas e rápidas, mais torres e bandos e ventos mais fortes, com estrelas e recorde de pontos.",
      "Segure para subir e solte para descer, antecipando a inércia do balão. Mire a faixa dourada sobre a casa de bandeirinha vermelha, leia o vento da altitude nos risquinhos e nos avisos do Fumaça, e só desvie para o selo quando a quota estiver folgada.",
-     "Correio de Balão: Nina e o cachorro Fumaça no cesto do balão de ar quente sobre as vilas de montanha ao amanhecer", True),
+     "Correio de Balão: Nina e o cachorro Fumaça no cesto do balão de ar quente sobre as vilas de montanha ao amanhecer", False),
+
     ("balde-no-poco", "Balde no Poço", "Pêndulo · Descida", "Habilidade",
      "Desça o balde balançando na corda do poço de pedra: freie o pêndulo na medida, desvie das pedras e chegue à água sem entornar.",
      "No poço de pedra do sítio antigo, Dona Cida desce o balde na corda da roldana para buscar a aliança que caiu, e os sapos moradores do poço comentam da parede enquanto ele balança. O balde desce sozinho pendurado, balançando como pêndulo: deslizar para os lados empurra o balanço. O truque é que o pêndulo se alimenta sem querer, empurrar no ritmo do balanço aumenta a amplitude até bater na parede, então o certo é empurrar contra o movimento para frear, só o tanto que precisa para desviar das pedras salientes que saem das paredes. A corda cresce com a profundidade e o balanço fica mais lento e amplo lá embaixo, e a corda torcendo com o rangido da roldana nunca deixa o balanço morrer sozinho: quem não toca, bate. Batida leve arranha e entorna um pouco, três arranhões e o balde entorna de vez; batida forte entorna na hora. As moedas antigas ficam grudadas na parede logo acima das pedras, então moeda boa pede raspar na pedra e recuar a tempo. Do terceiro poço em diante, faixas de musgo deixam tudo escorregadio: o balanço quase não perde força e o empurrão rende mais. Chegar à água no fundo rende o objeto achado daquele poço, para a coleção. São 8 poços, do Poço da Cida, de 20 metros, ao Poço Fundo da Vó, de 40, com pedras mais salientes e próximas, estrelas e recorde de pontos.",
      "Deslize para os lados para empurrar o balanço, sempre contra o movimento para frear o pêndulo. Desvie das pedras salientes, só raspe na parede pela moeda quando der para recuar, e no musgo empurre metade do que empurraria na pedra seca.",
-     "Balde no Poço: o balde balançando na corda dentro do poço de pedra do sítio, entre pedras salientes e moedas antigas grudadas na parede", True),
+     "Balde no Poço: o balde balançando na corda dentro do poço de pedra do sítio, entre pedras salientes e moedas antigas grudadas na parede", False),
+
     ("biblioteca-da-meia-noite", "Biblioteca da Meia-Noite", "Triagem · Regra que muda", "Habilidade",
      "Deslize cada livro devolvido para a estante certa antes que a pilha tombe, e ouça o sino: a cada badalada a regra de arquivamento muda.",
      "Depois do fechamento, a bibliotecária Dona Iolanda arquiva os devolvidos com o carrinho entre estantes até o teto e luminárias verdes, enquanto o gato Arquivo dorme sobre a pilha. Os livros chegam um a um, cada um com cor de lombada, altura e, mais adiante, faixa dourada. Deslizar para a esquerda ou para a direita manda o livro do topo para a estante daquele lado, e a placa mostra a regra da vez: por cor, por altura ou pela faixa. O truque é o sino da meia-noite: a cada tantos livros arquivados ele toca e troca a regra, então quem desliza no automático, seguindo a regra anterior, erra logo depois do sino. Livro na estante errada volta para o fim da pilha, custa tempo e acelera a chegada dos próximos. Se a pilha passar de 7 livros, ela tomba, acorda o Arquivo e a rodada acaba. Arquivar a quota da sala antes de tombar rende o carimbo da sala para a caderneta. São 8 salas, da Sala de Leitura, com 18 livros, à Biblioteca Inteira, com 34, com chegada cada vez mais rápida, sino mais frequente e a regra da faixa entrando da quarta sala em diante, estrelas por sala e recorde de pontos.",
      "Deslize para a esquerda ou para a direita para arquivar o livro do topo na estante certa, lendo a placa da regra antes de cada sino. Depois que o sino tocar, confira a regra nova antes de deslizar: o erro clássico é continuar na regra antiga. Não deixe a pilha passar de 7 livros.",
      "Biblioteca da Meia-Noite: Dona Iolanda arquivando livros devolvidos entre estantes altas e luminárias verdes, o gato Arquivo dormindo na pilha", True),
+
     ("nascente-do-ipe", "Nascente do Ipê", "Canaletas · Água", "Puzzle",
      "Gire os trechos de canaleta de argila e leve a água da nascente até a raiz do ipê antes que o sol seque tudo.",
      "No cerrado, a nascente brota entre pedras e o ipê espera água na raiz. Guará, Tamá e Ara acompanham da margem enquanto você gira, com um toque, cada trecho de canaleta de argila. A água avança em azul pelos trechos ligados à nascente, então o caminho se lê na tela: onde o azul para, é onde a canaleta está virada para o lado errado. Fechou o caminho, segure a ligação por um instante e a água chega à raiz e o ipê floresce. Os desvios em T regam mudinhas pelo caminho e rendem estrela, mas cada desvio pede giros a mais, e o sol é o relógio: trilhas de 50 a 62 segundos, com caminho novo gerado a cada rodada. São 8 trilhas, estrelas de 1 a 3, coleção de sementes, recorde de pontos e revanche em um toque.",
      "Toque num trecho de canaleta para girá-lo 90 graus. Siga o azul da água para achar onde o caminho quebra, feche a ligação da nascente até a raiz e mantenha por um instante. Desvios em T regam mudinhas e valem estrela, se o sol deixar.",
      "Nascente do Ipê: canaletas de argila no cerrado levando a água azul da nascente até a raiz do ipê florido, com Guará, Tamá e Ara na margem", True),
+
     ("primeva", "PRIMEVA — Caçador de Essências", "Action RPG · Captura e transformação", "Ação",
      "Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.",
      "Você é Naiá, caçadora de essências em Auré. Entre em hunts na Floresta Ancestral de Virel, nas Cavernas de Oco Fundo e nas Ruínas Corrompidas de Sarrath, lure grupos de Primevas, enfraqueça cada criatura até a exaustão e sele a essência dela com a orbe de captura, sem parar o combate. Capturar desbloqueia a forma da fera: ataque próprio, três habilidades e um jeito diferente de lutar, com até três formas equipadas para alternar na hunt. São 18 Primevas colecionáveis em cinco raridades, elites, um chefe corrompido pela Cinza por região, bestiário com habitat e habilidades, e progresso salvo entre sessões. Jogue deitado, com joystick e botões de habilidade, ou no computador com WASD e teclas 1, 2 e 3.",
      "Mova com o joystick virtual ou WASD; o ataque é automático no inimigo próximo. Use as três habilidades nos botões à direita ou nas teclas 1, 2 e 3, troque de forma nos retratos ou com Q, e deixe a captura automática selar as Primevas exaustas, ou capture na mão com E.",
      "PRIMEVA: Naiá caçando Primevas na Floresta Ancestral de Virel, orbe de captura no ar", True),
+
+]
+
+# Vitrine da home: só os mais interessantes, nesta ordem (PRIMEVA primeiro).
+# O booleano de destaque em JOGOS acompanha esta lista; a ordem manda aqui.
+DESTAQUES_SLUGS = [
+    "primeva",
+    "xeque-na-nuvem",
+    "ponte-de-papel",
+    "sobrevivente-de-ondas",
+    "elevador-lotado",
+    "abelha-da-manha",
+    "nascente-do-ipe",
+    "biblioteca-da-meia-noite",
+    "leilao-da-xepa",
+    "carrinho-ladeira-abaixo",
 ]
 
 CATEGORIAS = []
@@ -567,7 +634,8 @@ def gerar_home():
             ],
         },
     ]
-    destaques = [j for j in JOGOS if j[8]]
+    por_slug = {j[0]: j for j in JOGOS}
+    destaques = [por_slug[slug] for slug in DESTAQUES_SLUGS]
     filtros = "\n".join(
         [f'        <button class="filtro" type="button" data-categoria="todos" aria-pressed="true">Todos</button>']
         + [
@@ -597,7 +665,7 @@ def gerar_home():
 <section id="destaques" aria-labelledby="titulo-destaques">
   <div class="wrap">
     <h2 class="secao-titulo" id="titulo-destaques">Destaques</h2>
-    <p class="secao-sub">Para começar agora: empilhar, fundir frutas, sobreviver a ondas, jogar xadrez com truques, seguir o ritmo e disputar a arena.</p>
+    <p class="secao-sub">Dez para começar: o PRIMEVA na frente, xadrez com truques, ponte desenhada à mão, ondas de papel, elevador lotado e os mais refinados do catálogo. O resto está logo abaixo.</p>
     <div class="grade destaques">
 """
     pagina += "\n".join(card(j, "") for j in destaques)
