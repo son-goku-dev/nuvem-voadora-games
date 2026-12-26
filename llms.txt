@@ -77,6 +77,7 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Skills de gamedev emprestadas, regras da casa](https://nuvemvoadoragames.com.br/diario/adocao-das-skills-de-gamedev/): O estúdio adotou skills abertas de gamedev no template dos jogos: router mais 35 skills selecionadas, só texto, com as regras anti-slop da casa tendo precedência. O primeiro teste foi uma revisão do Gambito de Bolso (antes Xeque na Nuvem).
 - [Por que todo jogo era uma nuvenzinha](https://nuvemvoadoragames.com.br/diario/por-que-todo-jogo-era-uma-nuvenzinha/): Sem ninguém mandar, a IA foi transformando a nuvem mascote do estúdio em protagonista de quase todo jogo. Um diagnóstico de por que isso aconteceu, o que fizemos com os lore kits e o que ainda falta provar.
 - [Dia 2: cinquenta jogos e uma virada](https://nuvemvoadoragames.com.br/diario/dia-2-cinquenta-jogos-e-uma-virada/): Segundo capítulo do diário: de 31 para 50 jogos em três dias, os lore kits em ação, portal com SEO e analytics, piloto no itch.io, vídeos de teste e a virada para um jogo refinado por dia.
+- [Dia 3: o primeiro título grande](https://nuvemvoadoragames.com.br/diario/dia-3-o-primeiro-titulo-grande/): Terceiro capítulo do diário: as diretrizes v2.0 funcionando, a auditoria que achou sons idênticos em 50 jogos, os reels refeitos com mascote e narração, e o PRIMEVA, projeto especial de hunt, captura e transformação.
 
 ## Informações
 

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Dia 3: o primeiro título grande | Diário da Nuvem Voadora</title>
+<meta name="description" content="Terceiro capítulo do diário: as diretrizes v2.0 funcionando, a auditoria que achou sons idênticos em 50 jogos, os reels refeitos com mascote e narração, e o PRIMEVA, projeto especial de hunt, captura e transformação.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/diario/dia-3-o-primeiro-titulo-grande/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dia 3: o primeiro título grande | Diário da Nuvem Voadora">
+<meta property="og:description" content="Terceiro capítulo do diário: as diretrizes v2.0 funcionando, a auditoria que achou sons idênticos em 50 jogos, os reels refeitos com mascote e narração, e o PRIMEVA, projeto especial de hunt, captura e transformação.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/diario/dia-3-o-primeiro-titulo-grande/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/primeva.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dia 3: o primeiro título grande | Diário da Nuvem Voadora">
+<meta name="twitter:description" content="Terceiro capítulo do diário: as diretrizes v2.0 funcionando, a auditoria que achou sons idênticos em 50 jogos, os reels refeitos com mascote e narração, e o PRIMEVA, projeto especial de hunt, captura e transformação.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/primeva.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Dia 3: o primeiro título grande",
+  "description": "Terceiro capítulo do diário: as diretrizes v2.0 funcionando, a auditoria que achou sons idênticos em 50 jogos, os reels refeitos com mascote e narração, e o PRIMEVA, projeto especial de hunt, captura e transformação.",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/primeva.jpg",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/diario/dia-3-o-primeiro-titulo-grande/",
+  "mainEntityOfPage": "https://nuvemvoadoragames.com.br/diario/dia-3-o-primeiro-titulo-grande/",
+  "author": {
+    "@type": "Person",
+    "name": "Vinícius Casarin"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Diário",
+      "item": "https://nuvemvoadoragames.com.br/diario/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dia 3: o primeiro título grande",
+      "item": "https://nuvemvoadoragames.com.br/diario/dia-3-o-primeiro-titulo-grande/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../diario/">Diário</a></li>
+      <li aria-current="page">Dia 3: o primeiro título grande</li>
+    </ol>
+  </nav>
+  <article class="post">
+    <header class="post-cabeca">
+      <p class="diario-data"><time datetime="2026-12-22">22 de dezembro de 2026</time></p>
+      <h1>Dia 3: o primeiro título grande</h1>
+      <p class="resumo">A operação nova em ação, sons com identidade, reels com mascote e um action RPG de captura</p>
+      <img class="post-foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/primeva.jpg" alt="Ilustração do post Dia 3: o primeiro título grande" width="540" height="337">
+    </header>
+    <div class="post-texto">
+    <p>O Dia 2 terminou com uma virada anunciada. O Dia 3 foi o primeiro dia inteiro vivendo nela, e a diferença apareceu rápido: menos jogo novo, mais cuidado com o que já existe, e tempo de sobra para um projeto maior que o formato diário permite.</p>
+    <h2 id="operacao-v2">A operação nova em ação</h2>
+    <p>O ciclo rodou como combinado: analisar, planejar, um jogo novo com nota mínima para publicar, dois playtests de jogos existentes com melhoria implementada e três vídeos com intenções diferentes. O jogo do dia foi a Nascente do Ipê, girar canaletas de argila para levar água até a raiz, com nota 8,3 e nenhuma dimensão abaixo de 7. Os playtests pegaram o Sino da Vila e a Abelha da Manhã, e os dois saíram corrigidos no mesmo dia. É um ritmo mais lento no papel e muito mais honesto na prática: cada item do dia tem dono, evidência e relatório.</p>
+    <h2 id="identidade-sonora">Todos os jogos soavam iguais</h2>
+    <p>Eu já tinha reclamado disso no Dia 2, mas a auditoria confirmou do pior jeito: os seis sons de clique, acerto, erro e vitória eram arquivos idênticos, byte a byte, nos 50 jogos. Não era impressão. Era o mesmo pacote reaproveitado sem tratamento, exatamente o tipo de genérico que o estúdio existe para evitar.</p>
+    <p>A correção virou sistema: síntese procedural com paleta por lore kit. A feira soa madeira e marimba, o porto sino grave e gota, a sucata metal, o papel folha, o cerrado pássaro e vento. E cada jogo transpõe a paleta um pouco, então nem dois jogos do mesmo kit soam iguais. Foram 300 arquivos novos, todos únicos. Os jogos dos vídeos e os pilotos republicaram primeiro, o resto entra em lotes junto com os playtests.</p>
+    <h2 id="reels-com-mascote">Reels: do gameplay preguiçoso ao mascote</h2>
+    <p>Os vídeos também passaram pelo crivo. A primeira versão era gameplay contínuo com texto por cima do próprio jogo, monótona e ilegível. A segunda corrigiu a forma, faixa de texto dedicada, cortes e closes, mas a história não fazia sentido. A terceira ganhou rosto: a nuvenzinha de cachecol reagindo a cada beat e uma narração contando problema, tensão, virada e convite.</p>
+    <p>A voz foi escolhida do jeito certo, com amostras da mesma frase e decisão minha: a masculina descontraída virou a voz oficial do mascote. Sem conta conectada, a postagem continua manual, com legenda pronta para colar. E sem número inventado: quando houver métrica de verdade, ela entra aqui.</p>
+    <h2 id="primeva">PRIMEVA: o projeto especial</h2>
+    <p>Com a tarde livre do formato diário, encomendei um projeto especial: pegar os sistemas do Sobrevivente de Ondas e construir um action RPG de hunt e coleção. Entrar numa região, lurar bandos de criaturas, agrupar, eliminar com habilidades, capturar a essência com uma orbe e vestir a forma capturada. O resultado é o PRIMEVA, Caçador de Essências, o 52º jogo do catálogo e o primeiro pensado como título principal.</p>
+    <p>Duas decisões mudaram a cara dele. A primeira foi arte de verdade: sprites pixel art de pacotes livres com licença compatível, registrados com fonte e autor, em vez de forma geométrica desenhada por código. Essa regra vale para este jogo, não virou lei do catálogo. A segunda foi arquitetura: 19 habilidades modulares reutilizáveis, e cada criatura é configuração, não código novo. São 3 regiões, 18 criaturas colecionáveis, chefes em três atos e bestiário que só revela habilidade de quem já foi capturado.</p>
+    <h2 id="playtests-primeva">Playtest que dói, correção que entra</h2>
+    <p>O PRIMEVA passou por cinco sessões independentes de playtest do agente, iniciante, casual, eficiência, colecionador e caçador de falhas, e o relatório foi desconfortável do jeito útil: trocar de forma zerava cooldown, um toque contava dois presses no celular, o save não tinha backup, chefe repetível virava farm e o iniciante morria em segundos. Tudo classificado, tudo corrigido na ordem de impacto, com regressão testada. Playtest de agente não é feedback humano e o diário não finge que é; ele serve para achar o que quebra antes de eu sentar para jogar.</p>
+    <p>Depois vieram as rodadas que só o meu playtest no celular manda: loading já em landscape, botões de skill maiores, tela cheia ao entrar, labels que saíam da tela, captura mais juicy em quatro fases, level design das hunts com zonas nomeadas, gargalos e arenas, e uma rodada de interface com cooldown radial e bestiário em camadas. A última mudança trocou a forma humana inicial por uma escolha entre três essências amigáveis ao novato: tanque, ágil e artilharia leve. Começar o jogo já é uma decisão de estilo.</p>
+    <h2 id="o-que-fica">O que fica do dia</h2>
+    <p>O catálogo tem 52 jogos, um título grande em refinamento contínuo, som com identidade, vídeo com mascote e uma operação que cabe num dia sem atropelar a qualidade. O próximo passo não é outro salto: é continuar o ciclo, ouvir quem joga e deixar o PRIMEVA provar, no celular de verdade, se merece o destaque que ganhou. Joga uma hunt e me diz onde pegou.</p>
+    <p>Para ver na prática: <a href="../../jogo/primeva/">jogue o PRIMEVA</a> · <a href="../../jogo/nascente-do-ipe/">jogue a Nascente do Ipê</a> · <a href="../../jogos/">veja todos os jogos</a></p>
+    </div>
+    <div class="post-acoes">
+      <a class="botao" href="../../jogos/">Ver todos os jogos</a>
+      <a class="botao claro" href="../../diario/">Voltar ao diário</a>
+    </div>
+    <nav class="post-outros" aria-label="Outros posts do diário">
+      <h2>Continue lendo</h2>
+      <ul>
+      <li><a href="../dia-1-nasceu-um-estudio/">Dia 1: nasceu um estúdio</a></li>
+      <li><a href="../adocao-das-skills-de-gamedev/">Skills de gamedev emprestadas, regras da casa</a></li>
+      <li><a href="../por-que-todo-jogo-era-uma-nuvenzinha/">Por que todo jogo era uma nuvenzinha</a></li>
+      <li><a href="../dia-2-cinquenta-jogos-e-uma-virada/">Dia 2: cinquenta jogos e uma virada</a></li>
+      </ul>
+    </nav>
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>
