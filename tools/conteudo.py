@@ -808,6 +808,29 @@ GUIAS = {
         ],
     ),
 }
+# Créditos de assets por jogo (autor, asset, licença, link) — seção na página
+# interna do jogo. Fonte: CREDITS.md/ASSETS.md do projeto do jogo.
+CREDITOS = {
+    "primeva": [
+        ("Calciumtrice", "Animated Ranger, Slime, Skeleton, Orcs, Goblins, Rat and Bat, Statue, Warrior, Wizard", "CC-BY 3.0", "https://opengameart.org/users/calciumtrice"),
+        ("Calciumtrice", "Deer (Mãe-Copa e O Silêncio Verde)", "CC-BY 3.0", "https://opengameart.org/content/deer"),
+        ("MoikMellah", "Animated Birds 32x32 (Corvo-de-Cinza)", "CC0", "https://opengameart.org/content/animated-birds-32x32"),
+        ("Lord_Troli", "2D Firefly Pixleart (Vagalume-Rei)", "OGA-BY 4.0", "https://opengameart.org/content/2d-firefly-pixleart"),
+        ("ARoachIFoundOnMyPillow", "Fish DB32, enguia (Enguia-de-Vidro)", "CC0", "https://opengameart.org/content/fish-db32"),
+        ("Blind Harpy Gamedev", "Worm pixel 48x48 (Verme-do-Abismo)", "CC-BY 3.0", "https://opengameart.org/content/worm-pixel-48x48"),
+        ("Blind Harpy Gamedev", "Meca Dog (Ferrugem-Viva)", "CC0", "https://opengameart.org/content/meca-dog"),
+        ("devnewton", "Tatou (Casca-de-Pedra)", "OGA-BY 3.0", "https://opengameart.org/content/tatou"),
+        ("patvanmackelberg", "Wolf Pack 32x32 (Onça-de-Névoa)", "CC0", "https://opengameart.org/content/wolf-pack-32x32-walking-wolf-animation"),
+        ("Reemax", "Giant Spider 32x32 (Aranha-Cristal)", "CC-BY 3.0", "https://opengameart.org/content/giant-spider-32x32"),
+        ("NettySvit", "Plant and Mushroom Enemies (Raiz-Rasteira, Língua-de-Sino)", "CC0", "https://opengameart.org/content/plant-and-mushroom-enemies-charset-and-battlers"),
+        ("takeshi", "Flame creature (Forja-Faminta)", "CC0", "https://opengameart.org/content/flame-creature"),
+        ("Kenney", "Roguelike/RPG pack (tiles e props das 3 regiões)", "CC0", "https://opengameart.org/content/roguelikerpg-pack-1700-tiles"),
+        ("Henrique Lazarini (7Soul1)", "496 pixel art icons (ícones de habilidade)", "CC0", "https://opengameart.org/content/496-pixel-art-icons-for-medievalfantasy-rpg"),
+        ("CodeManu", "Free Pixel Effects Pack (efeitos)", "CC0", "https://opengameart.org/content/free-pixel-effects-pack"),
+        ("yiannisd", "Energy Ball (orbe de essência)", "CC-BY 3.0", "https://opengameart.org/content/energy-ball"),
+        ("Rodrigo Fuenzalida", "Fonte Titan One (títulos e botões)", "SIL OFL 1.1", "https://fonts.google.com/specimen/Titan+One"),
+    ],
+}
 # Diário do estúdio: slug, título, subtítulo, descrição, imagem (slug do jogo
 # cuja thumb ilustra o post), corpo em blocos (h2, p), (h2, p, âncora) ou (p,)
 # URLs antigas de posts fundidos: slug antigo -> (âncora no post novo, título antigo)
@@ -953,6 +976,9 @@ POSTS = [
             ("h2", "Playtest que dói, correção que entra", "playtests-primeva"),
             ("p", "O PRIMEVA passou por cinco sessões independentes de playtest do agente, iniciante, casual, eficiência, colecionador e caçador de falhas, e o relatório foi desconfortável do jeito útil: trocar de forma zerava cooldown, um toque contava dois presses no celular, o save não tinha backup, chefe repetível virava farm e o iniciante morria em segundos. Tudo classificado, tudo corrigido na ordem de impacto, com regressão testada. Playtest de agente não é feedback humano e o diário não finge que é; ele serve para achar o que quebra antes de eu sentar para jogar."),
             ("p", "Depois vieram as rodadas que só o meu playtest no celular manda: loading já em landscape, botões de skill maiores, tela cheia ao entrar, labels que saíam da tela, captura mais juicy em quatro fases, level design das hunts com zonas nomeadas, gargalos e arenas, e uma rodada de interface com cooldown radial e bestiário em camadas. A última mudança trocou a forma humana inicial por uma escolha entre três essências amigáveis ao novato: tanque, ágil e artilharia leve. Começar o jogo já é uma decisão de estilo."),
+            ("h2", "Crédito a quem fez a arte", "creditos-primeva"),
+            ("p", "Asset livre não é asset sem autor. O PRIMEVA usa sprites, tiles, ícones e efeitos de artistas do OpenGameArt, com licenças CC0, CC-BY e OGA-BY, e cada um está creditado com nome, asset, licença e link: na tela de Créditos dentro do jogo, tocando num item você abre a página do autor, e na página do PRIMEVA aqui no portal, na seção de créditos. O núcleo das criaturas é do Calciumtrice, os tiles são do Kenney, e tem ainda MoikMellah, Lord_Troli, Blind Harpy Gamedev, devnewton, Reemax, NettySvit e mais gente boa. Os sprites foram recortados e recoloridos para caber no jogo, e isso também está registrado. Se algum pack desses te servir, o link está lá para você baixar da fonte."),
+            ("links", "Os créditos completos:", [("créditos na página do PRIMEVA", "../../jogo/primeva/#creditos"), ("jogue e abra a aba Créditos", "../../jogo/primeva/")]),
             ("h2", "O que fica do dia", "o-que-fica"),
             ("p", "O catálogo tem 52 jogos, um título grande em refinamento contínuo, som com identidade, vídeo com mascote e uma operação que cabe num dia sem atropelar a qualidade. O próximo passo não é outro salto: é continuar o ciclo, ouvir quem joga e deixar o PRIMEVA provar, no celular de verdade, se merece o destaque que ganhou. Joga uma hunt e me diz onde pegou."),
             ("links", "Para ver na prática:", [("jogue o PRIMEVA", "../../jogo/primeva/"), ("jogue a Nascente do Ipê", "../../jogo/nascente-do-ipe/"), ("veja todos os jogos", "../../jogos/")]),

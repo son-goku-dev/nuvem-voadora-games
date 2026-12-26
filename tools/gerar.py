@@ -12,7 +12,7 @@ import sys
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from conteudo import CATEGORIA_INFO, GUIAS, POSTS, REDIRECTS_POSTS  # noqa: E402
+from conteudo import CATEGORIA_INFO, CREDITOS, GUIAS, POSTS, REDIRECTS_POSTS  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMINIO = "https://nuvemvoadoragames.com.br"
@@ -710,6 +710,18 @@ def gerar_jogo(jogo):
         ],
     })
     rel = relacionados(jogo)
+    creditos_html = ""
+    if slug in CREDITOS:
+        itens = "\n".join(
+            f'      <li><a href="{esc(link)}" target="_blank" rel="noopener">{esc(autor)}</a> — {esc(asset)} ({esc(licenca)})</li>'
+            for autor, asset, licenca, link in CREDITOS[slug]
+        )
+        creditos_html = f"""    <h2 id="creditos">Créditos dos assets</h2>
+    <p>Arte de terceiros com licença livre, recortada e recolorida para o jogo. Os mesmos créditos estão na tela de Créditos dentro do jogo, com link para a página de cada autor. Som e design são próprios do estúdio.</p>
+    <ul class="dicas">
+{itens}
+    </ul>
+"""
     dicas_html = "\n".join(f"      <li>{esc(d)}</li>" for d in dicas)
     faq_html = "\n".join(
         f"      <details><summary>{esc(pergunta)}</summary><p>{esc(resposta)}</p></details>"
@@ -770,7 +782,7 @@ def gerar_jogo(jogo):
     <div class="faq">
 {faq_html}
     </div>
-    <h2>Grátis e sem instalar</h2>
+{creditos_html}    <h2>Grátis e sem instalar</h2>
     <p>{esc(nome)} é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
   </article>
 </div>
