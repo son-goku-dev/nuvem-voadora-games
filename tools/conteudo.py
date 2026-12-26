@@ -805,6 +805,22 @@ GUIAS = {
             ("Mancha de Tinta é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro."),
         ],
     ),
+"semaforo-do-cruzamento": (
+        [
+            "Verde longo demais também mata: a fila do outro lado buzina, a impaciência sobe e o quarteirão trava sem ninguém bater. Alterne antes de a barra passar da metade.",
+            "Olhe a caixa, não o botão: só troque quando o último carro do fluxo atual já saiu do meio do cruzamento. Ônibus e caminhão levam um tempo a mais para limpar a caixa.",
+            "A demanda vem em ondas: um eixo aperta enquanto o outro folga. Quem lê qual lado está enchendo troca na hora certa; quem troca no relógio perde para a onda.",
+            "Ambulância na fila é prioridade: ela enche a impaciência depressa enquanto espera, mas rende 40 pontos ao passar. Vale antecipar a troca por ela.",
+            "Quase-acidente vale +15, mas é o ponto mais caro do jogo: ele só aparece quando os dois fluxos se cruzam por um palmo. Cace o quase só com a barra baixa.",
+        ],
+        [
+            ("Como joga Semáforo do Cruzamento?", "Você é o guarda da esquina. Toque em qualquer lugar da tela para trocar quem tem verde, norte-sul ou leste-oeste, passando pelo amarelo. Escoe a meta de veículos de cada cruzamento sem batida e sem deixar a impaciência lotar. São 8 cruzamentos, da Esquina da Padaria ao Réveillon na Esquina."),
+            ("O que acontece se eu trocar na hora errada?", "Se ainda houver veículo no meio do cruzamento, o outro fluxo entra e pode bater: o turno acaba. Se os dois passarem por um palmo, é quase-acidente e vale +15 pontos."),
+            ("Por que a barra de impaciência sobe?", "Fila parada buzina. Quanto mais veículos esperando, mais rápido a barra enche; ambulância esperando enche ainda mais depressa. Se lotar, o quarteirão trava e o turno acaba."),
+            ("Por que os carros parecem 3D?", "Eles são desenhados em sprite stacking: fatias empilhadas que giram com o rumo do veículo, técnica de pixel art fake-3D. É o primeiro jogo do estúdio a usar a técnica, inclusive nos prédios e árvores."),
+            ("Semáforo do Cruzamento é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
+        ],
+    ),
     "primeva": (
         [
             "Lure antes de bater: passe correndo por dois ou três grupos e junte todo mundo num canto aberto. Habilidade em área rende o dobro com a manada agrupada, e o risco é o preço da eficiência.",

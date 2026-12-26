@@ -428,6 +428,13 @@ JOGOS = [
      "Toque num pote de tinta (ou numa casa da página) para carimbar aquela cor. A mancha troca de cor e engole os vizinhos da cor nova. Tinja a página inteira antes de acabarem as carimbadas.",
      "Mancha de Tinta: a página colorida da floresta de papel sendo tingida pela mancha, com os potes de tinta embaixo", False),
 
+("semaforo-do-cruzamento", "Semáforo do Cruzamento", "Trânsito · Um toque", "Habilidade",
+     "Um toque troca quem tem verde no cruzamento do bairro. Escoe o pico sem batida e sem travar o quarteirão.",
+     "Você é o guarda da esquina em horário de pico. Carros, ônibus, caminhões e motos chegam dos quatro lados em ondas de demanda, alguns virando à direita, e um toque seu troca quem tem verde: norte-sul ou leste-oeste. Fila parada buzina e enche a barra de impaciência; se ela lotar, o quarteirão trava. Trocar com veículo ainda no meio do cruzamento chama o outro fluxo para cima dele e o quase-acidente vira batida, mas quase-acidente também vale ponto para quem tem coragem. Ônibus e caminhão demoram para sair do lugar, moto é rápida e impaciente, e ambulância esperando enche a barra depressa. São 8 cruzamentos, da Esquina da Padaria ao Réveillon na Esquina, com meta de veículos escoados, estrelas pelo pico de impaciência e recorde de pontos. Os veículos são desenhados em sprite stacking, fatias empilhadas que giram como fake-3D nas curvas.",
+     "Toque em qualquer lugar para trocar quem tem verde. Espere o cruzamento esvaziar antes de chamar o outro fluxo, mas não deixe a fila buzinar demais: impaciência cheia trava o quarteirão.",
+     "Semáforo do Cruzamento: guarda da esquina comandando o pico, ônibus e carros esperando o verde nos quatro lados",
+     False),
+
     ("primeva", "PRIMEVA — Caçador de Essências", "Action RPG · Captura e transformação", "Ação",
      "Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.",
      "Você é Naiá, caçadora de essências em Auré. Entre em hunts na Floresta Ancestral de Virel, nas Cavernas de Oco Fundo e nas Ruínas Corrompidas de Sarrath, lure grupos de Primevas, enfraqueça cada criatura até a exaustão e sele a essência dela com a orbe de captura, sem parar o combate. Capturar desbloqueia a forma da fera: ataque próprio, três habilidades e um jeito diferente de lutar, com até três formas equipadas para alternar na hunt. São 18 Primevas colecionáveis em cinco raridades, elites, um chefe corrompido pela Cinza por região, bestiário com habitat e habilidades, e progresso salvo entre sessões. Jogue deitado, com joystick e botões de habilidade, ou no computador com WASD e teclas 1, 2 e 3.",
