@@ -821,6 +821,21 @@ GUIAS = {
             ("Semáforo do Cruzamento é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
         ],
     ),
+    "troco-da-barraca": (
+        [
+            "Conte de baixo para cima: em vez de subtrair, some da conta até a nota. Conta de R$ 12,75 pagando com R$ 20: faltam 25c para 13, R$ 2 para 15, R$ 5 para 20. O troco é R$ 7,25, montado na ordem em que você pensou.",
+            "Guarde as moedas pequenas. A caixa tem estoque por denominação e o próximo troco pode pedir os 25c que você gastou à toa. Se a caixa secar, o Seu Zé troca uma nota, mas não conte com ele.",
+            "Troco enxuto vale +50: montar com o menor número de peças, geralmente da maior denominação para a menor, paga o bônus e preserva o estoque miúdo.",
+            "Errar não encerra a rodada, mas custa 3 segundos de paciência e o combo. Com a barra no vermelho, confira a soma montada antes de entregar: a pressa sai mais cara que a conta.",
+        ],
+        [
+            ("Como joga Troco da Barraca?", "O freguês paga com nota grande e a placa mostra a conta e quanto ele pagou. Toque nas cédulas e moedas para montar o troco exato e toque em ENTREGAR, antes de a paciência acabar. São 8 ruas de feira, com meta de 6 a 10 fregueses por rua."),
+            ("O que é o troco enxuto?", "É montar o troco com o menor número de peças possível. Vale 50 pontos de bônus e ainda preserva as moedas pequenas da caixa para os próximos fregueses."),
+            ("Por que uma denominação fica cinza?", "Porque acabou na caixa. O estoque é limitado e a nota do freguês só entra na caixa quando o troco sai certo. Se faltar troco miúdo, o Seu Zé troca uma nota grande por moedas."),
+            ("O que acontece se eu errar o troco?", "A Dona Marta avisa se faltou ou passou, o freguês perde 3 segundos de paciência e o combo zera. Se três fregueses desistirem da fila, a barraca fecha e a rua recomeça."),
+            ("Troco da Barraca é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
+        ],
+    ),
     "primeva": (
         [
             "Lure antes de bater: passe correndo por dois ou três grupos e junte todo mundo num canto aberto. Habilidade em área rende o dobro com a manada agrupada, e o risco é o preço da eficiência.",

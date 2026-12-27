@@ -435,6 +435,13 @@ JOGOS = [
      "Semáforo do Cruzamento: guarda da esquina comandando o pico, ônibus e carros esperando o verde nos quatro lados",
      False),
 
+    ("troco-da-barraca", "Troco da Barraca", "Conta de cabeça · Feira", "Puzzle",
+     "Monte o troco exato da Dona Marta com as cédulas e moedas da caixa, antes que a fila desista.",
+     "Na barraca de pastel da Dona Marta, cada freguês paga com nota grande e espera o troco. A placa de papel pardo mostra a conta e quanto ele pagou: nas duas primeiras ruas ela também mostra o troco, depois é conta de cabeça. Toque nas cédulas e moedas da grade para montar o valor exato e entregue. A caixa tem estoque limitado por denominação, então gastar as moedas pequenas à toa deixa o próximo troco difícil, e a nota do freguês só entra na caixa quando o troco sai certo. Montar com o menor número de peças rende bônus de troco enxuto, errar custa paciência e quebra o combo, e três desistências fecham a barraca. São 8 ruas de feira, da Rua das Flores à Feira de Natal, com meta de 6 a 10 fregueses, estrelas e recorde de pontos. O pombo ladrão de pastel vigia tudo do toldo.",
+     "Leia a conta e a nota na placa, ache o troco de cabeça e toque nas cédulas e moedas para montar o valor exato. Guarde as moedas pequenas: a caixa tem estoque e o próximo freguês pode precisar delas.",
+     "Troco da Barraca: Dona Marta de lenço vermelho na barraca de pastel, freguês estendendo a nota e a placa com a conta",
+     False),
+
     ("primeva", "PRIMEVA — Caçador de Essências", "Action RPG · Captura e transformação", "Ação",
      "Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.",
      "Você é Naiá, caçadora de essências em Auré. Entre em hunts na Floresta Ancestral de Virel, nas Cavernas de Oco Fundo e nas Ruínas Corrompidas de Sarrath, lure grupos de Primevas, enfraqueça cada criatura até a exaustão e sele a essência dela com a orbe de captura, sem parar o combate. Capturar desbloqueia a forma da fera: ataque próprio, três habilidades e um jeito diferente de lutar, com até três formas equipadas para alternar na hunt. São 18 Primevas colecionáveis em cinco raridades, elites, um chefe corrompido pela Cinza por região, bestiário com habitat e habilidades, e progresso salvo entre sessões. Jogue deitado, com joystick e botões de habilidade, ou no computador com WASD e teclas 1, 2 e 3.",

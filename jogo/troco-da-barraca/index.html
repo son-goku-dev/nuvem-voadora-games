@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+window.nuvemEvento = function (nome, dados) {
+  var evento = {event: nome};
+  if (dados) { for (var k in dados) { evento[k] = dados[k]; } }
+  window.dataLayer.push(evento);
+};
+(function () {
+  var CHAVE = 'nv-consentimento-analytics';
+  var carregado = false;
+  function escolha() {
+    try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+  function carregarGTM() {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NF4V6H4D';
+    document.head.appendChild(s);
+  }
+  function fecharBanner() {
+    var b = document.getElementById('nv-consentimento');
+    if (b) b.remove();
+  }
+  function decidir(aceito) {
+    try { window.localStorage.setItem(CHAVE, aceito ? 'aceito' : 'recusado'); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': aceito ? 'granted' : 'denied'
+    });
+    if (aceito) carregarGTM();
+    fecharBanner();
+  }
+  function mostrarBanner() {
+    if (document.getElementById('nv-consentimento')) return;
+    var banner = document.createElement('div');
+    banner.id = 'nv-consentimento';
+    banner.className = 'nv-consentimento';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Consentimento de cookies de medição');
+    banner.innerHTML =
+      '<p>A gente usa cookies de medição para saber quais jogos o pessoal joga ' +
+      'e melhorar o portal. Nada de anúncio, nada vendido.</p>' +
+      '<div class="nv-consentimento-acoes">' +
+      '<button type="button" class="botao" data-consentimento="aceitar">Aceitar</button>' +
+      '<button type="button" class="botao claro" data-consentimento="recusar">Agora não</button>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consentimento="aceitar"]')
+      .addEventListener('click', function () { decidir(true); });
+    banner.querySelector('[data-consentimento="recusar"]')
+      .addEventListener('click', function () { decidir(false); });
+  }
+  window.nuvemReverConsentimento = mostrarBanner;
+  if (escolha() === 'aceito') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    carregarGTM();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!escolha()) mostrarBanner();
+    var rever = document.querySelectorAll('[data-rever-consentimento]');
+    for (var i = 0; i < rever.length; i++) {
+      rever[i].addEventListener('click', mostrarBanner);
+    }
+  });
+})();
+</script>
+
+<title>Troco da Barraca — jogar grátis online | Nuvem Voadora Games</title>
+<meta name="description" content="Jogue Troco da Barraca grátis no navegador, sem instalar. Monte o troco exato da Dona Marta com as cédulas e moedas da caixa, antes que a fila desista.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2f9be8">
+<link rel="canonical" href="https://nuvemvoadoragames.com.br/jogo/troco-da-barraca/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cellipse cx='50' cy='48' rx='38' ry='18' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='36' r='17' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='30' r='20' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nuvem Voadora Games">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Troco da Barraca — jogar grátis online | Nuvem Voadora Games">
+<meta property="og:description" content="Jogue Troco da Barraca grátis no navegador, sem instalar. Monte o troco exato da Dona Marta com as cédulas e moedas da caixa, antes que a fila desista.">
+<meta property="og:url" content="https://nuvemvoadoragames.com.br/jogo/troco-da-barraca/">
+<meta property="og:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/troco-da-barraca.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Troco da Barraca — jogar grátis online | Nuvem Voadora Games">
+<meta name="twitter:description" content="Jogue Troco da Barraca grátis no navegador, sem instalar. Monte o troco exato da Dona Marta com as cédulas e moedas da caixa, antes que a fila desista.">
+<meta name="twitter:image" content="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/troco-da-barraca.jpg">
+<link rel="stylesheet" href="../../assets/portal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Troco da Barraca",
+  "description": "Na barraca de pastel da Dona Marta, cada freguês paga com nota grande e espera o troco. A placa de papel pardo mostra a conta e quanto ele pagou: nas duas primeiras ruas ela também mostra o troco, depois é conta de cabeça. Toque nas cédulas e moedas da grade para montar o valor exato e entregue. A caixa tem estoque limitado por denominação, então gastar as moedas pequenas à toa deixa o próximo troco difícil, e a nota do freguês só entra na caixa quando o troco sai certo. Montar com o menor número de peças rende bônus de troco enxuto, errar custa paciência e quebra o combo, e três desistências fecham a barraca. São 8 ruas de feira, da Rua das Flores à Feira de Natal, com meta de 6 a 10 fregueses, estrelas e recorde de pontos. O pombo ladrão de pastel vigia tudo do toldo.",
+  "genre": "Conta de cabeça · Feira",
+  "gamePlatform": [
+    "Web",
+    "Android"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "url": "https://nuvemvoadoragames.com.br/jogo/troco-da-barraca/",
+  "image": "https://son-goku-dev.github.io/nuvem-voadora-studios/assets/troco-da-barraca.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nuvem Voadora Studios",
+    "url": "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+    "sameAs": [
+      "https://son-goku-dev.github.io/nuvem-voadora-studios/",
+      "https://github.com/son-goku-dev"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nuvemvoadoragames.com.br/jogo/troco-da-barraca/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://nuvemvoadoragames.com.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Jogos",
+      "item": "https://nuvemvoadoragames.com.br/jogos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jogos de puzzle",
+      "item": "https://nuvemvoadoragames.com.br/jogos/puzzle/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Troco da Barraca",
+      "item": "https://nuvemvoadoragames.com.br/jogo/troco-da-barraca/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como joga Troco da Barraca?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O freguês paga com nota grande e a placa mostra a conta e quanto ele pagou. Toque nas cédulas e moedas para montar o troco exato e toque em ENTREGAR, antes de a paciência acabar. São 8 ruas de feira, com meta de 6 a 10 fregueses por rua."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que é o troco enxuto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É montar o troco com o menor número de peças possível. Vale 50 pontos de bônus e ainda preserva as moedas pequenas da caixa para os próximos fregueses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que uma denominação fica cinza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque acabou na caixa. O estoque é limitado e a nota do freguês só entra na caixa quando o troco sai certo. Se faltar troco miúdo, o Seu Zé troca uma nota grande por moedas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece se eu errar o troco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Dona Marta avisa se faltou ou passou, o freguês perde 3 segundos de paciência e o combo zera. Se três fregueses desistirem da fila, a barraca fecha e a rua recomeça."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Troco da Barraca é grátis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NF4V6H4D" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../index.html"><svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="108" rx="88" ry="36" fill="#ffffff"/><circle cx="72" cy="84" r="38" fill="#ffffff"/><circle cx="126" cy="66" r="46" fill="#ffffff"/><circle cx="162" cy="92" r="30" fill="#ffffff"/><circle cx="96" cy="98" r="6" fill="#12314a"/><circle cx="132" cy="98" r="6" fill="#12314a"/><path d="M102 114 Q114 124 126 114" stroke="#12314a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span>Nuvem Voadora <span class="amarelo">Games</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="../../jogos/">Jogos</a>
+      <a href="../../diario/">Diário</a>
+      <a href="../../index.html#sobre">O estúdio</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está aqui">
+    <ol>
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../jogos/">Jogos</a></li>
+      <li><a href="../../jogos/puzzle/">Jogos de puzzle</a></li>
+      <li aria-current="page">Troco da Barraca</li>
+    </ol>
+  </nav>
+
+  <header class="jogo-cabeca">
+    <span class="genero">Conta de cabeça · Feira</span>
+    <h1>Troco da Barraca</h1>
+    <p class="resumo">Monte o troco exato da Dona Marta com as cédulas e moedas da caixa, antes que a fila desista.</p>
+  </header>
+
+  <section class="palco" aria-label="Jogar Troco da Barraca">
+    <div class="moldura">
+      <div class="fachada" data-jogo-src="https://son-goku-dev.github.io/troco-da-barraca/" data-jogo-titulo="Troco da Barraca — jogo jogável" data-jogo-slug="troco-da-barraca" data-jogo-nome="Troco da Barraca">
+        <img src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/troco-da-barraca.jpg" alt="Troco da Barraca: Dona Marta de lenço vermelho na barraca de pastel, freguês estendendo a nota e a placa com a conta" width="540" height="337">
+        <span class="veu" aria-hidden="true"></span>
+        <div class="chamada">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z" fill="#ffffff"/></svg></span>
+          <button class="botao fachada-botao" type="button" data-jogar aria-label="Jogar Troco da Barraca agora nesta página, grátis e sem instalar">Jogar agora</button>
+          <button class="botao claro fachada-botao" type="button" data-jogar-tela-cheia aria-label="Jogar Troco da Barraca em tela cheia, grátis e sem instalar"><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Jogar em tela cheia</button>
+          <span class="gratis">Grátis, direto no navegador, sem instalar</span>
+        </div>
+      </div>
+    </div>
+    <div class="palco-acoes">
+      <button class="botao claro" type="button" data-tela-cheia><svg class="icone-expandir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tela cheia</button>
+      <a class="botao claro" href="https://son-goku-dev.github.io/troco-da-barraca/" target="_blank" rel="noopener" data-jogar-clique data-jogo-slug="troco-da-barraca" data-jogo-nome="Troco da Barraca" data-origem="nova-aba">Abrir em nova aba</a>
+    </div>
+    <p class="palco-aviso" data-aviso-tela-cheia hidden>Este navegador não permite tela cheia aqui dentro, então abrimos o jogo em uma nova aba para você jogar ocupando a tela toda.</p>
+    <p class="palco-nota">O jogo só carrega depois do clique, para não gastar seus dados à toa. Funciona com toque no celular e com mouse e teclado no computador.</p>
+  </section>
+
+  <article class="jogo-texto">
+    <h2>Sobre Troco da Barraca</h2>
+    <p>Na barraca de pastel da Dona Marta, cada freguês paga com nota grande e espera o troco. A placa de papel pardo mostra a conta e quanto ele pagou: nas duas primeiras ruas ela também mostra o troco, depois é conta de cabeça. Toque nas cédulas e moedas da grade para montar o valor exato e entregue. A caixa tem estoque limitado por denominação, então gastar as moedas pequenas à toa deixa o próximo troco difícil, e a nota do freguês só entra na caixa quando o troco sai certo. Montar com o menor número de peças rende bônus de troco enxuto, errar custa paciência e quebra o combo, e três desistências fecham a barraca. São 8 ruas de feira, da Rua das Flores à Feira de Natal, com meta de 6 a 10 fregueses, estrelas e recorde de pontos. O pombo ladrão de pastel vigia tudo do toldo.</p>
+    <div class="como-joga">
+      <h2>Como joga</h2>
+      <p>Leia a conta e a nota na placa, ache o troco de cabeça e toque nas cédulas e moedas para montar o valor exato. Guarde as moedas pequenas: a caixa tem estoque e o próximo freguês pode precisar delas.</p>
+    </div>
+    <h2>Dicas para ir mais longe</h2>
+    <ul class="dicas">
+      <li>Conte de baixo para cima: em vez de subtrair, some da conta até a nota. Conta de R$ 12,75 pagando com R$ 20: faltam 25c para 13, R$ 2 para 15, R$ 5 para 20. O troco é R$ 7,25, montado na ordem em que você pensou.</li>
+      <li>Guarde as moedas pequenas. A caixa tem estoque por denominação e o próximo troco pode pedir os 25c que você gastou à toa. Se a caixa secar, o Seu Zé troca uma nota, mas não conte com ele.</li>
+      <li>Troco enxuto vale +50: montar com o menor número de peças, geralmente da maior denominação para a menor, paga o bônus e preserva o estoque miúdo.</li>
+      <li>Errar não encerra a rodada, mas custa 3 segundos de paciência e o combo. Com a barra no vermelho, confira a soma montada antes de entregar: a pressa sai mais cara que a conta.</li>
+    </ul>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Como joga Troco da Barraca?</summary><p>O freguês paga com nota grande e a placa mostra a conta e quanto ele pagou. Toque nas cédulas e moedas para montar o troco exato e toque em ENTREGAR, antes de a paciência acabar. São 8 ruas de feira, com meta de 6 a 10 fregueses por rua.</p></details>
+      <details><summary>O que é o troco enxuto?</summary><p>É montar o troco com o menor número de peças possível. Vale 50 pontos de bônus e ainda preserva as moedas pequenas da caixa para os próximos fregueses.</p></details>
+      <details><summary>Por que uma denominação fica cinza?</summary><p>Porque acabou na caixa. O estoque é limitado e a nota do freguês só entra na caixa quando o troco sai certo. Se faltar troco miúdo, o Seu Zé troca uma nota grande por moedas.</p></details>
+      <details><summary>O que acontece se eu errar o troco?</summary><p>A Dona Marta avisa se faltou ou passou, o freguês perde 3 segundos de paciência e o combo zera. Se três fregueses desistirem da fila, a barraca fecha e a rua recomeça.</p></details>
+      <details><summary>Troco da Barraca é grátis?</summary><p>Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador.</p></details>
+    </div>
+    <h2>Grátis e sem instalar</h2>
+    <p>Troco da Barraca é um jogo mobile da Nuvem Voadora Studios, feito em Godot e jogável direto no navegador, no celular ou no computador. Não precisa baixar, instalar nem criar conta: toque em Jogar agora aqui em cima e a partida começa. Seu recorde fica salvo no próprio navegador.</p>
+  </article>
+</div>
+
+<section aria-labelledby="titulo-relacionados">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="titulo-relacionados">Você também pode gostar</h2>
+    <p class="secao-sub">Outros jogos de puzzle e afins do portal, todos grátis no navegador.</p>
+    <div class="grade">
+      <article class="card" data-nome="Merge de Frutas" data-categoria="Puzzle">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/merge-de-frutas.jpg" alt="Merge de Frutas: frutas fofas empilhadas dentro de uma caixa" loading="lazy" width="540" height="337">
+        <span class="genero">Fusão · Física</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/merge-de-frutas/">Merge de Frutas</a></h3>
+          <p>Funda frutas iguais até formar a melancia gigante.</p>
+          <a class="botao" href="../../jogo/merge-de-frutas/" aria-label="Jogar Merge de Frutas" data-jogar-clique data-jogo-slug="merge-de-frutas" data-jogo-nome="Merge de Frutas" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Blocos de Encaixe" data-categoria="Puzzle">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/blocos-de-encaixe.jpg" alt="Blocos de Encaixe: grade 8 por 8 com peças coloridas" loading="lazy" width="540" height="337">
+        <span class="genero">Puzzle · Grade 8x8</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/blocos-de-encaixe/">Blocos de Encaixe</a></h3>
+          <p>Complete linhas e colunas na grade 8x8.</p>
+          <a class="botao" href="../../jogo/blocos-de-encaixe/" aria-label="Jogar Blocos de Encaixe" data-jogar-clique data-jogo-slug="blocos-de-encaixe" data-jogo-nome="Blocos de Encaixe" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Memória em Sequência" data-categoria="Puzzle">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/memoria-em-sequencia.jpg" alt="Memória em Sequência: nuvens coloridas acendendo" loading="lazy" width="540" height="337">
+        <span class="genero">Memória</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/memoria-em-sequencia/">Memória em Sequência</a></h3>
+          <p>Observe, ouça e repita. A sequência cresce a cada rodada.</p>
+          <a class="botao" href="../../jogo/memoria-em-sequencia/" aria-label="Jogar Memória em Sequência" data-jogar-clique data-jogo-slug="memoria-em-sequencia" data-jogo-nome="Memória em Sequência" data-origem="card">Jogar</a>
+        </div>
+      </article>
+      <article class="card" data-nome="Estacionamento Puzzle" data-categoria="Puzzle">
+        <img class="foto" src="https://son-goku-dev.github.io/nuvem-voadora-studios/assets/estacionamento-puzzle.jpg" alt="Estacionamento Puzzle: carros coloridos no pátio" loading="lazy" width="540" height="337">
+        <span class="genero">Puzzle</span>
+        <div class="corpo">
+          <h3><a href="../../jogo/estacionamento-puzzle/">Estacionamento Puzzle</a></h3>
+          <p>60 fases deslizando carros pra liberar a saída da nuvem.</p>
+          <a class="botao" href="../../jogo/estacionamento-puzzle/" aria-label="Jogar Estacionamento Puzzle" data-jogar-clique data-jogo-slug="estacionamento-puzzle" data-jogo-nome="Estacionamento Puzzle" data-origem="card">Jogar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="marca">Nuvem Voadora Games</p>
+    <p>Jogos mobile grátis da Nuvem Voadora Studios, jogáveis direto no navegador, sem instalar nada. Um experimento de criar jogos com IA e direção humana, sem virar slop.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="../../jogos/">Todos os jogos</a>
+      <a href="../../diario/">Diário do estúdio</a>
+      <a href="https://son-goku-dev.github.io/nuvem-voadora-studios/">Portfólio e manifesto do estúdio</a>
+      <a href="https://github.com/son-goku-dev">github.com/son-goku-dev</a>
+    </nav>
+    <nav class="rodape-categorias" aria-label="Jogos por categoria">
+      <a href="../../jogos/habilidade/">Jogos de habilidade</a>
+      <a href="../../jogos/puzzle/">Jogos de puzzle</a>
+      <a href="../../jogos/acao/">Jogos de ação</a>
+      <a href="../../jogos/estrategia/">Jogos de estratégia</a>
+      <a href="../../jogos/corrida/">Jogos de corrida</a>
+      <a href="../../jogos/idle/">Jogos idle</a>
+      <a href="../../jogos/ritmo/">Jogos de ritmo</a>
+      <a href="../../jogos/colecao/">Jogos de coleção</a>
+      <a href="../../jogos/reflexo/">Jogos de reflexo</a>
+    </nav>
+    <p>Feito em Godot, jogável no navegador e exportável para Android.</p>
+    <p><button class="link-privacidade" type="button" data-rever-consentimento>Privacidade e cookies</button></p>
+  </div>
+</footer>
+<script src="../../assets/portal.js" defer></script>
+</body>
+</html>
