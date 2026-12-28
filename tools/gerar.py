@@ -442,6 +442,13 @@ JOGOS = [
      "Troco da Barraca: Dona Marta de lenço vermelho na barraca de pastel, freguês estendendo a nota e a placa com a conta",
      False),
 
+    ("sintoniza-a-sucata", "Sintoniza a Sucata", "Afinação · Oficina", "Puzzle",
+     "Gire os botões da bancada até a onda de cada eletrodoméstico casar com a onda fantasma. Sem queimar os fusíveis.",
+     "Na oficina de sucata, a Torra, torradeira mecânica de bandana, recebe eletrodomésticos velhos que chegam tremendo, tossindo poeira ou girando torto. Cada paciente tem uma onda saudável, a fantasma tracejada no osciloscópio, e a onda atual dele está desafinada. Gire ALTURA e LARGURA (e o DESLOCAMENTO, que abre no terceiro setor) até a onda verde casar com a fantasma e toque TESTAR. Cada teste queima um fusível: sem fusível ou sem paciência, o paciente vai embora, e três desistências fecham a oficina. Casar exato é afinação perfeita e vale bônus, e o clique metálico dos botões sobe de tom conforme a afinação chega perto, então dá para afinar de ouvido também. São 8 setores da oficina, do Setor dos Pneus ao Mutirão da Oficina, com meta de 4 a 8 consertos, estrelas e recorde de pontos.",
+     "Gire os botões de ALTURA e LARGURA com os botões de menos e mais até a onda verde casar com a fantasma tracejada, e toque TESTAR. Do terceiro setor entra o DESLOCAMENTO, que desliza a onda de lado.",
+     "Sintoniza a Sucata: osciloscópio da oficina com a onda verde do paciente quase casando com a onda fantasma saudável",
+     False),
+
     ("primeva", "PRIMEVA — Caçador de Essências", "Action RPG · Captura e transformação", "Ação",
      "Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.",
      "Você é Naiá, caçadora de essências em Auré. Entre em hunts na Floresta Ancestral de Virel, nas Cavernas de Oco Fundo e nas Ruínas Corrompidas de Sarrath, lure grupos de Primevas, enfraqueça cada criatura até a exaustão e sele a essência dela com a orbe de captura, sem parar o combate. Capturar desbloqueia a forma da fera: ataque próprio, três habilidades e um jeito diferente de lutar, com até três formas equipadas para alternar na hunt. São 18 Primevas colecionáveis em cinco raridades, elites, um chefe corrompido pela Cinza por região, bestiário com habitat e habilidades, e progresso salvo entre sessões. Jogue deitado, com joystick e botões de habilidade, ou no computador com WASD e teclas 1, 2 e 3.",

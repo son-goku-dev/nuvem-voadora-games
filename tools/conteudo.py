@@ -836,6 +836,21 @@ GUIAS = {
             ("Troco da Barraca é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
         ],
     ),
+    "sintoniza-a-sucata": (
+        [
+            "Ajuste um botão de cada vez e olhe o que muda: ALTURA mexe no tamanho da onda, LARGURA no número de voltas e DESLOCAMENTO desliza tudo de lado. Quem gira os três ao mesmo tempo se perde.",
+            "Ouça o clique: ele sobe de tom conforme a afinação chega perto. No ajuste fino, o ouvido acerta antes do olho, principalmente no DESLOCAMENTO.",
+            "O medidor SINAL enche quando você está a um passo de casar. Com 5 barras, teste sem medo: a tolerância aceita um passo de diferença, e o perfeito paga bônus.",
+            "Fusível é para confirmar, não para procurar. Teste só quando a onda verde estiver colada na fantasma: cada erro queima um fusível, zera o combo e come 4 segundos de paciência.",
+        ],
+        [
+            ("Como joga Sintoniza a Sucata?", "Cada eletrodoméstico paciente tem uma onda saudável, a fantasma tracejada no osciloscópio. Gire ALTURA e LARGURA (e o DESLOCAMENTO, do terceiro setor) até a onda verde casar com a fantasma e toque TESTAR, antes de acabarem os fusíveis e a paciência. São 8 setores da oficina, com meta de 4 a 8 consertos."),
+            ("O que cada botão faz?", "ALTURA muda o tamanho da onda, LARGURA muda quantas voltas ela dá na tela e DESLOCAMENTO desliza a onda para o lado, girando em círculo: o último passo encosta no primeiro."),
+            ("O que é afinação perfeita?", "É casar a onda exatamente, sem nenhum passo de diferença. Vale 80 pontos de bônus além dos fusíveis que sobraram e do tempo de paciência restante."),
+            ("O que acontece se eu errar o teste?", "Queima um fusível, o combo zera e o paciente perde 4 segundos de paciência. Se os fusíveis acabarem ou a paciência zerar, ele vai embora; três desistências fecham a oficina e o setor recomeça."),
+            ("Sintoniza a Sucata é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
+        ],
+    ),
     "primeva": (
         [
             "Lure antes de bater: passe correndo por dois ou três grupos e junte todo mundo num canto aberto. Habilidade em área rende o dobro com a manada agrupada, e o risco é o preço da eficiência.",
