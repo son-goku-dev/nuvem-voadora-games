@@ -449,6 +449,13 @@ JOGOS = [
      "Sintoniza a Sucata: osciloscópio da oficina com a onda verde do paciente quase casando com a onda fantasma saudável",
      False),
 
+    ("desdobra-ra", "Desdobra, Rá!", "Dedução · Floresta de Papel", "Puzzle",
+     "Desdobre o mapa da Rá lendo os números de tinta e carimbe onde as tesouras se escondem. Sem chute: sempre dá pra deduzir.",
+     "O mapa da Floresta de Papel está dobrado em quadradinhos, e tesouras enferrujadas se escondem debaixo de algumas dobras. Toque para desdobrar: dobra limpa mostra um número de tinta dizendo quantas tesouras estão nas oito dobras vizinhas, e dobra sem tesoura vizinha abre as vizinhas em cascata. No modo CARIMBAR, marque com o carimbo vermelho onde a tesoura se esconde; tocando num número já aberto com os carimbos certos ao redor, o resto das vizinhas desdobra de uma vez. A Garça de Papel dá três dicas por página, cair numa tesoura rasga um dos três remendos e o vento, o tempo da página, só começa a soprar depois da primeira dobra. São 8 páginas, da Clareira ao Mapa Inteiro, de 5x6 com 4 tesouras a 7x9 com 12, com estrelas e recorde. E o mapa é honesto: cada página só entra no jogo se der para abrir inteira só deduzindo dos números, sem nunca precisar chutar.",
+     "Toque numa dobra para desdobrar e leia o número de tinta: ele conta as tesouras nas oito dobras vizinhas. Use o modo CARIMBAR para marcar onde a tesoura se esconde e toque num número com os carimbos certos ao redor para abrir o resto de uma vez.",
+     "Desdobra, Rá!: mapa de papel da raposa Rá com números de tinta e carimbos vermelhos marcando as tesouras escondidas",
+     False),
+
     ("primeva", "PRIMEVA — Caçador de Essências", "Action RPG · Captura e transformação", "Ação",
      "Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.",
      "Você é Naiá, caçadora de essências em Auré. Entre em hunts na Floresta Ancestral de Virel, nas Cavernas de Oco Fundo e nas Ruínas Corrompidas de Sarrath, lure grupos de Primevas, enfraqueça cada criatura até a exaustão e sele a essência dela com a orbe de captura, sem parar o combate. Capturar desbloqueia a forma da fera: ataque próprio, três habilidades e um jeito diferente de lutar, com até três formas equipadas para alternar na hunt. São 22 Primevas colecionáveis em cinco raridades, elites, um chefe corrompido pela Cinza por região, bestiário com habitat e habilidades, e progresso salvo entre sessões. Jogue deitado, com joystick e botões de habilidade, ou no computador com WASD e teclas 1, 2 e 3.",

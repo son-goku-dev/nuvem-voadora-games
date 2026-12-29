@@ -851,6 +851,21 @@ GUIAS = {
             ("Sintoniza a Sucata é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
         ],
     ),
+    "desdobra-ra": (
+        [
+            "Comece pelos cantos e bordas: número encostado na borda enxerga menos vizinhas, então a dedução fecha mais rápido. O 1 de canto com uma dobra fechada do lado já entrega a tesoura.",
+            "Número igual à quantidade de dobras fechadas ao redor dele significa tesoura em todas elas. Carimbe tudo de uma vez e depois toque no número para abrir o resto em cascata.",
+            "Confira o modo antes de tocar: DESDOBRAR abre a dobra, CARIMBAR só marca. O rodapé da tela diz o modo atual, e o botão ativo fica com contorno.",
+            "Dica da Garça custa 50 pontos, mas rasgar remendo custa mais caro no bônus final. Travou de verdade, peça a dica em vez de chutar: o mapa sempre tem dedução, só falta ler algum número.",
+        ],
+        [
+            ("Como joga Desdobra, Rá!?", "Toque numa dobra do mapa para desdobrar. Se estiver limpa, aparece um número de tinta contando quantas tesouras estão escondidas nas oito dobras vizinhas. No modo CARIMBAR, marque onde a tesoura se esconde. Abrir todas as dobras seguras fecha a página: são 8 páginas, com 3 remendos, 3 dicas da Garça e o vento como tempo."),
+            ("Preciso chutar alguma dobra?", "Não. Cada página só entra no jogo se um resolvedor conseguir abrir o mapa inteiro só deduzindo dos números visíveis, a partir da primeira dobra. Se travou, algum número ainda não foi lido direito, ou peça uma dica para a Garça."),
+            ("O que acontece se eu desdobrar uma tesoura?", "Rasga um dos três remendos e a tesoura fica marcada no mapa. Sem remendo, a página fecha e recomeça. O vento também conta: ele só começa a soprar depois da primeira dobra, então dá para pensar antes de começar."),
+            ("Para que serve tocar num número já aberto?", "É o acorde: se os carimbos ao redor do número já somam o valor dele, tocar nele desdobra todas as outras vizinhas de uma vez. Acelera muito o fim da página."),
+            ("Desdobra, Rá! é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
+        ],
+    ),
     "primeva": (
         [
             "Lure antes de bater: passe correndo por dois ou três grupos e junte todo mundo num canto aberto. Habilidade em área rende o dobro com a manada agrupada, e o risco é o preço da eficiência.",
