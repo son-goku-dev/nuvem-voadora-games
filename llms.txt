@@ -61,12 +61,13 @@ A Nuvem Voadora Studios é um experimento de criar jogos com IA sem que virem sl
 - [Semáforo do Cruzamento](https://nuvemvoadoragames.com.br/jogo/semaforo-do-cruzamento/): Trânsito · Um toque. Um toque troca quem tem verde no cruzamento do bairro. Escoe o pico sem batida e sem travar o quarteirão.
 - [Troco da Barraca](https://nuvemvoadoragames.com.br/jogo/troco-da-barraca/): Conta de cabeça · Feira. Monte o troco exato da Dona Marta com as cédulas e moedas da caixa, antes que a fila desista.
 - [Sintoniza a Sucata](https://nuvemvoadoragames.com.br/jogo/sintoniza-a-sucata/): Afinação · Oficina. Gire os botões da bancada até a onda de cada eletrodoméstico casar com a onda fantasma. Sem queimar os fusíveis.
+- [Desdobra, Rá!](https://nuvemvoadoragames.com.br/jogo/desdobra-ra/): Dedução · Floresta de Papel. Desdobre o mapa da Rá lendo os números de tinta e carimbe onde as tesouras se escondem. Sem chute: sempre dá pra deduzir.
 - [PRIMEVA — Caçador de Essências](https://nuvemvoadoragames.com.br/jogo/primeva/): Action RPG · Captura e transformação. Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.
 
 ## Categorias
 
 - [Jogos de habilidade](https://nuvemvoadoragames.com.br/jogos/habilidade/): Torre Infinita, Cordas da Sucata, Forno de Cerâmica, Elevador Lotado, Abelha da Manhã, Chuva na Horta, Catapulta de Quintal, Quebra-Fogo do Ipê, Ímã do Ferro-Velho, Correntes do Porto, Dobra Certa, Bolha de Resgate, Torra nas Prateleiras, Rio de Papel, Faro do Tamá, Correio de Balão, Balde no Poço, Biblioteca da Meia-Noite, Semáforo do Cruzamento.
-- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro, Labirinto que Gira, Constelação Perdida, Relojoeiro da Torre, Nascente do Ipê, Mancha de Tinta, Troco da Barraca, Sintoniza a Sucata.
+- [Jogos de puzzle](https://nuvemvoadoragames.com.br/jogos/puzzle/): Merge de Frutas, Blocos de Encaixe, Memória em Sequência, Estacionamento Puzzle, Ponte de Papel, Rota do Carteiro, Labirinto que Gira, Constelação Perdida, Relojoeiro da Torre, Nascente do Ipê, Mancha de Tinta, Troco da Barraca, Sintoniza a Sucata, Desdobra, Rá!.
 - [Jogos de ação](https://nuvemvoadoragames.com.br/jogos/acao/): Sobrevivente de Ondas, Cobra Arena, PRIMEVA — Caçador de Essências.
 - [Jogos de estratégia](https://nuvemvoadoragames.com.br/jogos/estrategia/): Defesa Merge, Gambito de Bolso, Cartas da Feira, Leilão da Xepa.
 - [Jogos de corrida](https://nuvemvoadoragames.com.br/jogos/corrida/): Corredor de Faixas, Deriva de Um Botão, Salto de Gravidade, Carrinho Ladeira Abaixo.
