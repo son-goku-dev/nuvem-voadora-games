@@ -866,6 +866,21 @@ GUIAS = {
             ("Desdobra, Rá! é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
         ],
     ),
+    "pastel-no-ponto": (
+        [
+            "Não frite tudo de uma vez: três frigideiras cheias viram três pontos para vigiar ao mesmo tempo. Duas em uso e uma livre costuma render mais.",
+            "Pastel cru não conta para a meta, mas pastel na vitrine conta depois. Se fritou a mais de um recheio, deixe esperar em vez de servir errado.",
+            "Queimado é o erro caro: a frigideira fica parada na limpeza. Na dúvida entre tirar um fio antes ou depois, tire antes e use a vitrine.",
+            "Combo é gorjeta: servir vários no ponto em sequência vale mais que correr e entregar cru. Ritmo ganha de pressa.",
+        ],
+        [
+            ("Como joga Pastel no Ponto?", "O freguês pede um recheio e você toca nele para fritar o pastel numa das três frigideiras. Quando o medidor de fritura entrar na janela dourada, toque na frigideira para servir. São 8 ruas com meta de fregueses satisfeitos, estrelas e recorde, mais o Turno Infinito."),
+            ("O que acontece se eu servir cru ou queimado?", "Cru não conta para a meta e quebra o combo. Queimado também não conta e a frigideira precisa de limpeza antes do próximo pastel, então é o erro que mais atrasa."),
+            ("Para que serve a vitrine?", "Pastel pronto sem freguês daquele recheio na hora espera na vitrine e é servido no próximo pedido igual, sem você precisar fritar de novo."),
+            ("Pastel no Ponto é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
+        ],
+    ),
+
     "primeva": (
         [
             "Lure antes de bater: passe correndo por dois ou três grupos e junte todo mundo num canto aberto. Habilidade em área rende o dobro com a manada agrupada, e o risco é o preço da eficiência.",

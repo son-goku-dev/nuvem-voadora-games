@@ -456,6 +456,13 @@ JOGOS = [
      "Desdobra, Rá!: mapa de papel da raposa Rá com números de tinta e carimbos vermelhos marcando as tesouras escondidas",
      False),
 
+    ("pastel-no-ponto", "Pastel no Ponto", "Timing · Reino da Feira", "Reflexo",
+     "Frite o pastel da Dona Marta e sirva na janela dourada: cru não conta, queimado atrasa, no ponto rende gorjeta e combo.",
+     "Na barraca da Dona Marta, o óleo já está quente e a fila não espera. Cada freguês pede um recheio, queijo, carne ou palmito: toque no recheio para mergulhar o pastel numa das três frigideiras e fique de olho no medidor de fritura. Servir na janela dourada é o ponto certo, com gorjeta e combo crescendo; tirar cedo demais entrega pastel cru, que não conta para a meta, e deixar passar queima o pastel e pede limpeza da frigideira antes do próximo. Pastel pronto sem pedido na hora espera na vitrine e sai no próximo freguês daquele recheio. São 8 ruas de feira com meta de fregueses satisfeitos, estrelas e recorde, mais o Turno Infinito para ver quantos pastéis no ponto você emenda antes de a fila desistir.",
+     "Toque no recheio pedido para fritar e toque de novo na frigideira para servir quando o medidor estiver na janela dourada. Cru não conta para a meta e queimado trava a frigideira até limpar, então o segredo é o ponto, não a pressa.",
+     "Pastel no Ponto: Dona Marta fritando pastéis nas três frigideiras da barraca, medidor na janela dourada",
+     False),
+
     ("primeva", "PRIMEVA — Caçador de Essências", "Action RPG · Captura e transformação", "Ação",
      "Cace as Primevas de três regiões, sele a essência com a orbe e vista a forma da fera em combate.",
      "Você é Naiá, caçadora de essências em Auré. Entre em hunts na Floresta Ancestral de Virel, nas Cavernas de Oco Fundo e nas Ruínas Corrompidas de Sarrath, lure grupos de Primevas, enfraqueça cada criatura até a exaustão e sele a essência dela com a orbe de captura, sem parar o combate. Capturar desbloqueia a forma da fera: ataque próprio, três habilidades e um jeito diferente de lutar, com até três formas equipadas para alternar na hunt. São 22 Primevas colecionáveis em cinco raridades, elites, um chefe corrompido pela Cinza por região, bestiário com habitat e habilidades, e progresso salvo entre sessões. Jogue deitado, com joystick e botões de habilidade, ou no computador com WASD e teclas 1, 2 e 3.",
