@@ -880,6 +880,20 @@ GUIAS = {
             ("Pastel no Ponto é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
         ],
     ),
+    "semente-ao-vento": (
+        [
+            "Sopro é empurrão, não volante: segurar até o fim joga a semente para fora. Sopre em toques curtos e solte antes do alvo, porque ela continua andando depois que você solta.",
+            "Semente leve obedece demais e pesada de menos. Na leve, metade do sopro; na pesada, comece a soprar cedo, enquanto ela ainda está alta.",
+            "A rajada natural entra no medidor junto com o seu sopro. Se a rajada já empurra para o lado da clareira, às vezes o certo é não soprar nada.",
+            "Semente dourada vale combo: quando ela aparecer, priorize o pouso dela e deixe a comum da vez cair onde cair.",
+        ],
+        [
+            ("Como joga Semente ao Vento?", "A Garça de Papel solta sementes do alto e você segura SOPRO ESQ ou SOPRO DIR para soprar e guiar cada semente até a clareira, onde nasce um broto. São 8 páginas com meta de pousos, estrelas e recorde, mais o Voo Infinito."),
+            ("Por que a semente passa direto da clareira?", "Porque o vento continua empurrando depois que você solta o botão. Solte o sopro um pouco antes de a semente chegar sobre a clareira e deixe ela descer reta."),
+            ("Qual a diferença entre as sementes?", "A comum cai no ritmo normal, a leve voa com qualquer brisa, a pesada quase não obedece ao sopro e a dourada vale combo quando pousa na clareira."),
+            ("Semente ao Vento é grátis?", "Sim, grátis no navegador do celular ou do computador, sem instalar e sem cadastro. Progresso, estrelas e recorde ficam salvos no navegador."),
+        ],
+    ),
 
     "primeva": (
         [
@@ -893,7 +907,7 @@ GUIAS = {
             ("Como joga PRIMEVA?", "É um action RPG de caçada em tela deitada. Mova Naiá com o joystick virtual ou WASD, o ataque é automático no inimigo próximo, e as três habilidades ficam nos botões à direita ou nas teclas 1, 2 e 3. Enfraqueça as Primevas até a exaustão para a orbe selar a essência, e vista a forma capturada em combate."),
             ("Como funciona a captura?", "Primeva exausta recebe a orbe automaticamente (dá para desligar e capturar na mão com E ou no botão CAPTURAR). A orbe voa, pulsa três vezes e revela: sucesso desbloqueia a forma, escape devolve a criatura ao combate. As chances vão de 25% nas comuns a 1,8% nas lendárias, com proteção contra azar longo por espécie, visível no bestiário."),
             ("O que ganho capturando repetida?", "Fragmento e estrela daquela forma, de 1 a 5, mais essência bruta para a progressão. A coleção continua valendo depois de completar o bestiário."),
-            ("Quantas regiões e criaturas tem?", "Três regiões, Floresta Ancestral de Virel, Cavernas de Oco Fundo e Ruínas Corrompidas de Sarrath, com 30 Primevas colecionáveis, elites e um chefe corrompido pela Cinza em cada região. Purificar o chefe é garantido, sem rolagem de captura."),
+            ("Quantas regiões e criaturas tem?", "Três regiões, Floresta Ancestral de Virel, Cavernas de Oco Fundo e Ruínas Corrompidas de Sarrath, com 31 Primevas colecionáveis, elites e um chefe corrompido pela Cinza em cada região. Purificar o chefe é garantido, sem rolagem de captura."),
             ("PRIMEVA é grátis e salva o progresso?", "Sim, grátis no navegador, sem instalar e sem cadastro. O progresso, coleção, nível e bestiário ficam salvos no navegador entre sessões."),
         ],
     ),
@@ -919,7 +933,7 @@ CREDITOS = {
         ("CodeManu", "Free Pixel Effects Pack (efeitos)", "CC0", "https://opengameart.org/content/free-pixel-effects-pack"),
         ("yiannisd", "Energy Ball (orbe de essência)", "CC-BY 3.0", "https://opengameart.org/content/energy-ball"),
         ("Pixel-Boy e AAA", "Ninja Adventure, leitão (Leitão-de-Lama)", "CC0", "https://pixel-boy.itch.io/ninja-adventure-asset-pack"),
-        ("Nuvem Voadora Studios", "Besouro-Cofre, Garça-do-Véu, Lontra, Salamandra, Bagre, Moreia, Viúva, Raposa, Lebre, Preguiça-de-Musgo e ícones novos (pixel art própria)", "—", "https://nuvemvoadoragames.com.br/jogo/primeva/"),
+        ("Nuvem Voadora Studios", "Besouro-Cofre, Garça-do-Véu, Lontra, Salamandra, Bagre, Moreia, Viúva, Raposa, Lebre, Preguiça-de-Musgo, Caranguejo-Ferreiro e ícones novos (pixel art própria)", "—", "https://nuvemvoadoragames.com.br/jogo/primeva/"),
         ("Rodrigo Fuenzalida", "Fonte Titan One (títulos e botões)", "SIL OFL 1.1", "https://fonts.google.com/specimen/Titan+One"),
     ],
 }
